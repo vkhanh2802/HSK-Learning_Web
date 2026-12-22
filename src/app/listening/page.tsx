@@ -21,8 +21,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ l
       <h1 className="text-2xl font-bold">{t("Luyện nghe", "Listening practice")}</h1>
       <p className="mt-1 text-sm opacity-75">
         {t(
-          "Nghe rồi trả lời; sau mỗi câu có lời thoại (chữ Hán, pinyin, nghĩa). Ảnh minh hoạ CC0 / Public Domain (nguồn: public/images/CREDITS.md).",
-          "Listen, then answer; after each question the transcript is shown (characters, pinyin, meaning). Illustrations are CC0 / Public Domain (credits: public/images/CREDITS.md).",
+          "Nghe rồi trả lời; sau mỗi câu có lời thoại (chữ Hán, pinyin, nghĩa).",
+          "Listen, then answer; after each question the transcript is shown (characters, pinyin, meaning).",
         )}
       </p>
       {levels.length > 1 && (
