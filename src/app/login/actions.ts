@@ -6,7 +6,7 @@ import { TOKEN_HOURS, createEmailToken, loginWithPassword, setPasswordWithToken 
 import { SESSION_COOKIE, appUrl, authEnabled, emailSchema, passwordSchema, safeNext } from "@/lib/auth";
 import { PASSWORD_MAX, PASSWORD_MIN } from "@/lib/authPaths";
 import { getT } from "@/lib/lang-server";
-import { sendMail } from "@/lib/mail";
+import { buttonMail, sendMail } from "@/lib/mail";
 import { startSession } from "@/lib/session";
 
 export type FormState = { error?: string; sentTo?: string; email?: string };
@@ -41,10 +41,12 @@ export async function requestLink(_prev: FormState, form: FormData): Promise<For
     await sendMail({
       to: email.data,
       subject: t("Xác nhận email – Học tiếng Trung HSK", "Confirm your email – Learn Chinese HSK"),
-      text: t(
-        `Bấm link dưới đây để xác nhận email và đặt mật khẩu. Link dùng được một lần, trong ${TOKEN_HOURS} giờ:\n\n${appUrl()}/set-password?token=${token}\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.`,
-        `Open this link to confirm your email and set a password. It works once, for ${TOKEN_HOURS} hour:\n\n${appUrl()}/set-password?token=${token}\n\nIf you did not ask for this, ignore this email.`,
-      ),
+      ...buttonMail({
+        intro: t("Bấm nút dưới đây để xác nhận email, rồi đặt mật khẩu cho tài khoản của bạn.", "Press the button below to confirm your email, then choose a password for your account."),
+        button: t("Xác nhận email", "Verify email"),
+        url: `${appUrl()}/set-password?token=${token}`,
+        outro: t(`Nút dùng được một lần, trong ${TOKEN_HOURS} giờ. Nếu bạn không yêu cầu, hãy bỏ qua thư này.`, `The button works once, for ${TOKEN_HOURS} hour. If you did not ask for this, ignore this email.`),
+      }),
     });
   } catch (e) {
     console.error("Gửi mail lỗi:", e);
