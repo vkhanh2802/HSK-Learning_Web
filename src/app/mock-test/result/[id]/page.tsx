@@ -2,108 +2,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mistakeWords } from "@/app/actions";
 import AddMistakes from "@/components/AddMistakes";
+import { ItemPrompt, correctAnswer, showAnswer } from "@/components/ItemReview";
 import { prisma } from "@/lib/db";
 import { getLang } from "@/lib/lang-server";
 import { tr } from "@/lib/lang";
+import { requireUserId } from "@/lib/session";
 import { formatDateTime } from "@/lib/time";
-import type { Line } from "@/lib/exercises";
 import { SKILL_EN, SKILL_VI, type SectionScore } from "@/lib/mock";
-import { loadItems, type FullItem, type Response, type Section } from "@/lib/mockData";
+import { loadItems, type Response, type Section } from "@/lib/mockData";
 
 export const dynamic = "force-dynamic";
 
-type T = (vi: string, en: string) => string;
-const yesNo = (v: unknown, tx: T) => (v === true ? tx("Đúng", "True") : v === false ? tx("Sai", "False") : "—");
-
-/** Đổi một câu trả lời (của người làm hoặc đáp án) thành chữ để hiện. */
-function show(item: FullItem, v: unknown, tx: T): string {
-  if (v === null || v === undefined || v === "") return tx("(bỏ trống)", "(blank)");
-  if (Array.isArray(v)) return v.join("");
-  if (typeof v === "boolean") return yesNo(v, tx);
-  if (typeof v === "string") return v;
-  const i = v as number;
-  if (item.kind === "gr") return item.ex.type === "reorder" ? "" : item.ex.options[i] ?? "?";
-  if (item.kind === "pq") {
-    const q = item.q;
-    return q.type === "mcq" ? (q.options[i]?.hanzi ?? "?") : q.type === "picture" ? (q.options[i]?.label ?? "?") : "?";
-  }
-  const p = item.exercise.payload as { options?: ({ hanzi: string } | { label: string })[] };
-  const o = p.options?.[i];
-  return o ? ("hanzi" in o ? o.hanzi : o.label) : "?";
-}
-
-function correctAnswer(item: FullItem, tx: T): string {
-  if (item.kind === "gr") return item.ex.type === "reorder" ? item.ex.answers[0] : show(item, item.ex.answer, tx);
-  if (item.kind === "pq") return show(item, item.q.answer, tx);
-  const t = item.exercise.type;
-  if (t === "dictation") return (item.exercise.payload as { audio: Line[] }).audio[0].hanzi;
-  if (t === "reorder") return (item.answer as string[])[0];
-  return show(item, item.answer, tx);
-}
-
-function Prompt({ item, tx }: { item: FullItem; tx: T }) {
-  if (item.kind === "gr") {
-    const ex = item.ex;
-    return (
-      <p>
-        {ex.type === "choose" && (
-          <>
-            <span lang="zh-CN">{ex.prompt.hanzi}</span> <span className="text-sm opacity-75">— {ex.prompt.vi}</span>
-          </>
-        )}
-        {ex.type === "reorder" && <>{tx("Sắp xếp:", "Reorder:")} {ex.vi}</>}
-        {ex.type === "error" && (
-          <>
-            {tx("Chọn câu sai", "Pick the wrong sentence")} — <span className="opacity-75">{ex.explain}</span>
-          </>
-        )}
-        <span className="ml-2 text-sm opacity-60">({item.title})</span>
-      </p>
-    );
-  }
-  if (item.kind === "pq") {
-    const q = item.q;
-    const t = q.type === "tf" ? q.statement : q.type === "mcq" ? q.question : q.sentence;
-    return (
-      <p>
-        <span className="text-sm opacity-60">{tx("Bài đọc", "Reading")} “{item.passage.title}”: </span>
-        <span lang="zh-CN">{t.hanzi}</span> <span className="text-sm opacity-75">— {t.vi}</span>
-      </p>
-    );
-  }
-  const p = item.exercise.payload as { audio?: Line[]; question?: { hanzi: string }; sentence?: string; vi?: string };
-  return (
-    <div>
-      {p.audio && (
-        <div className="rounded bg-muted p-2 text-sm">
-          {p.audio.map((l, i) => (
-            <p key={i}>
-              {l.speaker && <span className="mr-1 opacity-75">{l.speaker === "nam" ? tx("Nam:", "Man:") : tx("Nữ:", "Woman:")}</span>}
-              <span lang="zh-CN" className="text-base">
-                {l.hanzi}
-              </span>{" "}
-              <span className="opacity-75">{l.pinyin}</span> — {l.vi}
-            </p>
-          ))}
-        </div>
-      )}
-      {p.question && (
-        <p className="mt-1" lang="zh-CN">
-          {p.question.hanzi}
-        </p>
-      )}
-      {p.sentence && <p lang="zh-CN">{p.sentence}</p>}
-      {item.exercise.type === "reorder" && <p>{tx("Sắp xếp:", "Reorder:")} {p.vi}</p>}
-    </div>
-  );
-}
-
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const lang = await getLang();
+  const userId = await requireUserId();
   const t = tr(lang);
   const skillName = (k: "listening" | "reading" | "writing") => t(SKILL_VI[k], SKILL_EN[k]);
   const id = Number((await params).id);
-  const result = Number.isInteger(id) ? await prisma.mockResult.findUnique({ where: { id }, include: { mockTest: true } }) : null;
+  const result = Number.isInteger(id) ? await prisma.mockResult.findFirst({ where: { id, mockTest: { userId } }, include: { mockTest: true } }) : null;
   if (!result) notFound();
 
   const level = result.mockTest.levelId;
@@ -159,6 +75,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         )}
       </section>
 
+      {scores.sections.some((s) => s.correct < s.total) && (
+        <p className="mt-6">
+          <Link href="/mistakes" className="underline decoration-brush decoration-2 underline-offset-4">
+            {t("Làm lại các câu sai", "Redo the questions you missed")}
+          </Link>
+        </p>
+      )}
+
       {sections.map((s) => (
         <section key={s.skill} className="mt-8">
           <h2 className="text-2xl">{t("Phần", "Section:")} {skillName(s.skill)}</h2>
@@ -173,9 +97,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                   <p className="mb-1 text-sm font-semibold">
                     {t("Câu", "Question")} {n} {a?.correct ? "✓" : "✗"}
                   </p>
-                  <Prompt item={item} tx={t} />
+                  <ItemPrompt item={item} tx={t} />
                   <p className="mt-1 text-sm">
-                    {t("Bạn chọn:", "Your answer:")} <span lang="zh-CN">{show(item, a?.response, t)}</span>
+                    {t("Bạn chọn:", "Your answer:")} <span lang="zh-CN">{showAnswer(item, a?.response, t)}</span>
                     {!a?.correct && (
                       <>
                         {" "}

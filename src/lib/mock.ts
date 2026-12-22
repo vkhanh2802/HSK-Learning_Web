@@ -3,24 +3,42 @@
 export type Skill = "listening" | "reading" | "writing";
 export type SectionSpec = { skill: Skill; count: number; minutes: number };
 
-/** Cấu trúc đề HSK 2.0 (Phụ lục C ROADMAP): số câu và thời gian từng phần, điểm đỗ. */
+/**
+ * Cấu trúc đề HSK 3.0 (chinesetest.cn/HSK/1 … /4): số câu, thời gian từng phần và điểm đỗ.
+ * Chưa mô phỏng bài thi Nói của cấp 3–4; dạng câu lấy theo kho bài tập nên không giống hệt đề thật.
+ */
 export const BLUEPRINT: Record<number, { sections: SectionSpec[]; pass: number; maxPlays: number }> = {
-  1: { sections: [{ skill: "listening", count: 20, minutes: 15 }, { skill: "reading", count: 20, minutes: 17 }], pass: 120, maxPlays: 2 },
-  2: { sections: [{ skill: "listening", count: 35, minutes: 25 }, { skill: "reading", count: 25, minutes: 22 }], pass: 120, maxPlays: 2 },
+  1: {
+    sections: [
+      { skill: "listening", count: 20, minutes: 12 },
+      { skill: "reading", count: 20, minutes: 20 },
+    ],
+    pass: 120,
+    maxPlays: 2,
+  },
+  2: {
+    sections: [
+      { skill: "listening", count: 25, minutes: 17 },
+      { skill: "reading", count: 25, minutes: 25 },
+      { skill: "writing", count: 10, minutes: 10 },
+    ],
+    pass: 180,
+    maxPlays: 2,
+  },
   3: {
     sections: [
-      { skill: "listening", count: 40, minutes: 35 },
+      { skill: "listening", count: 30, minutes: 23 },
       { skill: "reading", count: 30, minutes: 30 },
-      { skill: "writing", count: 10, minutes: 15 },
+      { skill: "writing", count: 10, minutes: 20 },
     ],
     pass: 180,
     maxPlays: 1,
   },
   4: {
     sections: [
-      { skill: "listening", count: 45, minutes: 30 },
-      { skill: "reading", count: 40, minutes: 40 },
-      { skill: "writing", count: 15, minutes: 25 },
+      { skill: "listening", count: 32, minutes: 20 },
+      { skill: "reading", count: 32, minutes: 30 },
+      { skill: "writing", count: 6, minutes: 25 },
     ],
     pass: 180,
     maxPlays: 1,

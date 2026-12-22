@@ -1,7 +1,7 @@
 import { stripTone } from "@/lib/pinyin";
 
 // Bỏ dấu câu (Latin + Trung), khoảng trắng và dấu ' của pinyin; chữ thường.
-const clean = (s: string) =>
+export const cleanText = (s: string) =>
   s
     .normalize("NFC")
     .toLowerCase()
@@ -12,10 +12,10 @@ const clean = (s: string) =>
  * không tính dấu câu, khoảng trắng, hoa thường. Pinyin gõ "v" thay "ü" cũng được.
  */
 export function matchesDictation(input: string, expected: { hanzi: string; pinyin: string }): boolean {
-  const got = clean(input).replace(/v/g, "ü");
+  const got = cleanText(input).replace(/v/g, "ü");
   if (!got) return false;
-  if (got === clean(expected.hanzi)) return true;
-  const pinyin = clean(expected.pinyin);
+  if (got === cleanText(expected.hanzi)) return true;
+  const pinyin = cleanText(expected.pinyin);
   return got === pinyin || stripTone(got) === stripTone(pinyin);
 }
 

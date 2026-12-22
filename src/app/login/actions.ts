@@ -1,26 +1,67 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { TOKEN_HOURS, createEmailToken, loginWithPassword, setPasswordWithToken } from "@/lib/accounts";
+import { SESSION_COOKIE, appUrl, authEnabled, emailSchema, passwordSchema, safeNext } from "@/lib/auth";
+import { PASSWORD_MAX, PASSWORD_MIN } from "@/lib/authPaths";
 import { getT } from "@/lib/lang-server";
-import { SESSION_COOKIE, SESSION_DAYS, authEnabled, checkPassword, createSessionValue, safeNext } from "@/lib/auth";
+import { sendMail } from "@/lib/mail";
+import { startSession } from "@/lib/session";
 
-export async function login(_prev: string | null, form: FormData): Promise<string | null> {
+export type FormState = { error?: string; sentTo?: string; email?: string };
+
+// Vercel tự đặt x-forwarded-for nên người gửi không giả được; tự host thì proxy phía trước phải ghi đè header này.
+const clientIp = async () => (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
+const field = (form: FormData, name: string) => String(form.get(name) ?? "");
+
+export async function login(_prev: FormState, form: FormData): Promise<FormState> {
   if (!authEnabled()) redirect("/");
-  const password = String(form.get("password") ?? "");
-  if (!checkPassword(password)) {
-    // Chậm lại một chút để đoán mật khẩu tốn thời gian hơn.
-    await new Promise((r) => setTimeout(r, 800));
-    return (await getT())("Sai mật khẩu.", "Wrong password.");
+  const t = await getT();
+  const email = emailSchema.safeParse(field(form, "email"));
+  const password = field(form, "password");
+  const wrong = { error: t("Sai email hoặc mật khẩu.", "Wrong email or password."), email: email.data };
+  if (!email.success || password.length > PASSWORD_MAX) return wrong;
+  const user = await loginWithPassword(email.data, password, await clientIp());
+  if (user === "limited") return { error: t("Thử quá nhiều lần. Đợi 15 phút rồi thử lại.", "Too many attempts. Wait 15 minutes and try again."), email: email.data };
+  if (user === "wrong") return wrong;
+  await startSession(user);
+  redirect(safeNext(field(form, "next")));
+}
+
+/** Gửi link đặt mật khẩu: dùng cho cả tạo tài khoản và quên mật khẩu, trả lời như nhau dù email đã có tài khoản hay chưa. */
+export async function requestLink(_prev: FormState, form: FormData): Promise<FormState> {
+  if (!authEnabled()) redirect("/");
+  const t = await getT();
+  const email = emailSchema.safeParse(field(form, "email"));
+  if (!email.success) return { error: t("Email không hợp lệ.", "That email address is not valid.") };
+  const token = await createEmailToken(email.data, await clientIp());
+  if (!token) return { error: t("Đã gửi quá nhiều mail. Đợi 1 giờ rồi thử lại.", "Too many emails sent. Wait an hour and try again."), email: email.data };
+  try {
+    await sendMail({
+      to: email.data,
+      subject: t("Xác nhận email – Học tiếng Trung HSK", "Confirm your email – Learn Chinese HSK"),
+      text: t(
+        `Bấm link dưới đây để xác nhận email và đặt mật khẩu. Link dùng được một lần, trong ${TOKEN_HOURS} giờ:\n\n${appUrl()}/set-password?token=${token}\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.`,
+        `Open this link to confirm your email and set a password. It works once, for ${TOKEN_HOURS} hour:\n\n${appUrl()}/set-password?token=${token}\n\nIf you did not ask for this, ignore this email.`,
+      ),
+    });
+  } catch (e) {
+    console.error("Gửi mail lỗi:", e);
+    return { error: t("Chưa gửi được mail. Hãy thử lại sau.", "The email could not be sent. Try again later."), email: email.data };
   }
-  (await cookies()).set(SESSION_COOKIE, createSessionValue(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_DAYS * 86_400,
-  });
-  redirect(safeNext(String(form.get("next") ?? "")));
+  return { sentTo: email.data };
+}
+
+export async function setPassword(_prev: FormState, form: FormData): Promise<FormState> {
+  if (!authEnabled()) redirect("/");
+  const t = await getT();
+  const password = passwordSchema.safeParse(field(form, "password"));
+  if (!password.success) return { error: t(`Mật khẩu cần từ ${PASSWORD_MIN} đến ${PASSWORD_MAX} ký tự.`, `Use ${PASSWORD_MIN} to ${PASSWORD_MAX} characters.`) };
+  const user = await setPasswordWithToken(field(form, "token"), password.data);
+  if (!user) return { error: t("Link đã hết hạn hoặc đã dùng. Hãy yêu cầu link mới.", "This link has expired or was already used. Request a new one.") };
+  await startSession(user);
+  redirect("/");
 }
 
 export async function logout() {

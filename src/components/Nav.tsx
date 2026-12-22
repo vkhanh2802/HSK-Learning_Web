@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "./LangProvider";
 
 type NavLink = { href: string; label: [vi: string, en: string] };
@@ -32,6 +32,7 @@ const items: NavItem[] = [
       { href: "/speaking", label: ["Nói", "Speaking"] },
       { href: "/reading", label: ["Đọc", "Reading"] },
       { href: "/writing", label: ["Viết", "Writing"] },
+      { href: "/mistakes", label: ["Sổ câu sai", "Mistakes"] },
     ],
   },
   { href: "/grammar", label: ["Ngữ pháp", "Grammar"] },
@@ -41,8 +42,12 @@ const items: NavItem[] = [
 
 const section = (href: string) => href.split("/")[1];
 
-export default function Nav() {
+/** `children`: các nút (ngôn ngữ, sáng/tối, đăng xuất) hiện cuối menu trên màn hình hẹp. */
+export default function Nav({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // Nhớ trang lúc mở menu: chuyển trang thì menu tự đóng.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
   const i = useLang() === "en" ? 1 : 0;
   const navRef = useRef<HTMLElement>(null);
   const isActive = (href: string) =>
@@ -53,6 +58,7 @@ export default function Nav() {
       navRef.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((d) => {
         d.open = false;
       });
+      setOpenAt(null);
     };
     const onPointer = (e: PointerEvent) => {
       if (!navRef.current?.contains(e.target as Node)) closeAll();
@@ -80,7 +86,20 @@ export default function Nav() {
 
   return (
     <nav ref={navRef} aria-label={i ? "Main navigation" : "Điều hướng chính"}>
-      <ul className="cir-tabs flex-wrap">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="nav-panel"
+        onClick={() => setOpenAt(open ? null : pathname)}
+        className="nav-toggle glass"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d={open ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} />
+        </svg>
+        {i ? "Menu" : "Danh mục"}
+      </button>
+      <div id="nav-panel" className="nav-panel" data-open={open}>
+      <ul className="cir-tabs">
         {items.map((item) =>
           "href" in item ? (
             <li key={item.label[0]}>
@@ -129,6 +148,8 @@ export default function Nav() {
           ),
         )}
       </ul>
+      <div className="nav-extras">{children}</div>
+      </div>
     </nav>
   );
 }

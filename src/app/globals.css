@@ -885,6 +885,75 @@ header .motion-nav-menu {
   padding: 5px;
 }
 
+/* Màn hình hẹp: thanh điều hướng thu vào nút "Danh mục", mở ra thành bảng dọc dưới header. */
+.nav-toggle,
+.nav-extras {
+  display: none;
+}
+@media (width < 72rem) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 46px;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline: 0.75rem;
+    max-height: calc(100svh - 6rem);
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 1.5rem;
+    background: rgb(24 22 20 / 0.96);
+    box-shadow: 0 16px 34px -12px rgb(0 0 0 / 0.55);
+  }
+  .nav-panel:not([data-open="true"]) {
+    display: none;
+  }
+  .nav-panel .cir-tabs {
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .nav-panel .cir-tabs__t {
+    display: flex;
+    justify-content: flex-start;
+    height: 44px;
+  }
+  .nav-panel .motion-nav-menu {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 0.5rem;
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: none;
+  }
+  .nav-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+}
+/* Vừa đủ rộng cho một hàng. */
+@media (72rem <= width < 80rem) {
+  .cir-tabs__t {
+    padding-inline: 10px;
+  }
+}
+
 /* Nút loa + hộp thanh âm lượng bung ra khi bấm. */
 .uv-vol-btn {
   display: grid;

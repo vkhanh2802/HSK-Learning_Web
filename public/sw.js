@@ -3,7 +3,7 @@
 // - Trang (điều hướng) và /api/offline-deck: lấy mạng trước, lưu bản sao; mất mạng thì dùng bản đã lưu,
 //   trang chưa từng mở thì chuyển sang /offline (ôn thẻ từ bộ từ đã lưu).
 // Đổi VERSION khi sửa file này để xoá cache cũ.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `web-chinese-${VERSION}`;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -16,6 +16,9 @@ self.addEventListener("activate", (event) => {
       .then(() => self.clients.claim()),
   );
 });
+
+// Trang đăng nhập và link đặt mật khẩu (có token trong địa chỉ): không bao giờ lưu.
+const isAuth = (url) => ["/login", "/signup", "/set-password"].includes(url.pathname) || url.pathname.startsWith("/api/auth/");
 
 const isStatic = (url) =>
   url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/images/") || url.pathname.startsWith("/icons/");
@@ -50,5 +53,5 @@ self.addEventListener("fetch", (event) => {
   if (isStatic(url)) event.respondWith(cacheFirst(request));
   else if (url.pathname === "/api/offline-deck") event.respondWith(networkFirst(request));
   else if (url.pathname === "/offline") event.respondWith(networkFirst(request, "/offline"));
-  else if (request.mode === "navigate" && url.pathname !== "/login") event.respondWith(networkFirst(request, "/offline"));
+  else if (request.mode === "navigate" && !isAuth(url)) event.respondWith(networkFirst(request, "/offline"));
 });

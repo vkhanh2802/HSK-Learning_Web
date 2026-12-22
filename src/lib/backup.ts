@@ -75,14 +75,21 @@ function mapAnswers(json: string, maps: Maps, dir: "toKey" | "toId") {
   return JSON.stringify(answers.flatMap((a) => (mapRef(a.ref, maps, dir) ? [{ ...a, ref: mapRef(a.ref, maps, dir) }] : [])));
 }
 
-export async function exportBackup(): Promise<Backup> {
+/** Lượt làm trong đề thi lưu ref theo id; đổi sang khoá tự nhiên để sổ câu sai không trỏ nhầm câu ở DB khác. */
+function mapResponse(json: string | null, maps: Maps, dir: "toKey" | "toId") {
+  if (!json?.startsWith('{"mock":')) return json;
+  const r = JSON.parse(json) as { ref: string | null };
+  return JSON.stringify({ ...r, ref: r.ref && mapRef(r.ref, maps, dir) });
+}
+
+export async function exportBackup(userId: number): Promise<Backup> {
   const maps = await keyMaps();
   const [lessons, cards, attempts, tests, settings] = await Promise.all([
-    prisma.lesson.findMany({ where: { doneAt: { not: null } }, select: { levelId: true, order: true, doneAt: true } }),
-    prisma.reviewCard.findMany({ where: { itemType: "word" } }),
-    prisma.attempt.findMany({ orderBy: { id: "asc" } }),
-    prisma.mockTest.findMany({ where: { results: { some: {} } }, include: { results: true } }),
-    prisma.setting.findMany(),
+    prisma.lessonDone.findMany({ where: { userId }, select: { doneAt: true, lesson: { select: { levelId: true, order: true } } } }),
+    prisma.reviewCard.findMany({ where: { userId, itemType: "word" } }),
+    prisma.attempt.findMany({ where: { userId }, orderBy: { id: "asc" } }),
+    prisma.mockTest.findMany({ where: { userId, results: { some: {} } }, include: { results: true } }),
+    prisma.setting.findMany({ where: { userId }, select: { key: true, value: true } }),
   ]);
   const cardById = new Map(cards.map((c) => [c.id, c]));
   const cardRef = (id: number | null) => {
@@ -95,7 +102,7 @@ export async function exportBackup(): Promise<Backup> {
     app: "web_chinese",
     version: 1,
     exportedAt: new Date(),
-    lessons: lessons.map((l) => ({ level: l.levelId, order: l.order, doneAt: l.doneAt! })),
+    lessons: lessons.map((l) => ({ level: l.lesson.levelId, order: l.lesson.order, doneAt: l.doneAt })),
     cards: cards.flatMap((c) => {
       const item = maps.word.toKey.get(c.itemId);
       return item ? [{ itemType: "word" as const, item, mode: c.mode, fsrs: c.fsrs, due: c.due, suspended: c.suspended }] : [];
@@ -106,7 +113,7 @@ export async function exportBackup(): Promise<Backup> {
       skill: a.skill,
       correct: a.correct,
       rating: a.rating,
-      response: a.response,
+      response: mapResponse(a.response, maps, "toKey"),
       durationMs: a.durationMs,
       createdAt: a.createdAt,
     })),
@@ -120,10 +127,10 @@ export async function exportBackup(): Promise<Backup> {
 }
 
 /**
- * Thay toàn bộ tiến độ hiện tại bằng nội dung backup (trong một transaction).
+ * Thay toàn bộ tiến độ hiện tại của một người bằng nội dung backup (trong một transaction).
  * Mục trỏ tới từ/bài tập không còn trong dữ liệu hiện tại bị bỏ qua và được đếm vào `skipped`.
  */
-export async function importBackup(input: unknown) {
+export async function importBackup(userId: number, input: unknown) {
   const b = backupSchema.parse(input);
   const maps = await keyMaps();
   const lessons = await prisma.lesson.findMany({ select: { id: true, levelId: true, order: true } });
@@ -132,16 +139,16 @@ export async function importBackup(input: unknown) {
 
   return prisma.$transaction(
     async (tx) => {
-      await tx.attempt.deleteMany();
-      await tx.mockResult.deleteMany();
-      await tx.mockTest.deleteMany();
-      await tx.reviewCard.deleteMany();
-      await tx.setting.deleteMany();
-      await tx.lesson.updateMany({ data: { doneAt: null } });
+      const mine = { where: { userId } };
+      await tx.attempt.deleteMany(mine);
+      await tx.mockTest.deleteMany(mine); // MockResult xoá theo
+      await tx.reviewCard.deleteMany(mine);
+      await tx.setting.deleteMany(mine);
+      await tx.lessonDone.deleteMany(mine);
 
       for (const l of b.lessons) {
         const id = lessonId.get(`${l.level}:${l.order}`);
-        if (id) await tx.lesson.update({ where: { id }, data: { doneAt: l.doneAt } });
+        if (id) await tx.lessonDone.create({ data: { userId, lessonId: id, doneAt: l.doneAt } });
         else skipped++;
       }
 
@@ -153,35 +160,36 @@ export async function importBackup(input: unknown) {
         if (itemId === undefined) skipped++;
         return itemId === undefined
           ? []
-          : [{ itemType: "word", itemId, mode: c.mode, fsrs: c.fsrs, due: c.due, suspended: c.suspended }];
+          : [{ userId, itemType: "word", itemId, mode: c.mode, fsrs: c.fsrs, due: c.due, suspended: c.suspended }];
       });
       await tx.reviewCard.createMany({ data: cardRows });
       const wordById = maps.word.toKey;
-      for (const row of await tx.reviewCard.findMany({ select: { id: true, itemId: true, mode: true } }))
+      for (const row of await tx.reviewCard.findMany({ ...mine, select: { id: true, itemId: true, mode: true } }))
         cardIds.set(ck({ item: wordById.get(row.itemId)!, mode: row.mode }), row.id);
 
       await tx.attempt.createMany({
         data: b.attempts.map((a) => ({
+          userId,
           exerciseId: a.exercise === null ? null : (maps.ex.toId.get(a.exercise) ?? null),
           cardId: a.card ? (cardIds.get(ck(a.card)) ?? null) : null,
           skill: a.skill,
           correct: a.correct,
           rating: a.rating,
-          response: a.response,
+          response: mapResponse(a.response, maps, "toId"),
           durationMs: a.durationMs,
           createdAt: a.createdAt,
         })),
       });
 
       for (const t of b.mockTests) {
-        const test = await tx.mockTest.create({ data: { levelId: t.level, sections: mapSections(t.sections, maps, "toId") } });
+        const test = await tx.mockTest.create({ data: { userId, levelId: t.level, sections: mapSections(t.sections, maps, "toId") } });
         for (const r of t.results)
           await tx.mockResult.create({
             data: { mockTestId: test.id, scores: r.scores, answers: mapAnswers(r.answers, maps, "toId"), createdAt: r.createdAt },
           });
       }
 
-      for (const s of b.settings) await tx.setting.create({ data: s });
+      for (const s of b.settings) await tx.setting.create({ data: { userId, ...s } });
 
       return {
         lessons: b.lessons.length,

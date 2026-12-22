@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { submitMockTest } from "@/app/actions";
 import { ReorderSentence } from "@/components/GrammarPractice";
 import { useT } from "@/components/LangProvider";
@@ -28,7 +28,7 @@ function Zh({ hanzi, pinyin, showPinyin }: { hanzi: string; pinyin?: string; sho
   );
 }
 
-function PassageText({ lines, showPinyin }: { lines: Token[][]; showPinyin: boolean }) {
+export function PassageText({ lines, showPinyin }: { lines: Token[][]; showPinyin: boolean }) {
   return (
     <div lang="zh-CN" className="mb-3 rounded bg-muted p-4 text-xl leading-loose">
       {lines.map((line, i) => (
@@ -49,7 +49,7 @@ function PassageText({ lines, showPinyin }: { lines: Token[][]; showPinyin: bool
   );
 }
 
-function ItemBody({
+export function ItemBody({
   item,
   value,
   set,
@@ -61,6 +61,7 @@ function ItemBody({
   value: Response | undefined;
   set: (v: Response) => void;
   showPinyin: boolean;
+  /** Infinity: nghe không giới hạn (sổ câu sai). */
   playsLeft: number;
   play: () => void;
 }) {
@@ -71,7 +72,7 @@ function ItemBody({
       return (
         <div>
           <p className="mb-2">{tx("Sắp xếp thành câu:", "Reorder into a sentence:")} {ex.vi}</p>
-          <ReorderSentence words={ex.words} disabled={false} onChange={set} />
+          <ReorderSentence words={ex.words} disabled={false} onChange={set} initial={Array.isArray(value) ? value : undefined} />
         </div>
       );
     return (
@@ -145,7 +146,7 @@ function ItemBody({
     return (
       <div>
         <p className="mb-2">{tx("Sắp xếp thành câu:", "Reorder into a sentence:")} {ex.payload.vi}</p>
-        <ReorderSentence words={ex.payload.words} disabled={false} onChange={set} />
+        <ReorderSentence words={ex.payload.words} disabled={false} onChange={set} initial={Array.isArray(value) ? value : undefined} />
       </div>
     );
   if (ex.type === "compose") return null; // không có trong đề (cần AI chấm)
@@ -159,7 +160,7 @@ function ItemBody({
         disabled={playsLeft <= 0}
         className="rounded bg-accent px-3 py-1.5 font-semibold text-background disabled:opacity-40"
       >
-        🔊 {tx("Nghe", "Listen")} {playsLeft > 0 ? tx(`(còn ${playsLeft} lần)`, `(${playsLeft} left)`) : tx("(hết lượt)", "(no plays left)")}
+        🔊 {tx("Nghe", "Listen")} {playsLeft === Infinity ? "" : playsLeft > 0 ? tx(`(còn ${playsLeft} lần)`, `(${playsLeft} left)`) : tx("(hết lượt)", "(no plays left)")}
       </button>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {ex.type === "picture_tf" && (
@@ -213,34 +214,56 @@ const fmt = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
+// Bài đang làm dở lưu ở localStorage để tải lại trang không mất. Giờ vẫn chạy trong lúc đóng trang, như thi thật.
+type Draft = { idx: number; deadline: number | null; answers: Record<string, Response>; plays: Record<string, number> };
+const draftKey = (testId: number) => `mock-test-${testId}`;
+
+function loadDraft(testId: number, sections: number): Draft {
+  try {
+    const d = JSON.parse(localStorage.getItem(draftKey(testId)) ?? "null") as Draft | null;
+    if (d && Number.isInteger(d.idx) && d.idx >= 0 && d.idx < sections && d.answers && d.plays) return d;
+  } catch {} // storage bị chặn hoặc dữ liệu hỏng: làm lại từ đầu
+  return { idx: 0, deadline: null, answers: {}, plays: {} };
+}
+
+function saveDraft(testId: number, draft: Draft | null) {
+  try {
+    if (draft) localStorage.setItem(draftKey(testId), JSON.stringify(draft));
+    else localStorage.removeItem(draftKey(testId));
+  } catch {} // không lưu được thì vẫn thi bình thường
+}
+
+type RunnerProps = { testId: number; level: number; maxPlays: number; sections: RunnerSection[] };
+const noSubscribe = () => () => {};
+
+/** Chỉ dựng bài thi ở client vì trạng thái ban đầu nằm trong localStorage. */
+export default function MockTestRunner(props: RunnerProps) {
+  const client = useSyncExternalStore(noSubscribe, () => true, () => false);
+  return client ? <Runner key={props.testId} {...props} /> : null;
+}
+
 /**
  * Làm một đề thi thử: từng phần có đồng hồ đếm ngược, hết giờ tự sang phần sau; bài nghe giới hạn số lần nghe.
  * Chưa chấm gì ở client — nộp cả bài một lần cho server action submitMockTest.
- * shortcut: bài làm chỉ giữ trong bộ nhớ trang, tải lại trang là mất; lưu localStorage nếu cần làm tiếp sau khi tải lại.
  */
-export default function MockTestRunner({
-  testId,
-  level,
-  maxPlays,
-  sections,
-}: {
-  testId: number;
-  level: number;
-  maxPlays: number;
-  sections: RunnerSection[];
-}) {
+function Runner({ testId, level, maxPlays, sections }: RunnerProps) {
   const router = useRouter();
   const tx = useT();
   const skillName = (s: Skill) => tx(SKILL_VI[s], SKILL_EN[s]);
-  const [idx, setIdx] = useState(0);
-  const [deadline, setDeadline] = useState<number | null>(null);
-  const [now, setNow] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, Response>>({});
-  const [plays, setPlays] = useState<Record<string, number>>({});
+  const [draft] = useState(() => loadDraft(testId, sections.length));
+  const [idx, setIdx] = useState(draft.idx);
+  const [deadline, setDeadline] = useState(draft.deadline);
+  const [now, setNow] = useState(() => Date.now());
+  const [answers, setAnswers] = useState(draft.answers);
+  const [plays, setPlays] = useState(draft.plays);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [pending, startTransition] = useTransition();
   const showPinyin = level <= 2;
+
+  useEffect(() => {
+    saveDraft(testId, submitted ? null : { idx, deadline, answers, plays });
+  }, [testId, submitted, idx, deadline, answers, plays]);
 
   const section = sections[idx];
   const last = idx === sections.length - 1;

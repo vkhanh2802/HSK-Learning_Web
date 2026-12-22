@@ -473,5 +473,1051 @@
         "vi": "Tôi muốn uống nước."
       }
     ]
+  },
+  {
+    "key": "hsk1-listening-21",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "茶",
+        "pinyin": "chá",
+        "vi": "trà"
+      }
+    ],
+    "picture": {
+      "emoji": "🍵",
+      "image": "/images/tea.jpg",
+      "label": "tách trà"
+    },
+    "answer": true
+  },
+  {
+    "key": "hsk1-listening-22",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "狗",
+        "pinyin": "gǒu",
+        "vi": "con chó"
+      }
+    ],
+    "picture": {
+      "emoji": "🐶",
+      "image": "/images/dog.jpg",
+      "label": "con chó"
+    },
+    "answer": true
+  },
+  {
+    "key": "hsk1-listening-23",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "椅子",
+        "pinyin": "yǐzi",
+        "vi": "cái ghế"
+      }
+    ],
+    "picture": {
+      "emoji": "🪑",
+      "image": "/images/chair.webp",
+      "label": "cái ghế"
+    },
+    "answer": true
+  },
+  {
+    "key": "hsk1-listening-24",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "水",
+        "pinyin": "shuǐ",
+        "vi": "nước"
+      }
+    ],
+    "picture": {
+      "emoji": "🥛",
+      "image": "/images/milk.jpg",
+      "label": "sữa"
+    },
+    "answer": false
+  },
+  {
+    "key": "hsk1-listening-25",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "米饭",
+        "pinyin": "mǐfàn",
+        "vi": "cơm"
+      }
+    ],
+    "picture": {
+      "emoji": "🍜",
+      "image": "/images/noodles.jpg",
+      "label": "mì"
+    },
+    "answer": false
+  },
+  {
+    "key": "hsk1-listening-26",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "睡觉",
+        "pinyin": "shuìjiào",
+        "vi": "ngủ"
+      }
+    ],
+    "picture": {
+      "emoji": "😴",
+      "image": "/images/sleeping.jpg",
+      "label": "ngủ"
+    },
+    "answer": true
+  },
+  {
+    "key": "hsk1-listening-27",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "衣服",
+        "pinyin": "yīfu",
+        "vi": "quần áo"
+      }
+    ],
+    "picture": {
+      "emoji": "👕",
+      "image": "/images/clothes.jpg",
+      "label": "quần áo"
+    },
+    "answer": true
+  },
+  {
+    "key": "hsk1-listening-28",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "看书",
+        "pinyin": "kàn shū",
+        "vi": "đọc sách"
+      }
+    ],
+    "picture": {
+      "emoji": "📖",
+      "image": "/images/reading.webp",
+      "label": "đọc sách"
+    },
+    "answer": true
+  },
+  {
+    "key": "hsk1-listening-29",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "火车站",
+        "pinyin": "huǒchēzhàn",
+        "vi": "ga tàu hỏa"
+      }
+    ],
+    "picture": {
+      "emoji": "✈️",
+      "image": "/images/airplane.webp",
+      "label": "máy bay"
+    },
+    "answer": false
+  },
+  {
+    "key": "hsk1-listening-30",
+    "type": "picture_tf",
+    "audio": [
+      {
+        "hanzi": "很冷",
+        "pinyin": "hěn lěng",
+        "vi": "rất lạnh"
+      }
+    ],
+    "picture": {
+      "emoji": "☀️",
+      "image": "/images/sunny.webp",
+      "label": "trời nắng"
+    },
+    "answer": false
+  },
+  {
+    "key": "hsk1-listening-31",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "我想吃苹果。",
+        "pinyin": "Wǒ xiǎng chī píngguǒ.",
+        "vi": "Tôi muốn ăn táo."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "🍎",
+        "image": "/images/apple.webp",
+        "label": "quả táo"
+      },
+      {
+        "emoji": "🐟",
+        "image": "/images/fish.webp",
+        "label": "con cá"
+      },
+      {
+        "emoji": "🍚",
+        "image": "/images/rice.jpg",
+        "label": "cơm"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-32",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "妈妈在看书。",
+        "pinyin": "Māma zài kàn shū.",
+        "vi": "Mẹ đang đọc sách."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "😴",
+        "image": "/images/sleeping.jpg",
+        "label": "ngủ"
+      },
+      {
+        "emoji": "🍵",
+        "image": "/images/tea.jpg",
+        "label": "tách trà"
+      },
+      {
+        "emoji": "📖",
+        "image": "/images/reading.webp",
+        "label": "đọc sách"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-33",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "我的狗很漂亮。",
+        "pinyin": "Wǒ de gǒu hěn piàoliang.",
+        "vi": "Con chó của tôi rất đẹp."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "🐶",
+        "image": "/images/dog.jpg",
+        "label": "con chó"
+      },
+      {
+        "emoji": "🐱",
+        "image": "/images/cat.webp",
+        "label": "con mèo"
+      },
+      {
+        "emoji": "🐟",
+        "image": "/images/fish.webp",
+        "label": "con cá"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-34",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "我们坐出租车去饭馆。",
+        "pinyin": "Wǒmen zuò chūzūchē qù fànguǎn.",
+        "vi": "Chúng tôi đi taxi đến quán ăn."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "🚌",
+        "image": "/images/bus.webp",
+        "label": "xe buýt"
+      },
+      {
+        "emoji": "🚕",
+        "image": "/images/taxi.webp",
+        "label": "xe taxi"
+      },
+      {
+        "emoji": "🚆",
+        "image": "/images/train.webp",
+        "label": "tàu hỏa"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-35",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "昨天下雨了。",
+        "pinyin": "Zuótiān xià yǔ le.",
+        "vi": "Hôm qua trời mưa."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "☀️",
+        "image": "/images/sunny.webp",
+        "label": "trời nắng"
+      },
+      {
+        "emoji": "❄️",
+        "image": "/images/snow.jpg",
+        "label": "trời tuyết"
+      },
+      {
+        "emoji": "🌧️",
+        "image": "/images/rain.webp",
+        "label": "trời mưa"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-36",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "请喝水。",
+        "pinyin": "Qǐng hē shuǐ.",
+        "vi": "Mời uống nước."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "🥛",
+        "image": "/images/milk.jpg",
+        "label": "sữa"
+      },
+      {
+        "emoji": "💧",
+        "image": "/images/water.webp",
+        "label": "nước"
+      },
+      {
+        "emoji": "☕",
+        "image": "/images/coffee.jpg",
+        "label": "cà phê"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-37",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "中午我们吃米饭。",
+        "pinyin": "Zhōngwǔ wǒmen chī mǐfàn.",
+        "vi": "Buổi trưa chúng tôi ăn cơm."
+      }
+    ],
+    "options": [
+      {
+        "emoji": "🍜",
+        "image": "/images/noodles.jpg",
+        "label": "mì"
+      },
+      {
+        "emoji": "🥚",
+        "image": "/images/egg.jpg",
+        "label": "trứng gà"
+      },
+      {
+        "emoji": "🍚",
+        "image": "/images/rice.jpg",
+        "label": "cơm"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-38",
+    "type": "picture_mcq",
+    "audio": [
+      {
+        "hanzi": "这个椅子多少钱？",
+        "pinyin": "Zhège yǐzi duōshao qián?",
+        "vi": "Cái ghế này bao nhiêu tiền?"
+      }
+    ],
+    "options": [
+      {
+        "emoji": "🪑",
+        "image": "/images/chair.webp",
+        "label": "cái ghế"
+      },
+      {
+        "emoji": "👕",
+        "image": "/images/clothes.jpg",
+        "label": "quần áo"
+      },
+      {
+        "emoji": "🍎",
+        "image": "/images/apple.webp",
+        "label": "quả táo"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-39",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "你几岁了？",
+        "pinyin": "Nǐ jǐ suì le?",
+        "vi": "Cháu mấy tuổi rồi?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "我七岁。",
+        "pinyin": "Wǒ qī suì.",
+        "vi": "Cháu bảy tuổi."
+      }
+    ],
+    "question": {
+      "hanzi": "女的几岁？",
+      "pinyin": "Nǚ de jǐ suì?",
+      "vi": "Người nữ mấy tuổi?"
+    },
+    "options": [
+      {
+        "hanzi": "九岁",
+        "pinyin": "jiǔ suì"
+      },
+      {
+        "hanzi": "七岁",
+        "pinyin": "qī suì"
+      },
+      {
+        "hanzi": "六岁",
+        "pinyin": "liù suì"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-40",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "你会说汉语吗？",
+        "pinyin": "Nǐ huì shuō Hànyǔ ma?",
+        "vi": "Bạn biết nói tiếng Trung không?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "我会说，不会写字。",
+        "pinyin": "Wǒ huì shuō, bú huì xiě zì.",
+        "vi": "Tôi biết nói, không biết viết chữ."
+      }
+    ],
+    "question": {
+      "hanzi": "男的不会做什么？",
+      "pinyin": "Nán de bú huì zuò shénme?",
+      "vi": "Người nam không biết làm gì?"
+    },
+    "options": [
+      {
+        "hanzi": "写字",
+        "pinyin": "xiě zì"
+      },
+      {
+        "hanzi": "说汉语",
+        "pinyin": "shuō Hànyǔ"
+      },
+      {
+        "hanzi": "听汉语",
+        "pinyin": "tīng Hànyǔ"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-41",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "你家有几个人？",
+        "pinyin": "Nǐ jiā yǒu jǐ ge rén?",
+        "vi": "Nhà bạn có mấy người?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "四个人，爸爸、妈妈、我和我儿子。",
+        "pinyin": "Sì ge rén, bàba, māma, wǒ hé wǒ érzi.",
+        "vi": "Bốn người: bố, mẹ, tôi và con trai tôi."
+      }
+    ],
+    "question": {
+      "hanzi": "女的家有几个人？",
+      "pinyin": "Nǚ de jiā yǒu jǐ ge rén?",
+      "vi": "Nhà người nữ có mấy người?"
+    },
+    "options": [
+      {
+        "hanzi": "五个",
+        "pinyin": "wǔ ge"
+      },
+      {
+        "hanzi": "四个",
+        "pinyin": "sì ge"
+      },
+      {
+        "hanzi": "三个",
+        "pinyin": "sān ge"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-42",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "今天几月几日？",
+        "pinyin": "Jīntiān jǐ yuè jǐ rì?",
+        "vi": "Hôm nay ngày mấy tháng mấy?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "八月二日。",
+        "pinyin": "Bā yuè èr rì.",
+        "vi": "Ngày 2 tháng 8."
+      }
+    ],
+    "question": {
+      "hanzi": "今天几月几日？",
+      "pinyin": "Jīntiān jǐ yuè jǐ rì?",
+      "vi": "Hôm nay ngày mấy tháng mấy?"
+    },
+    "options": [
+      {
+        "hanzi": "二月八日",
+        "pinyin": "èr yuè bā rì"
+      },
+      {
+        "hanzi": "八月十日",
+        "pinyin": "bā yuè shí rì"
+      },
+      {
+        "hanzi": "八月二日",
+        "pinyin": "bā yuè èr rì"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-43",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "你想吃什么？",
+        "pinyin": "Nǐ xiǎng chī shénme?",
+        "vi": "Bạn muốn ăn gì?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "我想吃中国菜。",
+        "pinyin": "Wǒ xiǎng chī Zhōngguó cài.",
+        "vi": "Tôi muốn ăn món Trung Quốc."
+      }
+    ],
+    "question": {
+      "hanzi": "女的想吃什么？",
+      "pinyin": "Nǚ de xiǎng chī shénme?",
+      "vi": "Người nữ muốn ăn gì?"
+    },
+    "options": [
+      {
+        "hanzi": "中国菜",
+        "pinyin": "Zhōngguó cài"
+      },
+      {
+        "hanzi": "水果",
+        "pinyin": "shuǐguǒ"
+      },
+      {
+        "hanzi": "苹果",
+        "pinyin": "píngguǒ"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-44",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "你的电脑呢？",
+        "pinyin": "Nǐ de diànnǎo ne?",
+        "vi": "Máy tính của bạn đâu?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "在桌子上。",
+        "pinyin": "Zài zhuōzi shang.",
+        "vi": "Ở trên bàn."
+      }
+    ],
+    "question": {
+      "hanzi": "电脑在哪儿？",
+      "pinyin": "Diànnǎo zài nǎr?",
+      "vi": "Máy tính ở đâu?"
+    },
+    "options": [
+      {
+        "hanzi": "椅子上",
+        "pinyin": "yǐzi shang"
+      },
+      {
+        "hanzi": "学校里",
+        "pinyin": "xuéxiào lǐ"
+      },
+      {
+        "hanzi": "桌子上",
+        "pinyin": "zhuōzi shang"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-45",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "他是谁？",
+        "pinyin": "Tā shì shéi?",
+        "vi": "Anh ấy là ai?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "他是我的同学。",
+        "pinyin": "Tā shì wǒ de tóngxué.",
+        "vi": "Anh ấy là bạn học của tôi."
+      }
+    ],
+    "question": {
+      "hanzi": "他是谁？",
+      "pinyin": "Tā shì shéi?",
+      "vi": "Anh ấy là ai?"
+    },
+    "options": [
+      {
+        "hanzi": "女的同学",
+        "pinyin": "nǚ de tóngxué"
+      },
+      {
+        "hanzi": "女的老师",
+        "pinyin": "nǚ de lǎoshī"
+      },
+      {
+        "hanzi": "女的儿子",
+        "pinyin": "nǚ de érzi"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-46",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "喂，你在做什么？",
+        "pinyin": "Wéi, nǐ zài zuò shénme?",
+        "vi": "Alô, bạn đang làm gì đấy?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "我在看电视。",
+        "pinyin": "Wǒ zài kàn diànshì.",
+        "vi": "Tôi đang xem tivi."
+      }
+    ],
+    "question": {
+      "hanzi": "男的在做什么？",
+      "pinyin": "Nán de zài zuò shénme?",
+      "vi": "Người nam đang làm gì?"
+    },
+    "options": [
+      {
+        "hanzi": "睡觉",
+        "pinyin": "shuìjiào"
+      },
+      {
+        "hanzi": "看电视",
+        "pinyin": "kàn diànshì"
+      },
+      {
+        "hanzi": "看书",
+        "pinyin": "kàn shū"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-47",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "现在几点了？",
+        "pinyin": "Xiànzài jǐ diǎn le?",
+        "vi": "Bây giờ mấy giờ rồi?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "三点。你几点去医院？",
+        "pinyin": "Sān diǎn. Nǐ jǐ diǎn qù yīyuàn?",
+        "vi": "Ba giờ. Mấy giờ bạn đi bệnh viện?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "四点。",
+        "pinyin": "Sì diǎn.",
+        "vi": "Bốn giờ."
+      }
+    ],
+    "question": {
+      "hanzi": "男的几点去医院？",
+      "pinyin": "Nán de jǐ diǎn qù yīyuàn?",
+      "vi": "Người nam mấy giờ đi bệnh viện?"
+    },
+    "options": [
+      {
+        "hanzi": "三点",
+        "pinyin": "sān diǎn"
+      },
+      {
+        "hanzi": "五点",
+        "pinyin": "wǔ diǎn"
+      },
+      {
+        "hanzi": "四点",
+        "pinyin": "sì diǎn"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-48",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "你怎么去北京？",
+        "pinyin": "Nǐ zěnme qù Běijīng?",
+        "vi": "Bạn đi Bắc Kinh bằng gì?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "我坐飞机去。",
+        "pinyin": "Wǒ zuò fēijī qù.",
+        "vi": "Tôi đi máy bay."
+      }
+    ],
+    "question": {
+      "hanzi": "男的怎么去北京？",
+      "pinyin": "Nán de zěnme qù Běijīng?",
+      "vi": "Người nam đi Bắc Kinh bằng gì?"
+    },
+    "options": [
+      {
+        "hanzi": "坐出租车",
+        "pinyin": "zuò chūzūchē"
+      },
+      {
+        "hanzi": "坐飞机",
+        "pinyin": "zuò fēijī"
+      },
+      {
+        "hanzi": "坐火车",
+        "pinyin": "zuò huǒchē"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-49",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "你住在家里吗？",
+        "pinyin": "Nǐ zhù zài jiā lǐ ma?",
+        "vi": "Bạn sống ở nhà à?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "不，我住在学校里。",
+        "pinyin": "Bù, wǒ zhù zài xuéxiào lǐ.",
+        "vi": "Không, tôi sống trong trường."
+      }
+    ],
+    "question": {
+      "hanzi": "女的住在哪儿？",
+      "pinyin": "Nǚ de zhù zài nǎr?",
+      "vi": "Người nữ sống ở đâu?"
+    },
+    "options": [
+      {
+        "hanzi": "家里",
+        "pinyin": "jiā lǐ"
+      },
+      {
+        "hanzi": "医院里",
+        "pinyin": "yīyuàn lǐ"
+      },
+      {
+        "hanzi": "学校里",
+        "pinyin": "xuéxiào lǐ"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-50",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "你的衣服很漂亮，在哪儿买的？",
+        "pinyin": "Nǐ de yīfu hěn piàoliang, zài nǎr mǎi de?",
+        "vi": "Áo của bạn đẹp quá, mua ở đâu thế?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "谢谢，是在北京买的。",
+        "pinyin": "Xièxie, shì zài Běijīng mǎi de.",
+        "vi": "Cảm ơn, mua ở Bắc Kinh."
+      }
+    ],
+    "question": {
+      "hanzi": "衣服是在哪儿买的？",
+      "pinyin": "Yīfu shì zài nǎr mǎi de?",
+      "vi": "Quần áo mua ở đâu?"
+    },
+    "options": [
+      {
+        "hanzi": "北京",
+        "pinyin": "Běijīng"
+      },
+      {
+        "hanzi": "学校",
+        "pinyin": "xuéxiào"
+      },
+      {
+        "hanzi": "火车站",
+        "pinyin": "huǒchēzhàn"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-51",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nam",
+        "hanzi": "小姐，你想喝什么？",
+        "pinyin": "Xiǎojie, nǐ xiǎng hē shénme?",
+        "vi": "Cô ơi, cô muốn uống gì?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "有茶吗？",
+        "pinyin": "Yǒu chá ma?",
+        "vi": "Có trà không?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "没有茶，有水。",
+        "pinyin": "Méiyǒu chá, yǒu shuǐ.",
+        "vi": "Không có trà, có nước."
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "好，我喝水。",
+        "pinyin": "Hǎo, wǒ hē shuǐ.",
+        "vi": "Được, tôi uống nước."
+      }
+    ],
+    "question": {
+      "hanzi": "女的喝什么？",
+      "pinyin": "Nǚ de hē shénme?",
+      "vi": "Người nữ uống gì?"
+    },
+    "options": [
+      {
+        "hanzi": "不喝东西",
+        "pinyin": "bù hē dōngxi"
+      },
+      {
+        "hanzi": "水",
+        "pinyin": "shuǐ"
+      },
+      {
+        "hanzi": "茶",
+        "pinyin": "chá"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-52",
+    "type": "mcq",
+    "audio": [
+      {
+        "speaker": "nữ",
+        "hanzi": "我们星期六去看电影，怎么样？",
+        "pinyin": "Wǒmen xīngqīliù qù kàn diànyǐng, zěnmeyàng?",
+        "vi": "Thứ bảy chúng mình đi xem phim nhé?"
+      },
+      {
+        "speaker": "nam",
+        "hanzi": "星期六我工作。星期日呢？",
+        "pinyin": "Xīngqīliù wǒ gōngzuò. Xīngqīrì ne?",
+        "vi": "Thứ bảy tôi đi làm. Chủ nhật thì sao?"
+      },
+      {
+        "speaker": "nữ",
+        "hanzi": "好，星期日去。",
+        "pinyin": "Hǎo, xīngqīrì qù.",
+        "vi": "Được, chủ nhật đi."
+      }
+    ],
+    "question": {
+      "hanzi": "他们星期几去看电影？",
+      "pinyin": "Tāmen xīngqī jǐ qù kàn diànyǐng?",
+      "vi": "Họ đi xem phim vào thứ mấy?"
+    },
+    "options": [
+      {
+        "hanzi": "星期日",
+        "pinyin": "xīngqīrì"
+      },
+      {
+        "hanzi": "星期六",
+        "pinyin": "xīngqīliù"
+      },
+      {
+        "hanzi": "星期五",
+        "pinyin": "xīngqīwǔ"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-53",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "他是我们的老师。",
+        "pinyin": "Tā shì wǒmen de lǎoshī.",
+        "vi": "Thầy ấy là giáo viên của chúng tôi."
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-54",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "你住在哪儿？",
+        "pinyin": "Nǐ zhù zài nǎr?",
+        "vi": "Bạn sống ở đâu?"
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-55",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "对不起，我不会。",
+        "pinyin": "Duìbuqǐ, wǒ bú huì.",
+        "vi": "Xin lỗi, tôi không biết."
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-56",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "她有一个儿子。",
+        "pinyin": "Tā yǒu yí ge érzi.",
+        "vi": "Cô ấy có một con trai."
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-57",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "这个字怎么读？",
+        "pinyin": "Zhège zì zěnme dú?",
+        "vi": "Chữ này đọc thế nào?"
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-58",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "现在九点。",
+        "pinyin": "Xiànzài jiǔ diǎn.",
+        "vi": "Bây giờ là chín giờ."
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-59",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "认识你很高兴。",
+        "pinyin": "Rènshi nǐ hěn gāoxìng.",
+        "vi": "Rất vui được quen bạn."
+      }
+    ]
+  },
+  {
+    "key": "hsk1-listening-60",
+    "type": "dictation",
+    "audio": [
+      {
+        "hanzi": "明天我去学校。",
+        "pinyin": "Míngtiān wǒ qù xuéxiào.",
+        "vi": "Ngày mai tôi đến trường."
+      }
+    ]
   }
 ]

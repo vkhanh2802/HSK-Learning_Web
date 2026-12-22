@@ -5,11 +5,13 @@ import Reader from "@/components/Reader";
 import { prisma } from "@/lib/db";
 import { getT } from "@/lib/lang-server";
 import { stripAnswers, type Question, type Token } from "@/lib/passages";
+import { requireUserId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const t = await getT();
+  const userId = await requireUserId();
   const id = Number((await params).id);
   const passage = Number.isInteger(id) ? await prisma.passage.findUnique({ where: { id } }) : null;
   if (!passage) notFound();
@@ -17,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const lines = JSON.parse(passage.tokens) as Token[][];
   const wordIds = [...new Set(lines.flat().flatMap((t) => (t.w === undefined ? [] : [t.w])))];
   const cards = await prisma.reviewCard.findMany({
-    where: { itemType: "word", itemId: { in: wordIds } },
+    where: { userId, itemType: "word", itemId: { in: wordIds } },
     distinct: ["itemId"],
     select: { itemId: true },
   });

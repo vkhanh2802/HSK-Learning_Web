@@ -435,6 +435,7 @@
     "title": "Cái bàn của tôi",
     "text": "这 是 我 的 桌子 。 桌子 上 有 一 个 电脑 、 一 本 书 和 一 个 杯子 。 杯子 里 有 茶 。 桌子 前面 有 一 个 椅子 ， 桌子 后面 有 我 的 小 狗 。 我 很 喜欢 我 的 狗 。",
     "translation": "Đây là cái bàn của tôi. Trên bàn có một cái máy tính, một quyển sách và một cái cốc. Trong cốc có trà. Phía trước bàn có một cái ghế, phía sau bàn có con chó nhỏ của tôi. Tôi rất thích con chó của tôi.",
+    "gloss": { "前面": { "p": "qiánmiàn", "vi": "phía trước, đằng trước" }, "后面": { "p": "hòumiàn", "vi": "phía sau, đằng sau" } },
     "questions": [
       {
         "type": "tf",

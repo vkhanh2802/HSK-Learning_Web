@@ -2,9 +2,20 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { isAuthPage } from "@/lib/authPaths";
 
 const WARM_KEY = "offline-warmed-at";
 const enabled = () => process.env.NODE_ENV === "production" && typeof navigator !== "undefined" && "serviceWorker" in navigator;
+
+/** Xoá các trang đã lưu để xem offline (có tiến độ của người vừa đăng xuất). */
+export function clearOffline() {
+  if (!enabled()) return;
+  localStorage.removeItem(WARM_KEY);
+  caches
+    .keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("web-chinese-")).map((k) => caches.delete(k))))
+    .catch(() => {});
+}
 
 /**
  * Đăng ký service worker (chỉ bản build production — ở dev nó sẽ cache nhầm code đang sửa).
@@ -18,7 +29,7 @@ export default function ServiceWorker() {
   }, []);
 
   useEffect(() => {
-    if (!enabled() || pathname === "/login" || !navigator.onLine) return;
+    if (!enabled() || isAuthPage(pathname) || !navigator.onLine) return;
     if (Date.now() - Number(localStorage.getItem(WARM_KEY) ?? 0) < 3_600_000) return;
     navigator.serviceWorker.ready
       // Đi qua service worker nên được lưu vào cache; bị chuyển sang trang đăng nhập thì không tính.

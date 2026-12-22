@@ -1,13 +1,16 @@
 # Deploy lên Vercel + Turso
 
-Bản deploy dùng **Turso** (SQLite trên cloud) thay cho file `prisma/dev.db`, và bật **đăng nhập bằng mật khẩu** để người lạ không dùng được web. Chạy local không cần làm gì trong file này: thiếu các biến dưới đây thì web vẫn dùng file SQLite và không hỏi mật khẩu.
+Bản deploy dùng **Turso** (SQLite trên cloud) thay cho file `prisma/dev.db`, và bật **tài khoản**: mỗi người đăng nhập bằng Google hoặc email + mật khẩu, có tiến độ học riêng. Chạy local không cần làm gì trong file này: thiếu các biến dưới đây thì web vẫn dùng file SQLite và không cần đăng nhập.
 
 | Biến môi trường | Bắt buộc | Dùng để |
 |---|---|---|
 | `TURSO_DATABASE_URL` | có | Địa chỉ DB Turso (`libsql://…`). Có biến này thì web dùng Turso. |
 | `TURSO_AUTH_TOKEN` | có | Token truy cập DB Turso. |
-| `APP_PASSWORD` | có | Mật khẩu đăng nhập web. Có biến này thì mọi trang, API, server action đều cần đăng nhập. |
-| `AUTH_SECRET` | có | Chuỗi ngẫu nhiên ≥ 32 ký tự để ký cookie đăng nhập. Đổi chuỗi này = đăng xuất mọi thiết bị. |
+| `AUTH_SECRET` | có | Chuỗi ngẫu nhiên ≥ 32 ký tự để ký cookie đăng nhập. Đổi chuỗi này = đăng xuất mọi người. Thiếu thì bản deploy báo lỗi chứ không mở web. |
+| `OWNER_EMAIL` | có | Email của bạn. Tài khoản đầu tiên xác nhận email này nhận tiến độ đã có trong DB từ trước. |
+| `SMTP_URL`, `MAIL_FROM` | có | Tài khoản gửi email xác nhận (bước 3). |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | không | Đăng nhập Google (bước 4). Thiếu thì nút Google ẩn đi. |
+| `APP_URL` | khi có tên miền riêng | Địa chỉ web dùng trong link email và Google, vd. `https://ten-mien.com`. Mặc định lấy tên miền chính của project Vercel. |
 | `APP_TIMEZONE` | không | Múi giờ tính "hôm nay", chuỗi ngày học, lịch ôn. Mặc định `Asia/Ho_Chi_Minh` (máy chủ Vercel chạy giờ UTC). |
 
 Không commit các giá trị này lên Git; chỉ nhập vào Vercel (và `.env` trên máy khi chạy script ở bước 2).
@@ -56,27 +59,56 @@ npx tsx prisma/seed.ts
 - Seed qua mạng mất vài phút; chạy lại an toàn. Lần nào sửa dữ liệu trong `data/` thì chạy lại seed.
 - Xong thì **xoá hai dòng Turso khỏi `.env`**, nếu không web chạy local cũng sẽ dùng Turso.
 
-## 3. Deploy lên Vercel
+## 3. Tài khoản gửi email
+
+Cách nhanh nhất, không cần tên miền, là dùng một Gmail (nên lập Gmail riêng cho web):
+
+1. Bật xác minh 2 bước cho Gmail đó, rồi tạo **mật khẩu ứng dụng** tại myaccount.google.com/apppasswords.
+2. Đặt hai biến (ký tự `@` trong tên đăng nhập viết là `%40`, mật khẩu ứng dụng bỏ dấu cách):
+
+   ```
+   SMTP_URL=smtps://ten%40gmail.com:matkhauungdung@smtp.gmail.com:465
+   MAIL_FROM=Học HSK <ten@gmail.com>
+   ```
+
+Gmail giới hạn số thư gửi mỗi ngày. Khi web đông hoặc thư hay vào Spam thì chuyển sang dịch vụ gửi thư (Resend, Brevo…): cần tên miền riêng, và chỉ phải đổi hai biến trên.
+
+## 4. Đăng nhập Google
+
+1. console.cloud.google.com → tạo project → **Google Auth Platform**: điền tên web, email hỗ trợ, chọn đối tượng **External**.
+2. **Clients → Create client → Web application**. Ở **Authorized redirect URIs** thêm đúng địa chỉ:
+
+   ```
+   https://<tên-miền>/api/auth/google/callback
+   ```
+
+   Muốn thử trên máy thì thêm cả `http://localhost:3000/api/auth/google/callback`.
+3. Chép Client ID và Client secret vào hai biến `GOOGLE_…`.
+4. Ở mục **Audience** bấm **Publish app**, nếu không chỉ các email thử nghiệm mới đăng nhập được.
+
+Chỉ Gmail và Google Workspace đăng nhập bằng nút Google. Tài khoản Google dùng email khác (Outlook…) được mời tạo tài khoản bằng email.
+
+## 5. Deploy lên Vercel
 
 1. vercel.com → đăng nhập bằng GitHub → **Add New → Project** → chọn repo `HSK-Learning_Web` → **Import**.
 2. Framework: Next.js (tự nhận). Build command để mặc định (`npm run build` — đã gồm `prisma generate`).
-3. Mở **Environment Variables**, thêm 4 biến bắt buộc ở bảng trên (cho môi trường Production).
+3. Mở **Environment Variables**, thêm các biến ở bảng trên (cho môi trường Production).
 4. Bấm **Deploy**, chờ build xong.
 5. Sau khi tạo project, vào **Settings**:
    - **Functions → Function Region**: chọn cùng khu vực với DB Turso, rồi **Redeploy**.
    - **Build & Deployment → Node.js Version**: `24.x` (dự án yêu cầu Node 24 hoặc ≥ 26).
-6. Mở địa chỉ Vercel cấp (`https://<tên>.vercel.app`) → trang đăng nhập → nhập `APP_PASSWORD`.
+6. Mở địa chỉ Vercel cấp (`https://<tên>.vercel.app`) → trang đăng nhập → **Tạo tài khoản** bằng email đã đặt ở `OWNER_EMAIL` (hoặc bấm nút Google).
 
 Mỗi lần push lên `master`, Vercel tự deploy lại.
 
-## 4. Chuyển tiến độ học từ máy lên (tuỳ chọn)
+## 6. Chuyển tiến độ học từ máy lên (tuỳ chọn)
 
 1. Chạy web local → **Thống kê** → **Tải file backup**.
-2. Trên web đã deploy (đã đăng nhập) → **Thống kê** → **Khôi phục từ file…** → chọn file vừa tải. Thao tác này ghi đè toàn bộ tiến độ trên bản deploy.
+2. Trên web đã deploy (đã đăng nhập) → **Thống kê** → **Khôi phục từ file…** → chọn file vừa tải. Thao tác này ghi đè toàn bộ tiến độ của tài khoản đang đăng nhập.
 
 Vercel giới hạn mỗi lần gửi lên tối đa **4,5 MB**. File backup lớn hơn mức đó (khoảng hơn 15.000 lượt làm bài) sẽ bị từ chối — nên chuyển tiến độ sớm, khi file còn nhỏ.
 
-## 5. Cài như ứng dụng (PWA)
+## 7. Cài như ứng dụng (PWA)
 
 - Chrome/Edge trên máy tính: biểu tượng **Cài đặt** ở thanh địa chỉ.
 - Android (Chrome): menu ⋮ → **Thêm vào màn hình chính**.
@@ -92,7 +124,9 @@ Sau khi mở web có mạng ít nhất một lần, trang **Học → Ôn offlin
 
 ## Lưu ý bảo mật
 
-- Dùng mật khẩu dài, khó đoán: web chỉ làm chậm mỗi lần nhập sai (0,8 giây), không khoá tài khoản.
-- Đăng nhập được kiểm tra hai lớp: `src/proxy.ts` chặn mọi request, và từng server action / API tự kiểm tra lại session (`src/lib/session.ts`).
-- Service worker lưu bản sao các trang đã mở trong trình duyệt để xem offline. Đừng đăng nhập trên máy dùng chung.
+- Tạo tài khoản và quên mật khẩu dùng chung một luồng: nhập email → bấm link trong thư → đặt mật khẩu. Chưa bấm link thì chưa có tài khoản nào được tạo. Đặt lại mật khẩu sẽ đăng xuất mọi thiết bị.
+- Giới hạn: 3 thư/giờ cho một email, 10 thư/giờ cho một IP; 20 lần đăng nhập/15 phút cho một email, 50 cho một IP (`src/lib/accounts.ts`). Chưa có CAPTCHA.
+- Đăng nhập được kiểm tra hai lớp: `src/proxy.ts` chặn mọi request, và từng trang / server action / API tự hỏi lại người đang đăng nhập (`requireUserId` trong `src/lib/session.ts`) rồi chỉ đọc, ghi dữ liệu của người đó. Thêm câu truy vấn mới tới bảng tiến độ thì phải lọc theo `userId`.
+- Giới hạn theo IP dựa vào header `x-forwarded-for` do Vercel đặt. Nếu tự chạy trên máy chủ khác, proxy phía trước phải ghi đè header này.
+- Service worker lưu bản sao các trang đã mở trong trình duyệt để xem offline. Bản sao này bị xoá khi đăng xuất.
 - Nếu sau này mở khoá chấm bằng AI (Phase 9.2), key AI chỉ đặt trong biến môi trường của Vercel; đăng nhập ở trên giúp người lạ không tiêu tốn key của bạn.

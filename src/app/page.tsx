@@ -1,7 +1,10 @@
 import Link from "next/link";
+import DailyPlan from "@/components/DailyPlan";
 import { prisma } from "@/lib/db";
+import { requireUserId } from "@/lib/session";
 import { SKILL_NAMES, accuracyBySkill } from "@/lib/stats";
 import { getT } from "@/lib/lang-server";
+import { getToday } from "@/lib/planData";
 import { streak } from "@/lib/streak";
 
 const SKILL_HREF: Record<string, string> = {
@@ -16,17 +19,20 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const t = await getT();
+  const userId = await requireUserId();
   const now = new Date();
   const since = new Date(now.getTime() - 400 * 24 * 3600_000);
 
-  const [due, levels, learnedCards, attempts, lessonsDone, nextLesson] = await Promise.all([
-    prisma.reviewCard.count({ where: { due: { lte: now }, suspended: false } }),
+  const [today, levels, learnedCards, attempts, lessonsDone, nextLesson] = await Promise.all([
+    getToday(userId, now),
     prisma.level.findMany({ orderBy: { id: "asc" }, include: { _count: { select: { words: true } } } }),
-    prisma.reviewCard.findMany({ where: { itemType: "word" }, distinct: ["itemId"], select: { itemId: true } }),
-    prisma.attempt.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true, skill: true, correct: true } }),
-    prisma.lesson.findMany({ where: { doneAt: { gte: since } }, select: { doneAt: true } }),
-    prisma.lesson.findFirst({ where: { doneAt: null }, orderBy: [{ levelId: "asc" }, { order: "asc" }] }),
+    prisma.reviewCard.findMany({ where: { userId, itemType: "word" }, distinct: ["itemId"], select: { itemId: true } }),
+    prisma.attempt.findMany({ where: { userId, createdAt: { gte: since } }, select: { createdAt: true, skill: true, correct: true } }),
+    prisma.lessonDone.findMany({ where: { userId, doneAt: { gte: since } }, select: { doneAt: true } }),
+    prisma.lesson.findFirst({ where: { done: { none: { userId } } }, orderBy: [{ levelId: "asc" }, { order: "asc" }] }),
   ]);
+
+  const { due, reviewLeft } = today;
 
   // Đếm ở JS thay vì `id in [...]`: số từ đã học có thể vượt giới hạn 999 tham số của SQLite.
   const learned = new Set(learnedCards.map((c) => c.itemId));
@@ -36,7 +42,7 @@ export default async function Home() {
   const month = new Date(now.getTime() - 30 * 86_400_000);
   const skills = accuracyBySkill(attempts.filter((a) => a.createdAt >= month));
   const weak = skills.rows.find((r) => r.skill === skills.weakest);
-  const days = streak([...attempts.map((a) => a.createdAt), ...lessonsDone.flatMap((l) => l.doneAt ?? [])], now);
+  const days = streak([...attempts.map((a) => a.createdAt), ...lessonsDone.map((l) => l.doneAt)], now);
 
   return (
     <main className="bare px-4 pb-16 sm:px-6">
@@ -65,9 +71,9 @@ export default async function Home() {
                 </svg>
               </Link>
             )}
-            {due > 0 && (
+            {reviewLeft > 0 && (
               <Link href="/review" className="motion-cta rounded-full border border-white/50 px-6 py-3 font-semibold text-white backdrop-blur-sm">
-                {t(`Ôn ${due} thẻ đến hạn`, `Review ${due} due cards`)}
+                {t(`Ôn ${reviewLeft} thẻ hôm nay`, `Review ${reviewLeft} cards today`)}
                 <svg aria-hidden="true" className="motion-cta-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 10h12m-5-5 5 5-5 5" />
                 </svg>
@@ -107,6 +113,7 @@ export default async function Home() {
       </div>
 
       <div className="mx-auto max-w-4xl">
+      <DailyPlan plan={today.plan} reviewed={today.reviewed} reviewLeft={reviewLeft} lessons={today.lessons} />
       <p className="mt-5 text-sm sm:text-base">
         {weak ? (
           <>

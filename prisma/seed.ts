@@ -1,8 +1,8 @@
 // Nạp dữ liệu HSK vào SQLite. Chạy: npx prisma db seed (an toàn khi chạy lại nhiều lần).
 //
 // Nguồn:
-//   data/raw/hsk1.json     — danh sách từ HSK1 (drkameleon/complete-hsk-vocabulary, MIT); data/raw/hskN.json còn dùng để tra bộ thủ
-//   data/raw/hsk2012-lN.tsv — danh sách chính thức HSK 2012 cấp 2–4 (glxxyz/hskhsk.com, MIT): nghĩa tiếng Anh
+//   data/raw/hsk30.json    — danh sách từ HSK 3.0 cấp 1–4, trích từ đề cương chính thức (xem data/raw/README.md)
+//   data/raw/hskN.json, hsk2012-lN.tsv — danh sách HSK 2.0 cũ: chỉ để tra bộ thủ và nghĩa tiếng Anh
 //   data/vocab/hskN.json   — tự soạn: pinyin chuẩn (tách âm tiết bằng dấu cách), nghĩa Việt, loại từ, câu ví dụ
 //   data/lessons/hskN.json — chia bài theo chủ đề
 //   data/exercises/hskN-skill.json — bài tập (nghe, đọc, …), định dạng ở src/lib/exercises.ts
@@ -28,37 +28,29 @@ type VocabEntry = {
   pos: string;
   vi: string;
   example: { hanzi: string; pinyin: string; vi: string };
-  extra?: boolean; // từ ngoài danh sách gốc của cấp (vd. từ HSK1 bản 2012 chưa có ở HSK1 hiện tại)
+  en?: string; // nghĩa tiếng Anh, chỉ cần khi từ không có trong data/raw bản 2.0
+  extra?: boolean; // từ ngoài đề cương HSK 3.0, giữ lại từ bản 2.0
 };
 type LessonEntry = { order: number; title: string; topic: string; words: string[]; grammar?: string[] };
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 const plain = (pinyin: string) => pinyin.replace(/[\s']/g, "").toLowerCase();
 
-// Danh sách cũ (drkameleon) — HSK1 dùng làm danh sách từ, các cấp khác chỉ để tra bộ thủ.
+// Danh sách cũ (drkameleon) — chỉ để tra bộ thủ.
 const drkameleon = new Map(
   [1, 2, 3, 4].flatMap((n) => readJson<RawWord[]>(`data/raw/hsk${n}.json`)).map((w) => [w.simplified, w]),
 );
 
-/**
- * Danh sách từ gốc của một cấp: HSK1 theo data/raw/hsk1.json (người dùng chọn giữ), HSK2–4 theo danh sách
- * chính thức 2012 data/raw/hsk2012-lN.tsv (glxxyz/hskhsk.com, MIT): chữ giản thể, phồn thể, số, pinyin, nghĩa Anh.
- */
-function rawWords(level: number): RawWord[] {
-  if (level === 1) return readJson<RawWord[]>("data/raw/hsk1.json");
-  return readFileSync(`data/raw/hsk2012-l${level}.tsv`, "utf8")
-    .replace(/^﻿/, "")
-    .split(/\r?\n/)
-    .filter(Boolean)
-    .map((line) => {
-      const [simplified, , , pinyin, en] = line.split("\t");
-      return {
-        simplified,
-        radical: drkameleon.get(simplified)?.radical,
-        forms: [{ transcriptions: { pinyin }, meanings: [en] }],
-      };
-    });
-}
+type OfficialWord = { level: number; hanzi: string; pinyin: string };
+const official = readJson<OfficialWord[]>("data/raw/hsk30.json");
+
+// Nghĩa tiếng Anh cho các từ có từ bản HSK 2.0; từ mới của 3.0 ghi nghĩa Anh ngay trong data/vocab (trường "en").
+const englishForms = new Map<string, RawWord["forms"]>(readJson<RawWord[]>("data/raw/hsk1.json").map((w) => [w.simplified, w.forms]));
+for (const n of [2, 3, 4])
+  for (const line of readFileSync(`data/raw/hsk2012-l${n}.tsv`, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean)) {
+    const [simplified, , , pinyin, en] = line.split("\t");
+    if (!englishForms.has(simplified)) englishForms.set(simplified, [{ transcriptions: { pinyin }, meanings: [en] }]);
+  }
 
 async function seedLevel(level: number) {
   const vocabPath = `data/vocab/hsk${level}.json`;
@@ -74,13 +66,13 @@ async function seedLevel(level: number) {
       .filter(existsSync)
       .flatMap((f) => Object.keys(readJson<Record<string, VocabEntry>>(f))),
   );
-  const raw = new Map(rawWords(level).filter((w) => !lower.has(w.simplified)).map((w) => [w.simplified, w]));
+  const raw = new Set(official.filter((w) => w.level === level && !lower.has(w.hanzi)).map((w) => w.hanzi));
   const vocab = readJson<Record<string, VocabEntry>>(vocabPath);
   const lessons = readJson<LessonEntry[]>(lessonPath);
 
   // Kiểm tra dữ liệu trước khi ghi để không nạp nửa chừng.
   const errors: string[] = [];
-  for (const hanzi of raw.keys()) if (!vocab[hanzi]) errors.push(`thiếu trong ${vocabPath}: ${hanzi}`);
+  for (const hanzi of raw) if (!vocab[hanzi]) errors.push(`thiếu trong ${vocabPath}: ${hanzi}`);
   for (const [hanzi, v] of Object.entries(vocab)) {
     if (!raw.has(hanzi) && !v.extra) errors.push(`không có trong danh sách gốc (thêm "extra": true nếu cố ý): ${hanzi}`);
     if (lower.has(hanzi)) errors.push(`đã có ở cấp dưới: ${hanzi}`);
@@ -110,7 +102,7 @@ async function seedLevel(level: number) {
       if (!prev || (single && !prev.single))
         charInfo.set(c, {
           pinyin: syllables[i].toLowerCase(),
-          radical: single ? (raw.get(hanzi) ?? drkameleon.get(hanzi))?.radical : prev?.radical,
+          radical: single ? drkameleon.get(hanzi)?.radical : prev?.radical,
           single,
         });
     });
@@ -131,12 +123,12 @@ async function seedLevel(level: number) {
   const wordIds = new Map<string, number>();
   for (const [hanzi, v] of Object.entries(vocab)) {
     const pinyin = joinSyllables(v.pinyin.trim().split(/\s+/));
-    const forms = raw.get(hanzi)?.forms ?? [];
+    const forms = englishForms.get(hanzi) ?? [];
     const form = forms.find((f) => plain(f.transcriptions.pinyin) === plain(pinyin)) ?? forms[0];
     const data = {
       pinyin,
       meaningVi: v.vi,
-      meaningEn: form?.meanings.join("; ") ?? null,
+      meaningEn: v.en ?? form?.meanings.join("; ") ?? null,
       pos: v.pos,
       levelId: level,
       examples: JSON.stringify([v.example]),

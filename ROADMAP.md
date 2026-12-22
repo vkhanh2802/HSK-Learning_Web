@@ -34,7 +34,7 @@ Chốt trước khi code (mặc định đã chọn ở cột phải — đổi 
 
 | Câu hỏi | Mặc định |
 |---|---|
-| Chuẩn HSK | **HSK 2.0** (150 / 300 / 600 / 1200 từ cộng dồn) |
+| Chuẩn HSK | **HSK 3.0** từ 2026-12-23 (300 / 500 / 1000 / 2000 mục cộng dồn; trước đó là HSK 2.0) |
 | Người dùng | 1 người (bạn), chưa cần đăng nhập |
 | Stack | Next.js 16 (App Router) + TypeScript + Tailwind + Prisma + SQLite |
 | Chạy ở đâu | Local trước, deploy sau (Phase 13) |
@@ -195,7 +195,7 @@ Mỗi từ sinh nhiều thẻ, mỗi thẻ 1 chế độ:
 - [x] Hiện mặt trước → bấm "Hiện đáp án" → chọn rating; thẻ được hẹn lại < 10 phút (vd. chấm Quên) xếp lại cuối hàng trong lượt
 - [x] Server action `reviewCard` (thay cho `POST /api/review`, validate bằng zod) cập nhật FSRS + ghi `Attempt` trong 1 transaction
 - [x] Phím tắt: `Space` lật thẻ, `1–4` chấm điểm
-- [ ] Cài đặt số từ mới/ngày — hoãn: hiện mỗi bài đã giới hạn 10 từ, bạn tự chọn học bao nhiêu bài/ngày.
+- [x] Cài đặt chỉ tiêu mỗi ngày (số bài mới, số thẻ ôn tối đa) — ở trang chủ, mục "Kế hoạch hôm nay"
 
 ### 3.6 Dashboard tối thiểu
 - [x] Số thẻ đến hạn, số từ đã học / tổng theo cấp (thanh tiến độ), chuỗi ngày học (`src/lib/streak.ts` + test, tính theo giờ máy chủ, cả ngày ôn thẻ lẫn ngày học xong bài), link bài tiếp theo
@@ -430,6 +430,7 @@ Trang mới `/stats` (menu "Thống kê"); tính toán ở `src/lib/stats.ts` (h
 Người dùng chọn: làm PWA + chuẩn bị deploy, DB cloud là **Turso** (giữ SQLite) thay cho Postgres. Hướng dẫn từng bước cho phần cần tài khoản: [DEPLOY.md](DEPLOY.md).
 
 - [x] DB cloud: **Turso** thay cho Postgres (giữ nguyên schema/migration SQLite). `src/lib/db.ts` có `TURSO_DATABASE_URL` thì dùng `@prisma/adapter-libsql` (7.10.1), không có thì dùng file SQLite như cũ. `scripts/turso-migrate.ts` áp `prisma/migrations/*/migration.sql` lên Turso (ghi bảng `_turso_migrations`, chạy lại an toàn) vì `prisma migrate` không chạy thẳng trên Turso; seed dùng chung `prisma/seed.ts`.
+- [x] **2026-12-23 — thay mục đăng nhập một mật khẩu ngay dưới đây bằng tài khoản nhiều người dùng**: Google hoặc email + mật khẩu, xác nhận qua email, tiến độ tách theo `userId`. Chi tiết và biến môi trường: `DEPLOY.md`; mã: `src/lib/{auth,session,accounts,google,mail}.ts`.
 - [x] Đăng nhập: thay Auth.js bằng **một mật khẩu** (web chỉ một người dùng, không cần bảng user hay thư viện): `APP_PASSWORD` + `AUTH_SECRET`, cookie session ký HMAC-SHA256 (30 ngày, httpOnly, secure ở production), so mật khẩu theo thời gian hằng, nhập sai chờ 0,8 s; `src/proxy.ts` (Next 16 đổi middleware thành proxy) chặn mọi trang, server action và API — trang chuyển tới `/login?next=…`, API/POST trả 401; bỏ qua file tĩnh, icon, manifest, `sw.js`. Không đặt `APP_PASSWORD` (chạy local) thì web mở như trước. Nút Đăng xuất trên thanh đầu trang. Có test (`tests/auth.test.ts`: cookie hết hạn/bị sửa/sai secret, chuyển hướng chỉ trong nội bộ).
 - [x] Chuẩn bị deploy Vercel: `DEPLOY.md` (tạo DB Turso, migrate + seed, chuyển tiến độ bằng file backup Phase 12, biến môi trường, cài PWA); `.env.example` liệt kê 4 biến; `build` chạy `prisma generate` trước để không phụ thuộc postinstall; header bảo mật (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`). **Chưa deploy** — cần bạn tạo tài khoản Turso/Vercel và nhập key.
 - [x] PWA: `app/manifest.ts` (tên, màu, phím tắt Ôn tập / Ôn offline), icon 192/512 (dùng được cho maskable) + `apple-icon.png` — chữ 学 vẽ bằng font Noto Sans SC (OFL). `public/sw.js` viết tay: file tĩnh lấy cache trước; trang và bộ từ lấy mạng trước, mất mạng dùng bản đã lưu, trang chưa từng mở chuyển sang `/offline`. Service worker chỉ đăng ký ở bản production; khi đổi trang (tối đa mỗi giờ) tải trước `/offline`, JS/CSS của nó và `/api/offline-deck` (từ đã học, đến hạn sớm trước; chưa học thì HSK1). Trang **Ôn offline** (menu Học): thẻ lật Nhớ/Quên, không ghi lịch FSRS (ghi `shortcut:`).
@@ -638,6 +639,8 @@ model Setting {
 
 ## Phụ lục C — Cấu trúc đề HSK1–4
 
+> **Đã thay bằng HSK 3.0** — số liệu đang dùng nằm ở `BLUEPRINT` trong `src/lib/mock.ts` (nguồn: chinesetest.cn/HSK/1 … /4).
+>
 > Số liệu theo cấu trúc HSK 2.0 phổ biến — kiểm tra lại với tài liệu chính thức trước khi làm Phase 11.
 
 | Cấp | Nghe | Đọc | Viết | Tổng câu | Thời gian | Điểm đỗ |

@@ -4,14 +4,16 @@ import { prisma } from "@/lib/db";
 import { getT } from "@/lib/lang-server";
 import { BLUEPRINT } from "@/lib/mock";
 import { loadItems, toClient, type Section } from "@/lib/mockData";
+import { requireUserId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const t = await getT();
+  const userId = await requireUserId();
   const id = Number((await params).id);
   const test = Number.isInteger(id)
-    ? await prisma.mockTest.findUnique({ where: { id }, include: { results: { select: { id: true } } } })
+    ? await prisma.mockTest.findFirst({ where: { id, userId }, include: { results: { select: { id: true } } } })
     : null;
   if (!test) notFound();
   if (test.results.length) redirect(`/mock-test/result/${test.results[0].id}`);

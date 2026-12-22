@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { meaning } from "@/lib/lang";
 import { getLang } from "@/lib/lang-server";
 import type { Example } from "@/lib/words";
-import { hasSession } from "@/lib/session";
+import { currentUserId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +11,11 @@ export const dynamic = "force-dynamic";
  * Chưa học từ nào thì trả từ vựng HSK1 để vẫn có thứ để ôn.
  */
 export async function GET() {
-  if (!(await hasSession())) return Response.json({ error: "Chưa đăng nhập" }, { status: 401 });
+  const userId = await currentUserId();
+  if (userId === null) return Response.json({ error: "Chưa đăng nhập" }, { status: 401 });
   const lang = await getLang();
   const cards = await prisma.reviewCard.findMany({
-    where: { itemType: "word", suspended: false },
+    where: { userId, itemType: "word", suspended: false },
     select: { itemId: true, due: true },
   });
   const due = new Map<number, Date>();

@@ -4,6 +4,7 @@ import { startMockTest } from "@/app/actions";
 import { prisma } from "@/lib/db";
 import { getLang } from "@/lib/lang-server";
 import { tr } from "@/lib/lang";
+import { requireUserId } from "@/lib/session";
 import { formatDateTime } from "@/lib/time";
 import { BLUEPRINT, SKILL_EN, SKILL_VI, type SectionScore } from "@/lib/mock";
 import { buildPool } from "@/lib/mockData";
@@ -12,6 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ level: string }> }) {
   const lang = await getLang();
+  const userId = await requireUserId();
   const t = tr(lang);
   const skillName = (k: "listening" | "reading" | "writing") => t(SKILL_VI[k], SKILL_EN[k]);
   const level = Number((await params).level);
@@ -21,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ level: string
   const [pool, results] = await Promise.all([
     buildPool(level),
     prisma.mockResult.findMany({
-      where: { mockTest: { levelId: level } },
+      where: { mockTest: { userId, levelId: level } },
       orderBy: { createdAt: "desc" },
       take: 20,
       select: { id: true, createdAt: true, scores: true },

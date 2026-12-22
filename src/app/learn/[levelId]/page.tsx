@@ -2,21 +2,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getT } from "@/lib/lang-server";
+import { requireUserId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ levelId: string }> }) {
   const t = await getT();
+  const userId = await requireUserId();
   const levelId = Number((await params).levelId);
   const level = Number.isInteger(levelId)
     ? await prisma.level.findUnique({
         where: { id: levelId },
-        include: { lessons: { orderBy: { order: "asc" }, include: { _count: { select: { items: { where: { itemType: "word" } } } } } } },
+        include: { lessons: { orderBy: { order: "asc" }, include: { done: { where: { userId } }, _count: { select: { items: { where: { itemType: "word" } } } } } } },
       })
     : null;
   if (!level) notFound();
 
-  const done = level.lessons.filter((l) => l.doneAt).length;
+  const done = level.lessons.filter((l) => l.done.length).length;
   const pct = level.lessons.length ? (done / level.lessons.length) * 100 : 0;
 
   return (
@@ -43,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ levelId: stri
                 <span className="block font-semibold">{l.title}</span>
                 <span className="text-sm opacity-75">{l._count.items} {t("từ", "words")}</span>
               </span>
-              {l.doneAt && <span className="rounded-full bg-green-600/15 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-400">{t("✓ Đã học", "✓ Done")}</span>}
+              {l.done.length > 0 && <span className="rounded-full bg-green-600/15 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-400">{t("✓ Đã học", "✓ Done")}</span>}
             </Link>
           </li>
         ))}

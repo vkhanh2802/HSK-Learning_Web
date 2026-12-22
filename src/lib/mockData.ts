@@ -54,9 +54,9 @@ export async function buildPool(level: number): Promise<Record<Skill, PoolItem[]
 }
 
 /** Câu đã ra trong 3 đề gần nhất (đã nộp) của cấp này — đề mới ưu tiên tránh. */
-export async function recentRefs(level: number): Promise<Set<string>> {
+export async function recentRefs(userId: number, level: number): Promise<Set<string>> {
   const tests = await prisma.mockTest.findMany({
-    where: { levelId: level, results: { some: {} } },
+    where: { userId, levelId: level, results: { some: {} } },
     orderBy: { id: "desc" },
     take: 3,
     select: { sections: true },

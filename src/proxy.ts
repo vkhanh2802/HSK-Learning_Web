@@ -1,14 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, authEnabled, verifySessionValue } from "@/lib/auth";
+import { isAuthPage } from "@/lib/authPaths";
 
 /**
- * Khi bật đăng nhập (có APP_PASSWORD): mọi trang, server action và API đều cần cookie session hợp lệ.
- * Đây là lớp chặn duy nhất cần có vì web chỉ có một người dùng và mọi đường vào dữ liệu đều đi qua đây.
+ * Khi bật đăng nhập: mọi trang, server action và API đều cần cookie session có chữ ký đúng.
+ * Đây chỉ là lớp chặn ngoài; phiên còn hiệu lực không và của ai thì từng trang/action hỏi lại qua `requireUserId`.
  */
 export function proxy(request: NextRequest) {
   if (!authEnabled()) return NextResponse.next();
   const { pathname, search } = request.nextUrl;
-  if (pathname === "/login") return NextResponse.next();
+  if (isAuthPage(pathname)) return NextResponse.next();
   if (verifySessionValue(request.cookies.get(SESSION_COOKIE)?.value)) return NextResponse.next();
 
   // API / server action trả 401 thay vì chuyển trang.

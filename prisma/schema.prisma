@@ -11,6 +11,43 @@ datasource db {
 
 // SQLite không có kiểu Json/mảng nên các trường JSON lưu String rồi JSON.parse.
 
+// Người dùng. Id 1 là chủ web: chạy local không đăng nhập thì dùng người này; khi bật tài khoản,
+// OWNER_EMAIL nhận người này (email null = chưa ai nhận). Migration "accounts" tạo sẵn dòng này.
+model User {
+  id             Int          @id @default(autoincrement())
+  email          String?      @unique // chữ thường, luôn là địa chỉ đã xác nhận
+  googleId       String?      @unique // "sub" của Google
+  passwordHash   String? // null: chỉ đăng nhập bằng Google
+  sessionVersion Int          @default(0) // tăng lên = đăng xuất mọi thiết bị
+  createdAt      DateTime     @default(now())
+  lessonsDone    LessonDone[]
+  cards          ReviewCard[]
+  attempts       Attempt[]
+  mockTests      MockTest[]
+  settings       Setting[]
+}
+
+// Link gửi qua email để đặt mật khẩu (tạo tài khoản hoặc quên mật khẩu). Chỉ lưu mã băm của token.
+model EmailToken {
+  hash      String   @id
+  email     String
+  expiresAt DateTime
+
+  @@index([email])
+}
+
+// Đếm số lần gửi mail và số lần nhập mật khẩu, để giới hạn theo email và theo IP (IP lưu dạng băm).
+model AuthEvent {
+  id        Int      @id @default(autoincrement())
+  kind      String // mail | login
+  email     String
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([kind, email, createdAt])
+  @@index([kind, ip, createdAt])
+}
+
 model Level {
   id       Int            @id // 1..4
   name     String // "HSK1"
@@ -27,10 +64,20 @@ model Lesson {
   order   Int
   title   String
   topic   String
-  doneAt  DateTime?
   items   LessonItem[]
+  done    LessonDone[]
 
   @@unique([levelId, order])
+}
+
+model LessonDone {
+  userId   Int
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId Int
+  lesson   Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  doneAt   DateTime
+
+  @@id([userId, lessonId])
 }
 
 model Word {
@@ -117,6 +164,8 @@ model Exercise {
 
 model ReviewCard {
   id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   itemType  String // word | character | sentence
   itemId    Int
   mode      String // recognize | listen | recall | write
@@ -125,12 +174,14 @@ model ReviewCard {
   suspended Boolean   @default(false)
   attempts  Attempt[]
 
-  @@unique([itemType, itemId, mode])
-  @@index([due])
+  @@unique([userId, itemType, itemId, mode])
+  @@index([userId, due])
 }
 
 model Attempt {
   id         Int         @id @default(autoincrement())
+  userId     Int
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   exerciseId Int?
   exercise   Exercise?   @relation(fields: [exerciseId], references: [id])
   cardId     Int?
@@ -142,26 +193,34 @@ model Attempt {
   durationMs Int?
   createdAt  DateTime    @default(now())
 
-  @@index([createdAt])
+  @@index([userId, createdAt])
 }
 
 model MockTest {
   id       Int          @id @default(autoincrement())
+  userId   Int
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   levelId  Int
   sections String // JSON
   results  MockResult[]
+
+  @@index([userId])
 }
 
 model MockResult {
   id         Int      @id @default(autoincrement())
   mockTestId Int
-  mockTest   MockTest @relation(fields: [mockTestId], references: [id])
+  mockTest   MockTest @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
   scores     String // JSON {listening, reading, writing, total}
   answers    String // JSON
   createdAt  DateTime @default(now())
 }
 
 model Setting {
-  key   String @id
-  value String
+  userId Int
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key    String
+  value  String
+
+  @@id([userId, key])
 }

@@ -4,6 +4,7 @@ import { BackupPanel, RelearnButton } from "@/components/StatsActions";
 import { prisma } from "@/lib/db";
 import { meaning, tr } from "@/lib/lang";
 import { getLang } from "@/lib/lang-server";
+import { requireUserId } from "@/lib/session";
 import { streak } from "@/lib/streak";
 import { MASTERED_DAYS, SKILL_NAMES, SKILL_NAMES_EN, accuracyBySkill, forecast, heatmap, isMastered } from "@/lib/stats";
 
@@ -13,6 +14,7 @@ type Fsrs = { stability: number; lapses: number };
 
 export default async function Page() {
   const lang = await getLang();
+  const userId = await requireUserId();
   const t = tr(lang);
   const skillName = (s: string) => t(SKILL_NAMES[s], SKILL_NAMES_EN[s]);
   const now = new Date();
@@ -20,10 +22,10 @@ export default async function Page() {
   const since26w = new Date(now.getTime() - 26 * 7 * 86_400_000);
 
   const [cards, recent, activity, lessonsDone, levels, words] = await Promise.all([
-    prisma.reviewCard.findMany({ where: { itemType: "word" }, select: { itemId: true, fsrs: true, due: true, suspended: true } }),
-    prisma.attempt.findMany({ where: { createdAt: { gte: since30 } }, select: { skill: true, correct: true } }),
-    prisma.attempt.findMany({ where: { createdAt: { gte: since26w } }, select: { createdAt: true } }),
-    prisma.lesson.findMany({ where: { doneAt: { not: null } }, select: { doneAt: true } }),
+    prisma.reviewCard.findMany({ where: { userId, itemType: "word" }, select: { itemId: true, fsrs: true, due: true, suspended: true } }),
+    prisma.attempt.findMany({ where: { userId, createdAt: { gte: since30 } }, select: { skill: true, correct: true } }),
+    prisma.attempt.findMany({ where: { userId, createdAt: { gte: since26w } }, select: { createdAt: true } }),
+    prisma.lessonDone.findMany({ where: { userId }, select: { doneAt: true } }),
     prisma.level.findMany({ orderBy: { id: "asc" }, select: { id: true, name: true } }),
     prisma.word.findMany({ select: { id: true, hanzi: true, pinyin: true, meaningVi: true, meaningEn: true, levelId: true } }),
   ]);
@@ -33,7 +35,7 @@ export default async function Page() {
     now,
   );
   const { rows: skills, weakest } = accuracyBySkill(recent);
-  const dates = [...activity.map((a) => a.createdAt), ...lessonsDone.map((l) => l.doneAt!)];
+  const dates = [...activity.map((a) => a.createdAt), ...lessonsDone.map((l) => l.doneAt)];
   const grid = heatmap(dates, now);
   const streakDays = streak(dates, now);
 

@@ -1,15 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LANG_COOKIE } from "@/lib/lang";
+import { LANG_COOKIE, type Lang } from "@/lib/lang";
 import { useLang } from "./LangProvider";
+
+function saveLang(next: Lang) {
+  document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+}
 
 export default function LangToggle() {
   const lang = useLang();
   const router = useRouter();
 
-  function set(next: "vi" | "en") {
-    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+  function set(next: Lang) {
+    saveLang(next);
     router.refresh();
   }
 

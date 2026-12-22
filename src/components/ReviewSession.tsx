@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { reviewCard } from "@/app/actions";
 import AudioButton from "@/components/AudioButton";
@@ -84,13 +85,15 @@ function WriteFront({ word, onDone }: { word: WordView; onDone: (mistakes: numbe
   );
 }
 
-// Không còn bước tự chấm: điểm lấy từ kết quả làm bài (đúng = Nhớ, sai/bỏ qua = Quên); thẻ chỉ xem thì tính Nhớ.
-const DEFAULT_GRADE: Grade = 3;
+// Thẻ có làm bài (gõ, chọn, viết) lấy điểm từ kết quả; thẻ chỉ xem thì máy không biết nên người học tự bấm Quên/Nhớ.
+const FORGOT: Grade = 1;
+const GOT_IT: Grade = 3;
 
 // Thẻ chấm xong mà FSRS hẹn lại trong khoảng này thì ôn lại ngay trong lượt hiện tại.
 const REQUEUE_MS = 10 * 60_000;
 
-export default function ReviewSession({ items }: { items: ReviewItem[] }) {
+/** `left`: số thẻ đến hạn còn lại ngoài lượt này. */
+export default function ReviewSession({ items, left }: { items: ReviewItem[]; left: number }) {
   const t = useT();
   const [queue, setQueue] = useState(items);
   const [flipped, setFlipped] = useState(false);
@@ -150,9 +153,14 @@ export default function ReviewSession({ items }: { items: ReviewItem[] }) {
       if (e.key === " " && !flipped) {
         e.preventDefault();
         flip();
-      } else if (flipped && (e.key === " " || e.key === "ArrowRight")) {
+      } else if (flipped && !suggested && (e.key === "1" || e.key === "ArrowLeft")) {
         e.preventDefault();
-        rate(suggested?.grade ?? DEFAULT_GRADE);
+        rate(FORGOT);
+      } else if (flipped && (e.key === " " || e.key === "ArrowRight" || (!suggested && e.key === "2"))) {
+        // Đang focus nút Quên/Nhớ thì Space bấm đúng nút đó.
+        if (e.key === " " && e.target instanceof HTMLElement && e.target.dataset.grade) return;
+        e.preventDefault();
+        rate(suggested?.grade ?? GOT_IT);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -161,9 +169,17 @@ export default function ReviewSession({ items }: { items: ReviewItem[] }) {
 
   if (!current)
     return (
-      <p role="status" className="animate-pop mt-6 rounded border border-border bg-muted/60 p-5 text-lg font-medium">
-        {t(`✓ Xong! Bạn đã ôn ${reviewed} lượt thẻ.`, `✓ Done! You reviewed ${reviewed} cards.`)}
-      </p>
+      <div role="status" className="animate-pop mt-6 rounded border border-border bg-muted/60 p-5 text-lg font-medium">
+        <p>{t(`✓ Xong! Bạn đã ôn ${reviewed} lượt thẻ.`, `✓ Done! You reviewed ${reviewed} cards.`)}</p>
+        {left > 0 && (
+          <p className="mt-2 text-base font-normal">
+            {t(`Còn ${left} thẻ đến hạn.`, `${left} more cards are due.`)}{" "}
+            <Link href="/review?more=1" className="underline decoration-brush decoration-2 underline-offset-4">
+              {t("Ôn thêm", "Review more")}
+            </Link>
+          </p>
+        )}
+      </div>
     );
 
   const w = current.word;
@@ -284,12 +300,33 @@ export default function ReviewSession({ items }: { items: ReviewItem[] }) {
         >
           {t("Hiện đáp án", "Show answer")} <kbd className="ml-2 text-sm opacity-75">Space</kbd>
         </button>
+      ) : !suggested ? (
+        <div role="group" aria-label={t("Bạn có nhớ từ này không?", "Did you remember this word?")} className="mt-4 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            data-grade={FORGOT}
+            disabled={busy}
+            className="rounded border border-border bg-muted px-4 py-3 font-semibold hover:border-brush disabled:opacity-40"
+            onClick={() => rate(FORGOT)}
+          >
+            {t("Quên", "Forgot")} <kbd className="ml-2 text-sm opacity-75">1</kbd>
+          </button>
+          <button
+            type="button"
+            data-grade={GOT_IT}
+            disabled={busy}
+            className="rounded bg-accent px-4 py-3 font-semibold text-background hover:opacity-90 disabled:opacity-40"
+            onClick={() => rate(GOT_IT)}
+          >
+            {t("Nhớ", "Got it")} <kbd className="ml-2 text-sm opacity-75">2</kbd>
+          </button>
+        </div>
       ) : (
         <button
           type="button"
           disabled={busy}
           className="mt-4 w-full rounded bg-accent px-4 py-3 font-semibold text-background hover:opacity-90 disabled:opacity-40"
-          onClick={() => rate(suggested?.grade ?? DEFAULT_GRADE)}
+          onClick={() => rate(suggested.grade)}
         >
           {t("Thẻ tiếp theo", "Next card")} <kbd className="ml-2 text-sm opacity-75">Space</kbd>
         </button>

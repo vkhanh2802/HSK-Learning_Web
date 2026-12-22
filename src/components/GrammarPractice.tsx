@@ -17,21 +17,34 @@ const optionClass = (r: Result | undefined, i: number, picked: number | undefine
         : "opacity-50";
 
 /** Sắp xếp câu: bấm từ ở dưới để ghép lên trên, bấm từ đã ghép để trả về. Dùng được bằng bàn phím. */
+/** Đổi các từ đã ghép về chỉ số trong `words`; từ lặp lại lấy lần lượt từng vị trí. */
+function orderToIndexes(words: string[], order: string[]): number[] {
+  const used: number[] = [];
+  for (const w of order) {
+    const i = words.findIndex((x, k) => x === w && !used.includes(k));
+    if (i >= 0) used.push(i);
+  }
+  return used;
+}
+
 export function ReorderSentence({
   words,
   disabled,
   onSubmit,
   onChange,
+  initial = [],
 }: {
   words: string[];
   disabled: boolean;
   onSubmit?: (order: string[]) => void;
   /** Có onChange (dùng trong đề thi): báo mỗi lần ghép/bỏ từ và không hiện nút Kiểm tra. */
   onChange?: (order: string[]) => void;
+  /** Các từ đã ghép trước đó (mở lại đề thi đang làm dở). */
+  initial?: string[];
 }) {
   // Lưu chỉ số để từ lặp lại (vd. 几 … 几) vẫn phân biệt được.
   const t = useT();
-  const [chosen, setChosen] = useState<number[]>([]);
+  const [chosen, setChosen] = useState<number[]>(() => orderToIndexes(words, initial));
   const remaining = words.map((w, i) => ({ w, i })).filter(({ i }) => !chosen.includes(i));
   const chip = "rounded border border-border px-3 py-1.5 text-xl disabled:opacity-40";
   const update = (next: number[]) => {

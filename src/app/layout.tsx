@@ -63,8 +63,8 @@ export default async function RootLayout({
         >
           {t("Bỏ qua tới nội dung", "Skip to content")}
         </a>
-        <header className="sticky top-0 z-20 px-6 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <header className="sticky top-0 z-20 px-3 pt-3 sm:px-6 sm:pt-4">
+          <div className="flex items-center justify-between gap-3 min-[72rem]:grid min-[72rem]:grid-cols-[1fr_auto_1fr]">
             <Link
               href="/"
               aria-label={t("Trang chủ", "Home")}
@@ -78,12 +78,25 @@ export default async function RootLayout({
                 <path d="M15.5 8.5h2.5M15.5 12h2.5M6 8.5h2.5M6 12h2.5" />
               </svg>
             </Link>
-            <Nav />
-            <div className="glass flex items-center gap-3 justify-self-end whitespace-nowrap rounded-full px-3 py-2">
-              <VolumeSlider />
+            <Nav>
               <LangToggle />
               <ThemeToggle />
               {authEnabled() && <LogoutButton />}
+            </Nav>
+            <div className="glass flex items-center gap-3 justify-self-end whitespace-nowrap rounded-full px-3 py-2">
+              <Link href="/search" aria-label={t("Tra từ", "Dictionary")} title={t("Tra từ", "Dictionary")} className="uv-vol-btn">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+              </Link>
+              <VolumeSlider />
+              {/* Màn hình hẹp: các nút này nằm trong menu (Nav). */}
+              <div className="hidden items-center gap-3 min-[72rem]:flex">
+                <LangToggle />
+                <ThemeToggle />
+                {authEnabled() && <LogoutButton />}
+              </div>
             </div>
           </div>
         </header>

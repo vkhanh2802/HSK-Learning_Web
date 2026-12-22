@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { matchesDictation } from "@/lib/compare";
@@ -8,21 +9,22 @@ import { gradeExercise, type ExerciseData, type Line } from "@/lib/exercises";
 import { AI_GRADING_ENABLED, GraderNotConfigured, gradeComposition } from "@/lib/grader";
 import { gradeGrammar, revealGrammar, type GrammarExercise } from "@/lib/grammar";
 import { BLUEPRINT, findWords, pickSection, scoreSections } from "@/lib/mock";
-import { buildPool, gradeItem, itemText, loadItems, recentRefs, type Section } from "@/lib/mockData";
+import { buildPool, gradeItem, itemText, loadItems, recentRefs, type Response, type Section } from "@/lib/mockData";
 import type { Question } from "@/lib/passages";
-import { requireSession } from "@/lib/session";
+import { PLAN_KEYS, PLAN_LIMITS } from "@/lib/plan";
+import { requireUserId } from "@/lib/session";
 import { newCard, review, type Grade } from "@/lib/srs";
 
 // Chế độ thẻ cho mỗi từ; recall (gõ pinyin/chữ) bật ở Phase 9.
 const MODES = ["recognize", "listen", "write", "recall"] as const;
 
 /** Tạo thẻ ôn cho một từ ở mọi chế độ còn thiếu; không đụng thẻ đã có. Trả về số thẻ mới tạo. */
-async function createWordCards(itemId: number, now: Date) {
+async function createWordCards(userId: number, itemId: number, now: Date) {
   let created = 0;
   for (const mode of MODES) {
-    const key = { itemType_itemId_mode: { itemType: "word", itemId, mode } };
+    const key = { userId_itemType_itemId_mode: { userId, itemType: "word", itemId, mode } };
     if (await prisma.reviewCard.findUnique({ where: key })) continue;
-    await prisma.reviewCard.create({ data: { itemType: "word", itemId, mode, ...(await newCard(now)) } });
+    await prisma.reviewCard.create({ data: { userId, itemType: "word", itemId, mode, ...(await newCard(now)) } });
     created++;
   }
   return created;
@@ -30,22 +32,26 @@ async function createWordCards(itemId: number, now: Date) {
 
 /** Học xong bài: tạo thẻ ôn cho mọi từ trong bài và đánh dấu bài đã học. */
 export async function completeLesson(lessonId: number) {
-  await requireSession();
+  const userId = await requireUserId();
   const id = z.number().int().positive().parse(lessonId);
   const lesson = await prisma.lesson.findUnique({ where: { id }, include: { items: true } });
   if (!lesson) throw new Error("Không tìm thấy bài học");
 
   const now = new Date();
-  for (const i of lesson.items) if (i.itemType === "word") await createWordCards(i.itemId, now);
-  if (!lesson.doneAt) await prisma.lesson.update({ where: { id }, data: { doneAt: now } });
+  for (const i of lesson.items) if (i.itemType === "word") await createWordCards(userId, i.itemId, now);
+  await prisma.lessonDone.upsert({
+    where: { userId_lessonId: { userId, lessonId: id } },
+    update: {},
+    create: { userId, lessonId: id, doneAt: now },
+  });
 }
 
 /** Thêm một từ (tra trong bài đọc) vào ôn tập. Trả về số thẻ mới tạo (0 = đã có sẵn). */
 export async function addWordToReview(wordId: number) {
-  await requireSession();
+  const userId = await requireUserId();
   const id = z.number().int().positive().parse(wordId);
   if (!(await prisma.word.findUnique({ where: { id } }))) throw new Error("Không tìm thấy từ");
-  return createWordCards(id, new Date());
+  return createWordCards(userId, id, new Date());
 }
 
 const readingInput = z.object({
@@ -56,7 +62,7 @@ const readingInput = z.object({
 
 /** Chấm một câu hỏi đọc hiểu ở server, ghi Attempt (skill reading), trả kết quả + đáp án. */
 export async function submitReading(input: z.input<typeof readingInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   const { passageId, question, response } = readingInput.parse(input);
   const passage = await prisma.passage.findUnique({ where: { id: passageId } });
   const q = passage && (JSON.parse(passage.questions) as Question[])[question];
@@ -64,7 +70,7 @@ export async function submitReading(input: z.input<typeof readingInput>) {
 
   const correct = response === q.answer;
   await prisma.attempt.create({
-    data: { skill: "reading", correct, response: JSON.stringify({ passage: passage.key, question, response }) },
+    data: { userId, skill: "reading", correct, response: JSON.stringify({ passage: passage.key, question, response }) },
   });
   return { correct, answer: q.answer };
 }
@@ -77,9 +83,9 @@ const reviewInput = z.object({
 
 /** Chấm một thẻ: cập nhật lịch FSRS, ghi Attempt, trả về hạn ôn tiếp theo (ISO). */
 export async function reviewCard(input: z.input<typeof reviewInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   const { cardId, grade, durationMs } = reviewInput.parse(input);
-  const card = await prisma.reviewCard.findUnique({ where: { id: cardId } });
+  const card = await prisma.reviewCard.findFirst({ where: { id: cardId, userId } });
   if (!card) throw new Error("Không tìm thấy thẻ");
 
   const next = await review(card.fsrs, grade as Grade, new Date());
@@ -87,6 +93,7 @@ export async function reviewCard(input: z.input<typeof reviewInput>) {
     prisma.reviewCard.update({ where: { id: cardId }, data: next }),
     prisma.attempt.create({
       data: {
+        userId,
         cardId,
         skill: card.mode === "listen" ? "listening" : card.mode === "write" || card.mode === "recall" ? "writing" : "reading",
         correct: grade > 1,
@@ -111,7 +118,7 @@ const submitInput = z.object({
 
 /** Chấm một bài tập ở server (đáp án không gửi xuống client trước), ghi Attempt, trả kết quả. */
 export async function submitExercise(input: z.input<typeof submitInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   const { exerciseId, response, durationMs } = submitInput.parse(input);
   const ex = await prisma.exercise.findUnique({ where: { id: exerciseId } });
   if (!ex || ex.type === "compose") throw new Error("Không tìm thấy bài tập");
@@ -121,7 +128,7 @@ export async function submitExercise(input: z.input<typeof submitInput>) {
   const correct = gradeExercise(ex.type as ExerciseData["type"], answer, payload, response, matchesDictation);
 
   await prisma.attempt.create({
-    data: { exerciseId, skill: ex.skill, correct, response: JSON.stringify(response), durationMs },
+    data: { userId, exerciseId, skill: ex.skill, correct, response: JSON.stringify(response), durationMs },
   });
   return { correct, answer };
 }
@@ -133,7 +140,7 @@ const writingInput = z.object({ exerciseId: z.number().int().positive(), text: z
  * Đạt khi điểm ≥ 7/10.
  */
 export async function gradeWriting(input: z.input<typeof writingInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   if (!AI_GRADING_ENABLED) throw new Error("Chấm bằng AI đang bị khoá");
   const { exerciseId, text } = writingInput.parse(input);
   const ex = await prisma.exercise.findUnique({ where: { id: exerciseId } });
@@ -144,7 +151,7 @@ export async function gradeWriting(input: z.input<typeof writingInput>) {
   try {
     const result = await gradeComposition({ words, hint, sample: sample.hanzi }, text);
     await prisma.attempt.create({
-      data: { exerciseId, skill: ex.skill, correct: result.score >= 7, response: JSON.stringify({ text, result }) },
+      data: { userId, exerciseId, skill: ex.skill, correct: result.score >= 7, response: JSON.stringify({ text, result }) },
     });
     return { configured: true as const, result, sample };
   } catch (e) {
@@ -161,7 +168,7 @@ const grammarInput = z.object({
 
 /** Chấm một bài tập ngữ pháp ở server, ghi Attempt (skill grammar), trả kết quả + đáp án/giải thích. */
 export async function submitGrammar(input: z.input<typeof grammarInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   const { pointId, exercise, response } = grammarInput.parse(input);
   const point = await prisma.grammarPoint.findUnique({ where: { id: pointId } });
   const ex = point && (JSON.parse(point.exercises) as GrammarExercise[])[exercise];
@@ -169,23 +176,42 @@ export async function submitGrammar(input: z.input<typeof grammarInput>) {
 
   const correct = gradeGrammar(ex, response);
   await prisma.attempt.create({
-    data: { skill: "grammar", correct, response: JSON.stringify({ point: point.key, exercise, response }) },
+    data: { userId, skill: "grammar", correct, response: JSON.stringify({ point: point.key, exercise, response }) },
   });
   return { correct, ...revealGrammar(ex) };
 }
 
+/**
+ * Làm lại một câu trong sổ câu sai: giao cho action chấm của đúng loại câu (tự kiểm tra dữ liệu và ghi Attempt),
+ * rồi trả cả câu kèm đáp án để hiện giải thích.
+ */
+export async function redoMistake(input: { ref: string; response: Response }) {
+  await requireUserId();
+  const ref = z.string().regex(/^(ex:\d+|(pq|gr):\d+:\d+)$/).parse(input.ref);
+  const [kind, a, b] = ref.split(":");
+  const id = Number(a);
+  const { correct } =
+    kind === "ex"
+      ? await submitExercise({ exerciseId: id, response: input.response })
+      : kind === "pq"
+        ? await submitReading({ passageId: id, question: Number(b), response: input.response as boolean | number })
+        : await submitGrammar({ pointId: id, exercise: Number(b), response: input.response as number | string[] });
+  const [item] = await loadItems([ref]);
+  return { correct, item };
+}
+
 /** Tạo đề thi thử mới cho cấp `level` rồi chuyển sang trang làm bài. */
 export async function startMockTest(level: number) {
-  await requireSession();
+  const userId = await requireUserId();
   const lv = z.number().int().min(1).max(4).parse(level);
   const spec = BLUEPRINT[lv];
-  const [pool, recent] = await Promise.all([buildPool(lv), recentRefs(lv)]);
+  const [pool, recent] = await Promise.all([buildPool(lv), recentRefs(userId, lv)]);
   const sections: Section[] = spec.sections.map((s) => ({
     skill: s.skill,
     minutes: s.minutes,
     items: pickSection(pool[s.skill], s.count, lv, recent, Math.random),
   }));
-  const test = await prisma.mockTest.create({ data: { levelId: lv, sections: JSON.stringify(sections) } });
+  const test = await prisma.mockTest.create({ data: { userId, levelId: lv, sections: JSON.stringify(sections) } });
   redirect(`/mock-test/run/${test.id}`);
 }
 
@@ -199,9 +225,9 @@ const mockInput = z.object({
 
 /** Nộp bài thi thử: chấm ở server, lưu MockResult + Attempt cho từng câu, trả id kết quả. Mỗi đề chỉ nộp 1 lần. */
 export async function submitMockTest(input: z.input<typeof mockInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   const { testId, answers } = mockInput.parse(input);
-  const test = await prisma.mockTest.findUnique({ where: { id: testId }, include: { results: { select: { id: true } } } });
+  const test = await prisma.mockTest.findFirst({ where: { id: testId, userId }, include: { results: { select: { id: true } } } });
   if (!test) throw new Error("Không tìm thấy đề");
   if (test.results.length) return test.results[0].id;
 
@@ -230,6 +256,7 @@ export async function submitMockTest(input: z.input<typeof mockInput>) {
     prisma.attempt.createMany({
       data: graded.flatMap((g) =>
         g.items.map(({ item, response, correct }) => ({
+          userId,
           exerciseId: item.kind === "ex" ? item.exerciseId : null,
           skill: g.skill,
           correct,
@@ -243,8 +270,8 @@ export async function submitMockTest(input: z.input<typeof mockInput>) {
 
 /** Từ vựng (cấp ≤ cấp đề) xuất hiện trong các câu làm sai của một lần thi. */
 export async function mistakeWords(resultId: number) {
-  await requireSession();
-  const result = await prisma.mockResult.findUnique({ where: { id: resultId }, include: { mockTest: true } });
+  const userId = await requireUserId();
+  const result = await prisma.mockResult.findFirst({ where: { id: resultId, mockTest: { userId } }, include: { mockTest: true } });
   if (!result) return [];
   const wrong = (JSON.parse(result.answers) as { ref: string; correct: boolean }[]).filter((a) => !a.correct).map((a) => a.ref);
   const text = (await loadItems(wrong)).map(itemText).join(" ");
@@ -255,7 +282,7 @@ export async function mistakeWords(resultId: number) {
   const carded = new Set(
     (
       await prisma.reviewCard.findMany({
-        where: { itemType: "word", itemId: { in: found.map((w) => w.id) } },
+        where: { userId, itemType: "word", itemId: { in: found.map((w) => w.id) } },
         distinct: ["itemId"],
         select: { itemId: true },
       })
@@ -266,23 +293,39 @@ export async function mistakeWords(resultId: number) {
 
 /** Đưa từ trong các câu làm sai vào ôn tập. Trả về số từ có thẻ mới. */
 export async function addMockMistakes(resultId: number) {
-  await requireSession();
+  const userId = await requireUserId();
   const id = z.number().int().positive().parse(resultId);
   const now = new Date();
   let added = 0;
-  for (const w of await mistakeWords(id)) if ((await createWordCards(w.id, now)) > 0) added++;
+  for (const w of await mistakeWords(id)) if ((await createWordCards(userId, w.id, now)) > 0) added++;
   return added;
 }
 
 /** "Học lại" một từ hay quên: đưa mọi thẻ của từ về hạn ngay (giữ lịch sử FSRS, bỏ tạm hoãn). Trả số thẻ. */
 export async function relearnWord(wordId: number) {
-  await requireSession();
+  const userId = await requireUserId();
   const id = z.number().int().positive().parse(wordId);
   const r = await prisma.reviewCard.updateMany({
-    where: { itemType: "word", itemId: id },
+    where: { userId, itemType: "word", itemId: id },
     data: { due: new Date(), suspended: false },
   });
   return r.count;
+}
+
+const goal = ({ min, max }: { min: number; max: number }) => z.coerce.number().int().min(min).max(max);
+const planInput = z.object({ lessons: goal(PLAN_LIMITS.lessons), reviews: goal(PLAN_LIMITS.reviews) });
+
+/** Lưu chỉ tiêu mỗi ngày (form ở trang chủ). */
+export async function savePlan(form: FormData) {
+  const userId = await requireUserId();
+  const plan = planInput.parse({ lessons: form.get("lessons"), reviews: form.get("reviews") });
+  await prisma.$transaction(
+    (["lessons", "reviews"] as const).map((k) => {
+      const value = String(plan[k]);
+      return prisma.setting.upsert({ where: { userId_key: { userId, key: PLAN_KEYS[k] } }, update: { value }, create: { userId, key: PLAN_KEYS[k], value } });
+    }),
+  );
+  revalidatePath("/");
 }
 
 const speakingInput = z.object({
@@ -293,9 +336,9 @@ const speakingInput = z.object({
 
 /** Ghi một lần luyện nói (chấm ở client bằng nhận diện giọng nói của trình duyệt): đạt khi khớp ≥ 80%. */
 export async function recordSpeaking(input: z.input<typeof speakingInput>) {
-  await requireSession();
+  const userId = await requireUserId();
   const { text, heard, score } = speakingInput.parse(input);
   await prisma.attempt.create({
-    data: { skill: "speaking", correct: score >= 0.8, response: JSON.stringify({ text, heard, score }) },
+    data: { userId, skill: "speaking", correct: score >= 0.8, response: JSON.stringify({ text, heard, score }) },
   });
 }
