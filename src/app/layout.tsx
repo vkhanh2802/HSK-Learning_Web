@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import localFont from "next/font/local";
 import { Instrument_Sans, Newsreader, Noto_Sans, Noto_Sans_SC } from "next/font/google";
 import { LogoutButton } from "@/components/LoginForm";
 import Nav from "@/components/Nav";
@@ -25,7 +24,6 @@ const notoSansSC = Noto_Sans_SC({
   subsets: ["latin"],
 });
 
-const newSpirit = localFont({ src: "../font/New Spirit Regular.otf", variable: "--font-new-spirit", weight: "400", display: "swap" });
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin", "latin-ext"] });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin", "latin-ext", "vietnamese"] });
 
@@ -51,7 +49,7 @@ export default async function RootLayout({
   const lang = await getLang();
   const t = await getT();
   return (
-    <html lang={lang} className={`${instrument.variable} ${newSpirit.variable} ${newsreader.variable} ${notoSans.variable} ${notoSansSC.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${instrument.variable} ${newsreader.variable} ${notoSans.variable} ${notoSansSC.variable}`} suppressHydrationWarning>
       <body className="antialiased">
         <LangProvider lang={lang}>
         <ThemeScript />

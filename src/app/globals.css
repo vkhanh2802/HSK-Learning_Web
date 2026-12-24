@@ -27,7 +27,7 @@
     --background: #14110e;
     --foreground: #ede6dc;
     --muted: #211c17;
-    --border: #3a312a;
+    --border: #4d4239;
     --accent: #e0c9ae;
     --brush: #e07a4f;
     --viz-bar: #3987e5;
@@ -48,7 +48,7 @@
   --background: #14110e;
   --foreground: #ede6dc;
   --muted: #211c17;
-  --border: #3a312a;
+  --border: #4d4239;
   --accent: #e0c9ae;
   --brush: #e07a4f;
   --viz-bar: #3987e5;
@@ -72,7 +72,7 @@
   --color-accent: var(--accent);
   --color-brush: var(--brush);
   --font-sans: var(--font-instrument), var(--font-noto-sans), var(--font-noto-sans-sc), "Microsoft YaHei", "PingFang SC", sans-serif;
-  --font-serif: var(--font-new-spirit), var(--font-newsreader), var(--font-noto-sans-sc), Georgia, serif;
+  --font-serif: var(--font-newsreader), var(--font-noto-sans-sc), Georgia, serif;
 }
 
 body {
@@ -572,41 +572,41 @@ h2 {
     linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.08) 55%, rgb(0 0 0 / 0.3));
 }
 
-/* Mọi trang (trừ trang chủ, có class bare) nằm trên một tấm kính mờ để chữ đọc được. */
+/* Mọi trang (trừ trang chủ, có class bare) nằm trên một tấm kính mờ đục để chữ và biểu đồ dễ đọc. */
 .glass,
 main:not(.bare) {
-  background: color-mix(in srgb, var(--background) 82%, transparent);
-  backdrop-filter: blur(22px) saturate(1.35);
-  -webkit-backdrop-filter: blur(22px) saturate(1.35);
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  border: 1px solid var(--border);
   border-radius: 1.75rem;
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent),
     0 20px 50px -26px rgb(0 0 0 / 0.38);
 }
 header .glass {
   border-radius: 1.75rem;
 }
 
-/* ---------- Header kiểu kính iOS: trong suốt, viền sáng, nhoè nền, chữ trắng ---------- */
+/* ---------- Header kiểu kính tối đục: đảm bảo chữ trắng đạt tương phản > 4.5:1 cả khi cuộn qua nền sáng ---------- */
 header {
   color: #fff;
 }
 header .glass {
-  background: rgb(255 255 255 / 0.1);
-  backdrop-filter: blur(24px) saturate(1.8);
-  -webkit-backdrop-filter: blur(24px) saturate(1.8);
-  border: 1px solid rgb(255 255 255 / 0.28);
+  background: rgb(24 20 17 / 0.84);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.2);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(255 255 255 / 0.06),
-    0 8px 28px -10px rgb(0 0 0 / 0.45);
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2),
+    0 8px 28px -10px rgb(0 0 0 / 0.55);
 }
 header .motion-control,
 header [aria-pressed] {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.12);
   border: 1px solid rgb(255 255 255 / 0.22);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
   color: #fff;
 }
 header .motion-control:hover,
@@ -619,14 +619,14 @@ header [aria-pressed="true"] {
 }
 header [role="group"] {
   border-color: rgb(255 255 255 / 0.28);
-  background: rgb(255 255 255 / 0.06);
+  background: rgb(255 255 255 / 0.08);
 }
 header .motion-nav-menu {
-  background: rgb(24 22 20 / 0.68);
-  backdrop-filter: blur(26px) saturate(1.8);
-  -webkit-backdrop-filter: blur(26px) saturate(1.8);
-  border: 1px solid rgb(255 255 255 / 0.28);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38), 0 16px 34px -12px rgb(0 0 0 / 0.55);
+  background: rgb(24 20 17 / 0.94);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 16px 34px -12px rgb(0 0 0 / 0.65);
 }
 
 /* ---------- Thành phần từ Uiverse.io (giấy phép MIT) ---------- */
@@ -834,10 +834,12 @@ header .uv-switch {
   align-items: center;
   gap: 4px;
   padding: 5px;
-  background: rgb(255 255 255 / 0.14);
-  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(24 20 17 / 0.84);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 999px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 20px 40px -24px rgb(0 0 0 / 0.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 12px 28px -14px rgb(0 0 0 / 0.55);
 }
 .cir-tabs__t {
   display: inline-flex;
@@ -848,7 +850,7 @@ header .uv-switch {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
-  color: rgb(255 255 255 / 0.78);
+  color: rgb(255 255 255 / 0.9);
   cursor: pointer;
   white-space: nowrap;
   transition:
@@ -979,6 +981,7 @@ header .motion-nav-menu {
   width: 11rem;
   padding: 14px 16px;
   border-radius: 1.25rem !important;
+  background: rgb(24 20 17 / 0.94);
   transform-origin: top right;
   animation: study-menu 190ms var(--motion-ease);
 }
