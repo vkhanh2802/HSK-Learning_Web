@@ -59,7 +59,42 @@ export const exerciseSchema = z.discriminatedUnion("type", [
     picture: picture.optional(),
     answer: line,
   }),
+  // Đọc: chọn câu đáp lại, hoặc chọn câu điền vào ___ của đoạn văn.
+  z.object({ key: z.string(), type: z.literal("choice"), prompt: line, options: z.array(text).min(2), answer: z.number().int().min(0) }),
+  // Viết (HSK2): chọn bộ phận còn thiếu của chữ ở chỗ ___; shape cho thấy phần đã có ("▢ + 先").
+  z.object({
+    key: z.string(),
+    type: z.literal("component"),
+    sentence: z.string().includes("___"),
+    pinyin: z.string().min(1),
+    vi: z.string().min(1),
+    shape: z.string().includes("▢"),
+    options: z.array(z.string().min(1)).min(2),
+    answer: z.number().int().min(0),
+  }),
+  // Viết (HSK4): đoạn văn ít nhất minChars chữ Hán; người học tự chấm theo bài mẫu.
+  z.object({ key: z.string(), type: z.literal("essay"), prompt: line, minChars: z.number().int().positive(), answer: line }),
+  // Nói (HSK3–4): nghe nhắc lại, nghe kể lại, tả tranh, trả lời câu hỏi; người học tự chấm theo bài mẫu.
+  z.object({
+    key: z.string(),
+    type: z.literal("speak"),
+    task: z.enum(["repeat", "retell", "picture", "answer"]),
+    audio: z.array(line).length(1).optional(),
+    picture: picture.optional(),
+    question: line.optional(),
+    answer: line,
+  }),
 ]);
+
+/** Các dạng máy không chấm được: người học so với bài mẫu rồi tự chấm Đạt / Chưa đạt. */
+export const SELF_GRADED: string[] = ["compose", "essay", "speak"];
+
+export const countHanzi = (s: string) => (s.match(/\p{Script=Han}/gu) ?? []).length;
+
+/** Bài viết tự do đã đủ yêu cầu đề (dùng đủ từ cho trước / đủ số chữ) để được tự chấm chưa. */
+export function meetsTask(payload: { words?: string[]; minChars?: number }, text: string): boolean {
+  return countHanzi(text) >= (payload.minChars ?? 1) && (payload.words ?? []).every((w) => text.includes(w));
+}
 
 export type ExerciseData = z.infer<typeof exerciseSchema>;
 export type Line = z.infer<typeof line>;
@@ -68,7 +103,7 @@ const clean = (s: string) => s.replace(/[\s\p{P}]/gu, "");
 
 /**
  * Chấm các dạng chấm được không cần AI. `matchesDictation` truyền vào để file này không phụ thuộc compare.ts.
- * compose không chấm ở đây (cần AI) — luôn trả false.
+ * Các dạng SELF_GRADED không chấm ở đây — luôn trả false.
  */
 export function gradeExercise(
   type: ExerciseData["type"],
@@ -81,7 +116,7 @@ export function gradeExercise(
   if (type === "fill") return typeof response === "string" && clean(response) === answer;
   if (type === "reorder")
     return Array.isArray(response) && (answer as string[]).some((a) => clean(a) === clean(response.join("")));
-  if (type === "compose") return false;
+  if (SELF_GRADED.includes(type)) return false;
   return response === answer;
 }
 
@@ -100,4 +135,6 @@ export type ClientExercise = {
 /** Các dạng bài nghe (có audio) — dùng cho ExercisePlayer / trang Luyện nghe. */
 export type ListeningExercise = Extract<ClientExercise, { type: "picture_tf" | "picture_mcq" | "mcq" | "dictation" }>;
 /** Các dạng bài viết — dùng cho trang Luyện viết. */
-export type WritingExercise = Extract<ClientExercise, { type: "fill" | "reorder" | "compose" }>;
+export type WritingExercise = Extract<ClientExercise, { type: "component" | "fill" | "reorder" | "compose" | "essay" }>;
+/** Các dạng bài nói theo đề thi — dùng cho trang Luyện nói. */
+export type SpeakingExercise = Extract<ClientExercise, { type: "speak" }>;

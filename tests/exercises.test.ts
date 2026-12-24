@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { matchesDictation } from "../src/lib/compare";
-import { gradeExercise } from "../src/lib/exercises";
+import { gradeExercise, meetsTask } from "../src/lib/exercises";
 
 const grade = (type: Parameters<typeof gradeExercise>[0], answer: unknown, response: unknown, payload = {}) =>
   gradeExercise(type, answer, payload, response, matchesDictation);
@@ -25,5 +25,11 @@ describe("gradeExercise", () => {
   });
   it("đặt câu không chấm ở đây", () => {
     expect(grade("compose", { hanzi: "我是学生。" }, "我是学生。")).toBe(false);
+  });
+  it("bài tự viết: phải dùng đủ từ và đủ số chữ Hán (không tính dấu câu, chữ Latin)", () => {
+    expect(meetsTask({ words: ["火车"] }, "他坐火车。")).toBe(true);
+    expect(meetsTask({ words: ["火车"] }, "他坐飞机。")).toBe(false);
+    expect(meetsTask({ minChars: 4 }, "我很好。abc")).toBe(false);
+    expect(meetsTask({}, "。")).toBe(false);
   });
 });

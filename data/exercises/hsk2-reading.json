@@ -1,0 +1,450 @@
+[
+  {
+    "key": "hsk2-reading-reply-01",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你怎么去公司？",
+      "pinyin": "Nǐ zěnme qù gōngsī?",
+      "vi": "Bạn đến công ty bằng gì?"
+    },
+    "options": [
+      {
+        "hanzi": "我坐公共汽车去。",
+        "pinyin": "Wǒ zuò gōnggòng qìchē qù."
+      },
+      {
+        "hanzi": "去过，我去过两次。",
+        "pinyin": "Qùguo, wǒ qùguo liǎng cì."
+      },
+      {
+        "hanzi": "很漂亮，但是太贵了。",
+        "pinyin": "Hěn piàoliang, dànshì tài guì le."
+      },
+      {
+        "hanzi": "因为我生病了。",
+        "pinyin": "Yīnwèi wǒ shēngbìng le."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk2-reading-reply-02",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你为什么没来上课？",
+      "pinyin": "Nǐ wèishénme méi lái shàngkè?",
+      "vi": "Sao bạn không đến lớp?"
+    },
+    "options": [
+      {
+        "hanzi": "去过，我去过两次。",
+        "pinyin": "Qùguo, wǒ qùguo liǎng cì."
+      },
+      {
+        "hanzi": "因为我生病了。",
+        "pinyin": "Yīnwèi wǒ shēngbìng le."
+      },
+      {
+        "hanzi": "我坐公共汽车去。",
+        "pinyin": "Wǒ zuò gōnggòng qìchē qù."
+      },
+      {
+        "hanzi": "很漂亮，但是太贵了。",
+        "pinyin": "Hěn piàoliang, dànshì tài guì le."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-reading-reply-03",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你去过上海吗？",
+      "pinyin": "Nǐ qùguo Shànghǎi ma?",
+      "vi": "Bạn đã từng đến Thượng Hải chưa?"
+    },
+    "options": [
+      {
+        "hanzi": "很漂亮，但是太贵了。",
+        "pinyin": "Hěn piàoliang, dànshì tài guì le."
+      },
+      {
+        "hanzi": "因为我生病了。",
+        "pinyin": "Yīnwèi wǒ shēngbìng le."
+      },
+      {
+        "hanzi": "去过，我去过两次。",
+        "pinyin": "Qùguo, wǒ qùguo liǎng cì."
+      },
+      {
+        "hanzi": "我坐公共汽车去。",
+        "pinyin": "Wǒ zuò gōnggòng qìchē qù."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-reading-reply-04",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "这件衣服怎么样？",
+      "pinyin": "Zhè jiàn yīfu zěnmeyàng?",
+      "vi": "Bộ quần áo này thế nào?"
+    },
+    "options": [
+      {
+        "hanzi": "去过，我去过两次。",
+        "pinyin": "Qùguo, wǒ qùguo liǎng cì."
+      },
+      {
+        "hanzi": "很漂亮，但是太贵了。",
+        "pinyin": "Hěn piàoliang, dànshì tài guì le."
+      },
+      {
+        "hanzi": "我坐公共汽车去。",
+        "pinyin": "Wǒ zuò gōnggòng qìchē qù."
+      },
+      {
+        "hanzi": "因为我生病了。",
+        "pinyin": "Yīnwèi wǒ shēngbìng le."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-reading-reply-05",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "外面下雨了。",
+      "pinyin": "Wàimiàn xiàyǔ le.",
+      "vi": "Bên ngoài mưa rồi."
+    },
+    "options": [
+      {
+        "hanzi": "那我们别出去了。",
+        "pinyin": "Nà wǒmen bié chūqù le."
+      },
+      {
+        "hanzi": "是不是在桌子上？",
+        "pinyin": "Shì bu shì zài zhuōzi shang?"
+      },
+      {
+        "hanzi": "生日快乐！",
+        "pinyin": "Shēngrì kuàilè!"
+      },
+      {
+        "hanzi": "哪里，我还在学习。",
+        "pinyin": "Nǎlǐ, wǒ hái zài xuéxí."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk2-reading-reply-06",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "我的手机找不到了。",
+      "pinyin": "Wǒ de shǒujī zhǎo bú dào le.",
+      "vi": "Tôi không tìm thấy điện thoại."
+    },
+    "options": [
+      {
+        "hanzi": "哪里，我还在学习。",
+        "pinyin": "Nǎlǐ, wǒ hái zài xuéxí."
+      },
+      {
+        "hanzi": "是不是在桌子上？",
+        "pinyin": "Shì bu shì zài zhuōzi shang?"
+      },
+      {
+        "hanzi": "生日快乐！",
+        "pinyin": "Shēngrì kuàilè!"
+      },
+      {
+        "hanzi": "那我们别出去了。",
+        "pinyin": "Nà wǒmen bié chūqù le."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-reading-reply-07",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "明天是我的生日。",
+      "pinyin": "Míngtiān shì wǒ de shēngrì.",
+      "vi": "Ngày mai là sinh nhật tôi."
+    },
+    "options": [
+      {
+        "hanzi": "那我们别出去了。",
+        "pinyin": "Nà wǒmen bié chūqù le."
+      },
+      {
+        "hanzi": "哪里，我还在学习。",
+        "pinyin": "Nǎlǐ, wǒ hái zài xuéxí."
+      },
+      {
+        "hanzi": "生日快乐！",
+        "pinyin": "Shēngrì kuàilè!"
+      },
+      {
+        "hanzi": "是不是在桌子上？",
+        "pinyin": "Shì bu shì zài zhuōzi shang?"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-reading-reply-08",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你的汉语说得真好。",
+      "pinyin": "Nǐ de Hànyǔ shuō de zhēn hǎo.",
+      "vi": "Bạn nói tiếng Trung giỏi thật."
+    },
+    "options": [
+      {
+        "hanzi": "生日快乐！",
+        "pinyin": "Shēngrì kuàilè!"
+      },
+      {
+        "hanzi": "哪里，我还在学习。",
+        "pinyin": "Nǎlǐ, wǒ hái zài xuéxí."
+      },
+      {
+        "hanzi": "那我们别出去了。",
+        "pinyin": "Nà wǒmen bié chūqù le."
+      },
+      {
+        "hanzi": "是不是在桌子上？",
+        "pinyin": "Shì bu shì zài zhuōzi shang?"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-reading-reply-09",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你跑得快还是他跑得快？",
+      "pinyin": "Nǐ pǎo de kuài háishi tā pǎo de kuài?",
+      "vi": "Bạn chạy nhanh hay anh ấy chạy nhanh?"
+    },
+    "options": [
+      {
+        "hanzi": "不远，走路十分钟。",
+        "pinyin": "Bù yuǎn, zǒulù shí fēnzhōng."
+      },
+      {
+        "hanzi": "他比我快。",
+        "pinyin": "Tā bǐ wǒ kuài."
+      },
+      {
+        "hanzi": "等一下，我还没准备好。",
+        "pinyin": "Děng yíxià, wǒ hái méi zhǔnbèi hǎo."
+      },
+      {
+        "hanzi": "他正在打电话。",
+        "pinyin": "Tā zhèngzài dǎ diànhuà."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-reading-reply-10",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你弟弟在做什么？",
+      "pinyin": "Nǐ dìdi zài zuò shénme?",
+      "vi": "Em trai bạn đang làm gì?"
+    },
+    "options": [
+      {
+        "hanzi": "等一下，我还没准备好。",
+        "pinyin": "Děng yíxià, wǒ hái méi zhǔnbèi hǎo."
+      },
+      {
+        "hanzi": "他正在打电话。",
+        "pinyin": "Tā zhèngzài dǎ diànhuà."
+      },
+      {
+        "hanzi": "不远，走路十分钟。",
+        "pinyin": "Bù yuǎn, zǒulù shí fēnzhōng."
+      },
+      {
+        "hanzi": "他比我快。",
+        "pinyin": "Tā bǐ wǒ kuài."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-reading-reply-11",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "从你家到学校远吗？",
+      "pinyin": "Cóng nǐ jiā dào xuéxiào yuǎn ma?",
+      "vi": "Từ nhà bạn đến trường có xa không?"
+    },
+    "options": [
+      {
+        "hanzi": "他比我快。",
+        "pinyin": "Tā bǐ wǒ kuài."
+      },
+      {
+        "hanzi": "等一下，我还没准备好。",
+        "pinyin": "Děng yíxià, wǒ hái méi zhǔnbèi hǎo."
+      },
+      {
+        "hanzi": "不远，走路十分钟。",
+        "pinyin": "Bù yuǎn, zǒulù shí fēnzhōng."
+      },
+      {
+        "hanzi": "他正在打电话。",
+        "pinyin": "Tā zhèngzài dǎ diànhuà."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-reading-reply-12",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你准备好了吗？",
+      "pinyin": "Nǐ zhǔnbèi hǎo le ma?",
+      "vi": "Bạn chuẩn bị xong chưa?"
+    },
+    "options": [
+      {
+        "hanzi": "他正在打电话。",
+        "pinyin": "Tā zhèngzài dǎ diànhuà."
+      },
+      {
+        "hanzi": "不远，走路十分钟。",
+        "pinyin": "Bù yuǎn, zǒulù shí fēnzhōng."
+      },
+      {
+        "hanzi": "他比我快。",
+        "pinyin": "Tā bǐ wǒ kuài."
+      },
+      {
+        "hanzi": "等一下，我还没准备好。",
+        "pinyin": "Děng yíxià, wǒ hái méi zhǔnbèi hǎo."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk2-reading-reply-13",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "服务员，有热水吗？",
+      "pinyin": "Fúwùyuán, yǒu rè shuǐ ma?",
+      "vi": "Phục vụ ơi, có nước nóng không?"
+    },
+    "options": [
+      {
+        "hanzi": "早上六点半。",
+        "pinyin": "Zǎoshang liù diǎn bàn."
+      },
+      {
+        "hanzi": "可以，请坐。",
+        "pinyin": "Kěyǐ, qǐng zuò."
+      },
+      {
+        "hanzi": "有，我去拿。",
+        "pinyin": "Yǒu, wǒ qù ná."
+      },
+      {
+        "hanzi": "很有意思，我看了两次。",
+        "pinyin": "Hěn yǒuyìsi, wǒ kàn le liǎng cì."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-reading-reply-14",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "我能坐这儿吗？",
+      "pinyin": "Wǒ néng zuò zhèr ma?",
+      "vi": "Tôi ngồi đây được không?"
+    },
+    "options": [
+      {
+        "hanzi": "可以，请坐。",
+        "pinyin": "Kěyǐ, qǐng zuò."
+      },
+      {
+        "hanzi": "很有意思，我看了两次。",
+        "pinyin": "Hěn yǒuyìsi, wǒ kàn le liǎng cì."
+      },
+      {
+        "hanzi": "早上六点半。",
+        "pinyin": "Zǎoshang liù diǎn bàn."
+      },
+      {
+        "hanzi": "有，我去拿。",
+        "pinyin": "Yǒu, wǒ qù ná."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk2-reading-reply-15",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你每天几点起床？",
+      "pinyin": "Nǐ měi tiān jǐ diǎn qǐchuáng?",
+      "vi": "Mỗi ngày bạn dậy lúc mấy giờ?"
+    },
+    "options": [
+      {
+        "hanzi": "很有意思，我看了两次。",
+        "pinyin": "Hěn yǒuyìsi, wǒ kàn le liǎng cì."
+      },
+      {
+        "hanzi": "有，我去拿。",
+        "pinyin": "Yǒu, wǒ qù ná."
+      },
+      {
+        "hanzi": "早上六点半。",
+        "pinyin": "Zǎoshang liù diǎn bàn."
+      },
+      {
+        "hanzi": "可以，请坐。",
+        "pinyin": "Kěyǐ, qǐng zuò."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-reading-reply-16",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你觉得这个电影怎么样？",
+      "pinyin": "Nǐ juéde zhège diànyǐng zěnmeyàng?",
+      "vi": "Bạn thấy bộ phim này thế nào?"
+    },
+    "options": [
+      {
+        "hanzi": "有，我去拿。",
+        "pinyin": "Yǒu, wǒ qù ná."
+      },
+      {
+        "hanzi": "早上六点半。",
+        "pinyin": "Zǎoshang liù diǎn bàn."
+      },
+      {
+        "hanzi": "很有意思，我看了两次。",
+        "pinyin": "Hěn yǒuyìsi, wǒ kàn le liǎng cì."
+      },
+      {
+        "hanzi": "可以，请坐。",
+        "pinyin": "Kěyǐ, qǐng zuò."
+      }
+    ],
+    "answer": 2
+  }
+]

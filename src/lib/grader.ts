@@ -12,12 +12,6 @@ export type GradeResult = z.infer<typeof gradeResultSchema>;
 
 export type CompositionTask = { words: string[]; hint: string; sample: string };
 
-/**
- * Khoá toàn bộ phần chấm bằng AI (tab "Đặt câu" + server action gradeWriting) cho tới khi người dùng
- * chọn API/model. Đổi thành true sau khi đã viết thân `gradeComposition` và cấu hình key.
- */
-export const AI_GRADING_ENABLED = false;
-
 export class GraderNotConfigured extends Error {
   constructor() {
     super("Chưa cấu hình chấm bằng AI");

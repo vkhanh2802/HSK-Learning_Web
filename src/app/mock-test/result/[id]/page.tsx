@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mistakeWords } from "@/app/actions";
 import AddMistakes from "@/components/AddMistakes";
+import SelfGradeMock from "@/components/SelfGrade";
 import { ItemPrompt, correctAnswer, showAnswer } from "@/components/ItemReview";
 import { prisma } from "@/lib/db";
 import { getLang } from "@/lib/lang-server";
@@ -25,11 +26,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const level = result.mockTest.levelId;
   const scores = JSON.parse(result.scores) as { sections: SectionScore[]; total: number; max: number; pass: number; passed: boolean };
   const answers = new Map(
-    (JSON.parse(result.answers) as { ref: string; response: Response | null; correct: boolean }[]).map((a) => [a.ref, a]),
+    (JSON.parse(result.answers) as { ref: string; response: Response | null; correct: boolean; pending?: true }[]).map((a) => [a.ref, a]),
   );
   const sections = JSON.parse(result.mockTest.sections) as Section[];
   const items = new Map((await loadItems(sections.flatMap((s) => s.items))).map((i) => [i.ref, i]));
   const words = await mistakeWords(id);
+  const waiting = [...answers.values()].filter((a) => a.pending).length;
   let n = 0;
 
   return (
@@ -61,6 +63,15 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
       </div>
 
+      {waiting > 0 && (
+        <p role="status" className="mt-4 max-w-2xl rounded border border-accent p-3">
+          {t(
+            `Điểm tạm tính: còn ${waiting} câu viết chờ bạn tự chấm ở cuối trang, đang tính là sai.`,
+            `Provisional score: ${waiting} writing item(s) at the bottom of the page are waiting for you to grade and count as wrong for now.`,
+          )}
+        </p>
+      )}
+
       <section className="mt-6">
         <h2 className="text-2xl">{t("Từ trong các câu làm sai (chưa có trong ôn tập)", "Words in the questions you missed (not yet in review)")}</h2>
         {words.length === 0 ? (
@@ -75,7 +86,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         )}
       </section>
 
-      {scores.sections.some((s) => s.correct < s.total) && (
+      {[...answers.values()].some((a) => !a.correct && !a.pending) && (
         <p className="mt-6">
           <Link href="/mistakes" className="underline decoration-brush decoration-2 underline-offset-4">
             {t("Làm lại các câu sai", "Redo the questions you missed")}
@@ -95,7 +106,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               return (
                 <li key={ref} className={`rounded border p-3 ${a?.correct ? "border-border" : "border-accent"}`}>
                   <p className="mb-1 text-sm font-semibold">
-                    {t("Câu", "Question")} {n} {a?.correct ? "✓" : "✗"}
+                    {t("Câu", "Question")} {n} {a?.pending ? "…" : a?.correct ? "✓" : "✗"}
                   </p>
                   <ItemPrompt item={item} tx={t} />
                   <p className="mt-1 text-sm">
@@ -107,6 +118,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                       </>
                     )}
                   </p>
+                  {a?.pending && (
+                    <div className="mt-2">
+                      <SelfGradeMock resultId={id} itemRef={ref} />
+                    </div>
+                  )}
                 </li>
               );
             })}

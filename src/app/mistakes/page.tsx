@@ -1,6 +1,7 @@
 import Link from "next/link";
 import MistakeSession from "@/components/MistakeSession";
 import { prisma } from "@/lib/db";
+import { SELF_GRADED } from "@/lib/exercises";
 import { tr } from "@/lib/lang";
 import { getLang } from "@/lib/lang-server";
 import { openMistakes } from "@/lib/mistakes";
@@ -16,7 +17,8 @@ const SKILLS = ["listening", "reading", "writing", "grammar"] as const;
 function skillOf(item: FullItem): (typeof SKILLS)[number] {
   if (item.kind === "pq") return "reading";
   if (item.kind === "gr") return "grammar";
-  return item.exercise.type === "fill" || item.exercise.type === "reorder" ? "writing" : "listening";
+  if (item.exercise.type === "choice") return "reading";
+  return ["fill", "reorder", "component"].includes(item.exercise.type) ? "writing" : "listening";
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ skill?: string }> }) {
@@ -33,8 +35,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   ]);
   const byKey = (rows: { id: number; key: string }[]) => new Map(rows.map((r) => [r.key, r.id]));
   const refs = openMistakes(attempts, { passages: byKey(passages), points: byKey(points) });
-  // Đặt câu (compose) cần AI chấm nên không làm lại ở đây được.
-  const all = (await loadItems(refs)).filter((i) => i.kind !== "ex" || i.exercise.type !== "compose");
+  // Dạng tự chấm (đặt câu, viết đoạn) không có đáp án để máy chấm nên không làm lại ở đây.
+  const all = (await loadItems(refs)).filter((i) => i.kind !== "ex" || !SELF_GRADED.includes(i.exercise.type));
   const items = skill ? all.filter((i) => skillOf(i) === skill) : all;
 
   const chip = (on: boolean) => `rounded border border-border px-3 py-1 ${on ? "bg-accent text-background" : "hover:bg-muted"}`;

@@ -1,5 +1,5 @@
 // Hiện lại một câu đã làm: dùng ở trang kết quả thi thử (server) và sổ câu sai (client).
-import type { Line } from "@/lib/exercises";
+import { SELF_GRADED, type Line } from "@/lib/exercises";
 import type { FullItem } from "@/lib/mockData";
 
 type T = (vi: string, en: string) => string;
@@ -17,8 +17,9 @@ export function showAnswer(item: FullItem, v: unknown, tx: T): string {
     const q = item.q;
     return q.type === "mcq" ? (q.options[i]?.hanzi ?? "?") : q.type === "picture" ? (q.options[i]?.label ?? "?") : "?";
   }
-  const p = item.exercise.payload as { options?: ({ hanzi: string } | { label: string })[] };
+  const p = item.exercise.payload as { options?: (string | { hanzi: string } | { label: string })[] };
   const o = p.options?.[i];
+  if (typeof o === "string") return o;
   return o ? ("hanzi" in o ? o.hanzi : o.label) : "?";
 }
 
@@ -29,6 +30,7 @@ export function correctAnswer(item: FullItem, tx: T): string {
   const t = item.exercise.type;
   if (t === "dictation") return (item.exercise.payload as { audio: Line[] }).audio[0].hanzi;
   if (t === "reorder") return (item.answer as string[])[0];
+  if (SELF_GRADED.includes(t)) return (item.answer as Line).hanzi;
   return showAnswer(item, item.answer, tx);
 }
 
@@ -63,7 +65,7 @@ export function ItemPrompt({ item, tx }: { item: FullItem; tx: T }) {
       </p>
     );
   }
-  const p = item.exercise.payload as { audio?: Line[]; question?: { hanzi: string }; sentence?: string; vi?: string };
+  const p = item.exercise.payload as { audio?: Line[]; question?: { hanzi: string }; prompt?: Line; sentence?: string; shape?: string; words?: string[]; vi?: string };
   return (
     <div>
       {p.audio && (
@@ -84,7 +86,21 @@ export function ItemPrompt({ item, tx }: { item: FullItem; tx: T }) {
           {p.question.hanzi}
         </p>
       )}
-      {p.sentence && <p lang="zh-CN">{p.sentence}</p>}
+      {p.prompt && (
+        <p>
+          <span lang="zh-CN">{p.prompt.hanzi}</span> <span className="text-sm opacity-75">— {p.prompt.vi}</span>
+        </p>
+      )}
+      {p.sentence && (
+        <p lang="zh-CN">
+          {p.sentence} {p.shape && `(${p.shape})`}
+        </p>
+      )}
+      {item.exercise.type === "compose" && (
+        <p>
+          {tx("Đặt câu với:", "Write a sentence with:")} <span lang="zh-CN">{p.words?.join("、")}</span>
+        </p>
+      )}
       {item.exercise.type === "reorder" && <p>{tx("Sắp xếp:", "Reorder:")} {p.vi}</p>}
     </div>
   );

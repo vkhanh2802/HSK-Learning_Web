@@ -1519,5 +1519,253 @@
         "vi": "Ngày mai tôi đến trường."
       }
     ]
+  },
+  {
+    "key": "hsk1-listening-reply-01",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "你几岁？",
+        "pinyin": "Nǐ jǐ suì?",
+        "vi": "Cháu mấy tuổi?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "我喜欢吃米饭。",
+        "pinyin": "Wǒ xǐhuan chī mǐfàn."
+      },
+      {
+        "hanzi": "我六岁。",
+        "pinyin": "Wǒ liù suì."
+      },
+      {
+        "hanzi": "我明天去。",
+        "pinyin": "Wǒ míngtiān qù."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-reply-02",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "他是谁？",
+        "pinyin": "Tā shì shéi?",
+        "vi": "Anh ấy là ai?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "我明天去。",
+        "pinyin": "Wǒ míngtiān qù."
+      },
+      {
+        "hanzi": "我喜欢吃米饭。",
+        "pinyin": "Wǒ xǐhuan chī mǐfàn."
+      },
+      {
+        "hanzi": "他是我的老师。",
+        "pinyin": "Tā shì wǒ de lǎoshī."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-reply-03",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "你什么时候去北京？",
+        "pinyin": "Nǐ shénme shíhou qù Běijīng?",
+        "vi": "Khi nào bạn đi Bắc Kinh?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "我喜欢吃米饭。",
+        "pinyin": "Wǒ xǐhuan chī mǐfàn."
+      },
+      {
+        "hanzi": "我六岁。",
+        "pinyin": "Wǒ liù suì."
+      },
+      {
+        "hanzi": "我明天去。",
+        "pinyin": "Wǒ míngtiān qù."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-reply-04",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "你喜欢吃什么？",
+        "pinyin": "Nǐ xǐhuan chī shénme?",
+        "vi": "Bạn thích ăn gì?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "我喜欢吃米饭。",
+        "pinyin": "Wǒ xǐhuan chī mǐfàn."
+      },
+      {
+        "hanzi": "我明天去。",
+        "pinyin": "Wǒ míngtiān qù."
+      },
+      {
+        "hanzi": "他是我的老师。",
+        "pinyin": "Tā shì wǒ de lǎoshī."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-listening-reply-05",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "你妈妈在家吗？",
+        "pinyin": "Nǐ māma zài jiā ma?",
+        "vi": "Mẹ bạn có ở nhà không?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "有，我有两个孩子。",
+        "pinyin": "Yǒu, wǒ yǒu liǎng ge háizi."
+      },
+      {
+        "hanzi": "不在，她在商店。",
+        "pinyin": "Bú zài, tā zài shāngdiàn."
+      },
+      {
+        "hanzi": "我们坐出租车去。",
+        "pinyin": "Wǒmen zuò chūzūchē qù."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-reply-06",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "我们怎么去？",
+        "pinyin": "Wǒmen zěnme qù?",
+        "vi": "Chúng ta đi bằng gì?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "不在，她在商店。",
+        "pinyin": "Bú zài, tā zài shāngdiàn."
+      },
+      {
+        "hanzi": "有，我有两个孩子。",
+        "pinyin": "Yǒu, wǒ yǒu liǎng ge háizi."
+      },
+      {
+        "hanzi": "我们坐出租车去。",
+        "pinyin": "Wǒmen zuò chūzūchē qù."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-listening-reply-07",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "这是谁的书？",
+        "pinyin": "Zhè shì shéi de shū?",
+        "vi": "Đây là sách của ai?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "不在，她在商店。",
+        "pinyin": "Bú zài, tā zài shāngdiàn."
+      },
+      {
+        "hanzi": "是我朋友的。",
+        "pinyin": "Shì wǒ péngyou de."
+      },
+      {
+        "hanzi": "有，我有两个孩子。",
+        "pinyin": "Yǒu, wǒ yǒu liǎng ge háizi."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-listening-reply-08",
+    "type": "mcq",
+    "audio": [
+      {
+        "hanzi": "你有孩子吗？",
+        "pinyin": "Nǐ yǒu háizi ma?",
+        "vi": "Bạn có con chưa?"
+      }
+    ],
+    "question": {
+      "hanzi": "选择最合适的回答。",
+      "pinyin": "Xuǎnzé zuì héshì de huídá.",
+      "vi": "Chọn câu trả lời phù hợp nhất."
+    },
+    "options": [
+      {
+        "hanzi": "不在，她在商店。",
+        "pinyin": "Bú zài, tā zài shāngdiàn."
+      },
+      {
+        "hanzi": "有，我有两个孩子。",
+        "pinyin": "Yǒu, wǒ yǒu liǎng ge háizi."
+      },
+      {
+        "hanzi": "是我朋友的。",
+        "pinyin": "Shì wǒ péngyou de."
+      }
+    ],
+    "answer": 1
   }
 ]

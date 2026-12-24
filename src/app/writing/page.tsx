@@ -2,7 +2,6 @@ import Link from "next/link";
 import WritingPractice from "@/components/WritingPractice";
 import { prisma } from "@/lib/db";
 import type { WritingExercise } from "@/lib/exercises";
-import { AI_GRADING_ENABLED } from "@/lib/grader";
 import { meaning } from "@/lib/lang";
 import { getLang } from "@/lib/lang-server";
 import { tr } from "@/lib/lang";
@@ -51,7 +50,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ l
       )}
       <WritingPractice
         key={level}
-        aiEnabled={AI_GRADING_ENABLED}
         exercises={exercises}
         words={words.map((w) => ({ hanzi: w.hanzi, pinyin: w.pinyin, vi: meaning(lang, w) }))}
       />

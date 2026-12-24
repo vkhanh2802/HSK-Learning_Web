@@ -70,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ level: string
           `Tổng ${minutes} phút. Bài nghe được nghe tối đa ${spec.maxPlays} lần mỗi câu. Không tải lại trang khi đang làm bài.`,
           `Total ${minutes} minutes. Each listening item can be played at most ${spec.maxPlays} times. Do not reload the page during the test.`,
         )}
-        {level >= 3 && t(" Phần Viết chưa có dạng đặt câu theo tranh (cần AI chấm, đang khoá).", " The Writing section does not yet have picture-based sentence writing (needs AI grading, currently locked).")}
+        {level >= 3 && t(" Câu đặt câu và viết đoạn: sau khi nộp, bạn so với bài mẫu rồi tự chấm. Phần Nói luyện riêng ở trang Luyện nói.", " For sentence and passage writing you compare with the model answer and grade yourself after submitting. Speaking is practised separately on the speaking page.")}
       </p>
 
       <form action={startMockTest.bind(null, level)} className="mt-4">

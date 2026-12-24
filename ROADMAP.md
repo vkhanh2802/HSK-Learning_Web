@@ -340,7 +340,7 @@ Mỗi từ sinh nhiều thẻ, mỗi thẻ 1 chế độ:
 - [x] Mode `recall` của ReviewCard: thẻ hiện nghĩa + loại từ, gõ chữ Hán hoặc pinyin (dấu thanh tuỳ ý, dùng `matchesDictation`) → gợi ý Nhớ/Quên. Bài học mới tạo 4 thẻ/từ; phím tắt bỏ qua khi đang gõ trong ô nhập (Space không lật thẻ).
 
 ### 9.2 Chấm bằng LLM (tùy chọn)
-- [x] **Đang khoá** bằng cờ `AI_GRADING_ENABLED = false` trong `src/lib/grader.ts`: tab "Đặt câu" hiện 🔒 và không bấm được, server action `gradeWriting` từ chối mọi lượt gọi. Mở khoá = viết thân `gradeComposition` + đổi cờ thành `true`.
+- [x] **Đang khoá** bằng cờ `AI_GRADING_ENABLED = false` trong `src/lib/grader.ts`: tab "Đặt câu" hiện 🔒 và không bấm được, server action `gradeWriting` từ chối mọi lượt gọi. Mở khoá = viết thân `gradeComposition` + đổi cờ thành `true`. **Đã bỏ khoá 2026-12-24:** cờ bị xoá, bài đặt câu/viết đoạn cho người học tự chấm theo bài mẫu; nối AI chỉ cần viết thân `gradeComposition`.
 - [x] Khung chấm đã sẵn, **chưa nối AI** (người dùng sẽ chọn API và model): server action `gradeWriting` (thay `POST /api/grade`) gọi `gradeComposition()` trong `src/lib/grader.ts`; hàm này hiện ném `GraderNotConfigured` → trang báo "Chưa cấu hình chấm bằng AI" và hiện câu mẫu để tự so. Khi nối AI chỉ cần thay thân hàm `gradeComposition` (comment `shortcut:` đánh dấu chỗ đó).
 - [x] Kết quả AI phải qua `gradeResultSchema` (zod): `{ score 0–10, corrected, errors[{wrong, right, explanationVi}], explanationVi }`; key sẽ đọc từ biến môi trường ở server, không lộ ra client. Đạt khi điểm ≥ 7, ghi `Attempt` skill `writing`.
 - [x] Tab **Đặt câu**: 4 bài `compose` — ảnh + 2 từ bắt buộc (tô xanh khi đã dùng), ô viết, nút "Chấm bài"; hiện điểm, câu sửa, từng lỗi + giải thích khi đã có AI.
@@ -379,6 +379,7 @@ Làm theo từng cấp. Người dùng chọn: HSK2–4 theo **danh sách chính
 - [x] 20 bài theo chủ đề (`data/lessons/hsk4.json`, 24–38 từ/bài)
 - [x] 20 điểm ngữ pháp, 80 bài (`data/grammar/hsk4.json`): 连…都, 让/使, 一点儿也不, 倍/百分之, 把…V进/到/给/成, V起来, 要是…的话, 既然…就, 随着, 不管/无论…都, 即使…也, 尽管…但是, 不仅…而且, 对于/关于, 难道…吗, 以为/认为, 只要…就, 到底/究竟, 原来/本来, 否则
 - [x] 10 bài đọc (120–165 chữ, qua kiểm tra từ vượt cấp HSK1–4), 20 bài nghe (10 hội thoại, 6 bài dài 3–4 lượt), 18 bài viết; dùng lại ảnh có sẵn.
+- [x] Dạng câu đề HSK 3.0 (2026-12-24): chọn câu đáp lại / điền câu vào đoạn (`choice`), bộ phận còn thiếu của chữ (`component`, HSK2), đặt câu theo tranh, viết đoạn 80 chữ (`essay`, HSK4), đề Nói HSK3–4 (`speak`, `/speaking?exam=3`). `BLUEPRINT` chia số câu theo từng dạng; dạng `SELF_GRADED` do người học tự chấm. Còn khác đề thật: nối cặp A–F thành chọn 1 trong 3–4, nghe HSK4 có 3 phương án thay vì 4.
 - [ ] Dạng bài để dành: sắp xếp đoạn (đọc, cần dạng câu hỏi mới), viết đoạn ngắn (cần AI chấm — đang khoá), trả lời bằng giọng nói
 - [x] Mặc định tắt pinyin từ HSK3 (trình đọc: `pinyinDefault = level <= 2`, có từ Phase 6)
 - [x] Kiểm tra hiệu năng ôn tập khi có >2000 thẻ: tạo tạm 4792 thẻ (1198 từ × 4 chế độ) → `/` ~50–110 ms, `/review` ~45 ms (lần đầu ~600 ms do biên dịch dev), `/speaking` ~100 ms; đã xoá thẻ tạm. Phát hiện và sửa lỗi 500 ở `/speaking`: truy vấn `id in [...]` vượt giới hạn 999 tham số của SQLite khi có đủ 4 cấp — `getWords` chia id thành từng phần 500, dashboard đếm từ đã học ở JS thay vì `in`.

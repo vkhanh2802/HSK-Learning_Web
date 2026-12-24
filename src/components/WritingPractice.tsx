@@ -1,22 +1,26 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { gradeWriting, submitExercise } from "@/app/actions";
+import { gradeWriting, selfGrade, submitExercise } from "@/app/actions";
 import { ReorderSentence } from "@/components/GrammarPractice";
-import Picture from "@/components/Picture";
+import { ItemBody } from "@/components/MockTestRunner";
+import { SelfGradeButtons } from "@/components/SelfGrade";
 import { useT } from "./LangProvider";
-import type { Line, WritingExercise } from "@/lib/exercises";
+import { meetsTask, type Line, type WritingExercise } from "@/lib/exercises";
 import type { GradeResult } from "@/lib/grader";
+import type { Response } from "@/lib/mockData";
 import { stripTone } from "@/lib/pinyin";
 
 export type ImeWord = { hanzi: string; pinyin: string; vi: string };
 
-type Tab = "ime" | "fill" | "reorder" | "compose";
+type Tab = "ime" | WritingExercise["type"];
 const TABS: { id: Tab; label: [string, string] }[] = [
   { id: "ime", label: ["Gõ pinyin chọn chữ", "Type pinyin, pick characters"] },
+  { id: "component", label: ["Bộ phận chữ", "Character parts"] },
   { id: "fill", label: ["Điền chữ", "Fill in the character"] },
   { id: "reorder", label: ["Sắp xếp câu", "Reorder sentence"] },
   { id: "compose", label: ["Đặt câu", "Write a sentence"] },
+  { id: "essay", label: ["Viết đoạn", "Write a passage"] },
 ];
 
 const primary = "rounded bg-accent px-4 py-2 font-semibold text-background disabled:opacity-40";
@@ -164,55 +168,75 @@ function ReorderItem({ ex }: { ex: Extract<WritingExercise, { type: "reorder" }>
   );
 }
 
-function ComposeItem({ ex }: { ex: Extract<WritingExercise, { type: "compose" }> }) {
+/** Vẽ đề và chỗ trả lời giống hệt trong đề thi thử. */
+function Body({ ex, value, set }: { ex: WritingExercise; value: Response | undefined; set: (v: Response) => void }) {
+  return <ItemBody item={{ ref: `ex:${ex.id}`, kind: "ex", exercise: ex }} value={value} set={set} showPinyin={false} playsLeft={0} play={() => {}} />;
+}
+
+function ComponentItem({ ex }: { ex: Extract<WritingExercise, { type: "component" }> }) {
+  const t = useT();
+  const [value, setValue] = useState<Response>();
+  const [r, setR] = useState<{ correct: boolean; answer: unknown } | null>(null);
+  const [pending, start] = useTransition();
+  return (
+    <div>
+      <fieldset disabled={!!r || pending} className="min-w-0">
+        <Body ex={ex} value={value} set={setValue} />
+      </fieldset>
+      <p className="mt-2 text-sm">{ex.payload.vi}</p>
+      {!r ? (
+        <button
+          type="button"
+          disabled={value === undefined || pending}
+          onClick={() => start(async () => setR(await submitExercise({ exerciseId: ex.id, response: value! })))}
+          className={`${primary} mt-2`}
+        >
+          {t("Kiểm tra", "Check")}
+        </button>
+      ) : (
+        <p role="status" className="mt-2">
+          {r.correct ? t("✓ Chính xác!", "✓ Correct!") : t("✗ Chưa đúng.", "✗ Not quite.")}{" "}
+          <span lang="zh-CN" className="text-lg">
+            {ex.payload.shape.replace("▢", ex.payload.options[r.answer as number])}
+          </span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Đặt câu / viết đoạn: có AI thì AI chấm, chưa có thì so với bài mẫu và tự chấm. */
+function FreeWritingItem({ ex }: { ex: Extract<WritingExercise, { type: "compose" | "essay" }> }) {
   const t = useT();
   const [text, setText] = useState("");
   const [r, setR] = useState<{ configured: boolean; result?: GradeResult; sample: Line } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const missing = ex.payload.words.filter((w) => !text.includes(w));
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row">
-      {ex.payload.picture && <Picture picture={ex.payload.picture} size={160} />}
-      <form
-        className="flex-1"
-        onSubmit={(e) => {
-          e.preventDefault();
-          start(async () => {
-            try {
-              setR(await gradeWriting({ exerciseId: ex.id, text }));
-              setError(null);
-            } catch {
-              setError(t("Không chấm được, thử lại.", "Could not grade, please try again."));
-            }
-          });
-        }}
-      >
-        <p>{ex.payload.hint}</p>
-        <p className="mt-1 flex gap-2" lang="zh-CN">
-          {ex.payload.words.map((w) => (
-            <span key={w} className={`rounded px-2 py-0.5 text-lg ${text.includes(w) ? "bg-green-600/15" : "bg-muted"}`}>
-              {w}
-            </span>
-          ))}
-        </p>
-        <label htmlFor={`compose-${ex.id}`} className="sr-only">
-          {t("Câu của bạn", "Your sentence")}
-        </label>
-        <textarea
-          id={`compose-${ex.id}`}
-          lang="zh-CN"
-          rows={2}
-          maxLength={200}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          className="mt-2 w-full rounded border border-border bg-background px-3 py-2 text-xl"
-        />
-        {text && missing.length > 0 && <p className="text-sm opacity-75">{t("Chưa dùng:", "Not used yet:")} {missing.join(", ")}</p>}
-        <button type="submit" disabled={!text.trim() || pending} className={`${primary} mt-2`}>
-          {pending ? t("Đang chấm…", "Grading…") : t("Chấm bài", "Grade")}
-        </button>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        start(async () => {
+          try {
+            setR(await gradeWriting({ exerciseId: ex.id, text }));
+            setError(null);
+          } catch {
+            setError(t("Không chấm được, thử lại.", "Could not grade, please try again."));
+          }
+        });
+      }}
+    >
+      {/* Khoá bài sau khi hiện bài mẫu: phần tự chấm phải ứng với bài đã viết. */}
+      <fieldset disabled={!!r || pending} className="min-w-0">
+        <Body ex={ex} value={text} set={(v) => setText(v as string)} />
+        {!r && (
+          <button type="submit" disabled={!meetsTask(ex.payload, text) || pending} className={`${primary} mt-2`}>
+            {pending ? t("Đang gửi…", "Sending…") : t("Xong, xem bài mẫu", "Done, show the model")}
+          </button>
+        )}
+      </fieldset>
+      <div>
         {error && (
           <p role="alert" className="mt-2 font-semibold">
             {error}
@@ -234,26 +258,24 @@ function ComposeItem({ ex }: { ex: Extract<WritingExercise, { type: "compose" }>
                 <p>{r.result.explanationVi}</p>
               </>
             ) : (
-              <p>{t("Chưa cấu hình chấm bằng AI — tự so câu của bạn với câu mẫu bên dưới.", "AI grading is not configured — compare your sentence with the model sentence below yourself.")}</p>
+              <SelfGradeButtons save={(correct) => selfGrade({ exerciseId: ex.id, text, correct })} />
             )}
             <p>
-              {t("Câu mẫu:", "Model:")} <span lang="zh-CN" className="text-lg">{r.sample.hanzi}</span> · {r.sample.pinyin} — {r.sample.vi}
+              {t("Bài mẫu:", "Model:")} <span lang="zh-CN" className="text-lg">{r.sample.hanzi}</span> · {r.sample.pinyin} — {r.sample.vi}
             </p>
           </div>
         )}
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }
 
 export default function WritingPractice({
   exercises,
   words,
-  aiEnabled,
 }: {
   exercises: WritingExercise[];
   words: ImeWord[];
-  aiEnabled: boolean;
 }) {
   const t = useT();
   const [tab, setTab] = useState<Tab>("ime");
@@ -262,28 +284,21 @@ export default function WritingPractice({
   return (
     <div className="mt-4">
       <div role="tablist" aria-label={t("Dạng bài viết", "Exercise type")} className="flex flex-wrap gap-2">
-        {TABS.map((tb) => {
-          const locked = tb.id === "compose" && !aiEnabled;
+        {TABS.filter((tb) => tb.id === "ime" || exercises.some((e) => e.type === tb.id)).map((tb) => {
           return (
             <button
               key={tb.id}
               type="button"
               role="tab"
               aria-selected={tab === tb.id}
-              disabled={locked}
-              title={locked ? t("Đang khoá: cần cấu hình chấm bằng AI", "Locked: needs AI grading to be configured") : undefined}
               onClick={() => setTab(tb.id)}
-              className={`rounded border border-border px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50 ${tab === tb.id ? "bg-accent font-semibold text-background" : "enabled:hover:bg-muted"}`}
+              className={`rounded border border-border px-3 py-1.5 ${tab === tb.id ? "bg-accent font-semibold text-background" : "hover:bg-muted"}`}
             >
-              {locked && "🔒 "}
               {t(tb.label[0], tb.label[1])}
             </button>
           );
         })}
       </div>
-      {!aiEnabled && (
-        <p className="mt-2 text-sm opacity-75">{t("“Đặt câu” đang khoá vì cần chấm bằng AI — sẽ mở khi đã cấu hình API.", "“Write a sentence” is locked because it needs AI grading — it opens once the API is configured.")}</p>
-      )}
       <div key={tab} role="tabpanel" className="animate-card-swap mt-4">
         {tab === "ime" ? (
           <div className="rounded border border-border bg-muted/25 p-4">
@@ -295,7 +310,8 @@ export default function WritingPractice({
               <li key={ex.id} className="motion-enter rounded border border-border bg-muted/25 p-4">
                 {ex.type === "fill" && <FillItem ex={ex} />}
                 {ex.type === "reorder" && <ReorderItem ex={ex} />}
-                {ex.type === "compose" && <ComposeItem ex={ex} />}
+                {ex.type === "component" && <ComponentItem ex={ex} />}
+                {(ex.type === "compose" || ex.type === "essay") && <FreeWritingItem ex={ex} />}
               </li>
             ))}
           </ol>

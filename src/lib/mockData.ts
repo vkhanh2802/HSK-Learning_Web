@@ -1,9 +1,9 @@
 // Thi thử HSK: đọc kho câu từ DB, nạp câu theo ref, chấm. Chỉ dùng ở server.
 import { matchesDictation } from "@/lib/compare";
 import { prisma } from "@/lib/db";
-import { gradeExercise, type ClientExercise, type Line } from "@/lib/exercises";
+import { SELF_GRADED, gradeExercise, meetsTask, type ClientExercise, type Line } from "@/lib/exercises";
 import { gradeGrammar, stripGrammarAnswers, type ClientGrammarExercise, type GrammarExercise } from "@/lib/grammar";
-import type { PoolItem, Skill } from "@/lib/mock";
+import { BLUEPRINT, type PoolItem, type Skill } from "@/lib/mock";
 import { stripAnswers, type ClientQuestion, type Question, type Token } from "@/lib/passages";
 
 export type Section = { skill: Skill; minutes: number; items: string[] };
@@ -20,8 +20,6 @@ export type ClientMockItem =
   | { ref: string; kind: "pq"; passage: { id: number; title: string; lines: Token[][] }; qi: number; q: ClientQuestion }
   | { ref: string; kind: "gr"; ex: ClientGrammarExercise };
 
-const LISTEN_ORDER = ["picture_tf", "picture_mcq", "mcq", "dictation"];
-
 /** Kho câu cho đề cấp `level`: lấy từ cấp đó và các cấp dưới (đề HSK bao gồm kiến thức cấp dưới). */
 export async function buildPool(level: number): Promise<Record<Skill, PoolItem[]>> {
   const [exercises, points, passages] = await Promise.all([
@@ -29,27 +27,28 @@ export async function buildPool(level: number): Promise<Record<Skill, PoolItem[]
     prisma.grammarPoint.findMany({ where: { levelId: { lte: level } }, select: { id: true, levelId: true, exercises: true } }),
     prisma.passage.findMany({ where: { levelId: { lte: level } }, select: { id: true, levelId: true, questions: true } }),
   ]);
-  const grammar = points.flatMap((p) =>
-    (JSON.parse(p.exercises) as GrammarExercise[]).map((ex, i) => ({ ref: `gr:${p.id}:${i}`, level: p.levelId, type: ex.type })),
-  );
+  // Chỉ giữ dạng câu có trong cấu trúc đề của cấp này.
+  const only = (skill: Skill, items: PoolItem[]) => {
+    const types = BLUEPRINT[level].sections.find((s) => s.skill === skill)?.parts.flatMap((p) => p.types) ?? [];
+    return items.filter((i) => types.includes(i.type));
+  };
+  const bySkill = (skill: Skill) =>
+    exercises.filter((e) => e.skill === skill).map((e) => ({ ref: `ex:${e.id}`, level: e.levelId, type: e.type }));
 
   return {
-    listening: exercises
-      .filter((e) => e.skill === "listening")
-      .map((e) => ({ ref: `ex:${e.id}`, level: e.levelId, order: LISTEN_ORDER.indexOf(e.type) })),
-    reading: [
-      ...grammar.filter((g) => g.type !== "reorder").map((g) => ({ ref: g.ref, level: g.level, order: g.type === "choose" ? 0 : 1 })),
-      ...passages.flatMap((p) =>
-        (JSON.parse(p.questions) as Question[]).map((_, qi) => ({ ref: `pq:${p.id}:${qi}`, level: p.levelId, order: 2, group: `p:${p.id}` })),
+    listening: only("listening", bySkill("listening")),
+    reading: only("reading", [
+      ...bySkill("reading"),
+      ...points.flatMap((p) =>
+        (JSON.parse(p.exercises) as GrammarExercise[]).flatMap((ex, i) =>
+          ex.type === "choose" ? [{ ref: `gr:${p.id}:${i}`, level: p.levelId, type: "grammar" }] : [],
+        ),
       ),
-    ],
-    writing: [
-      // Đặt câu (compose) cần AI chấm — đang khoá — nên chưa đưa vào đề.
-      ...exercises
-        .filter((e) => e.skill === "writing" && e.type !== "compose")
-        .map((e) => ({ ref: `ex:${e.id}`, level: e.levelId, order: e.type === "fill" ? 0 : 1 })),
-      ...grammar.filter((g) => g.type === "reorder").map((g) => ({ ref: g.ref, level: g.level, order: 1 })),
-    ],
+      ...passages.flatMap((p) =>
+        (JSON.parse(p.questions) as Question[]).map((_, qi) => ({ ref: `pq:${p.id}:${qi}`, level: p.levelId, type: "passage", group: `p:${p.id}` })),
+      ),
+    ]),
+    writing: only("writing", bySkill("writing")),
   };
 }
 
@@ -112,6 +111,11 @@ export function toClient(item: FullItem): ClientMockItem {
   return { ref: item.ref, kind: "gr", ex: stripGrammarAnswers([item.ex])[0] };
 }
 
+/** Bài viết tự do đã đủ yêu cầu đề: máy không chấm được, chờ người học tự chấm ở trang kết quả. */
+export function needsSelfGrade(item: FullItem, response: Response | undefined): boolean {
+  return item.kind === "ex" && SELF_GRADED.includes(item.exercise.type) && typeof response === "string" && meetsTask(item.exercise.payload as object, response);
+}
+
 export function gradeItem(item: FullItem, response: Response | undefined): boolean {
   if (response === undefined) return false;
   if (item.kind === "ex") {
@@ -135,6 +139,11 @@ export function itemText(item: FullItem): string {
     }
     if (item.exercise.type === "fill") parts.push((p.sentence as string).replace("___", item.answer as string));
     if (item.exercise.type === "reorder") parts.push((item.answer as string[])[0]);
+    if (item.exercise.type === "choice") {
+      const { prompt, options } = item.exercise.payload;
+      parts.push(prompt.hanzi, options[item.answer as number].hanzi);
+    }
+    if (SELF_GRADED.includes(item.exercise.type)) parts.push((item.answer as Line).hanzi);
     return parts.join(" ");
   }
   if (item.kind === "pq") {

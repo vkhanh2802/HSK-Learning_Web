@@ -1,0 +1,222 @@
+[
+  {
+    "key": "hsk4-speaking-exam-01",
+    "type": "speak",
+    "task": "retell",
+    "audio": [
+      {
+        "hanzi": "小李每天都骑自行车上班。他说骑车不仅可以锻炼身体，而且不用担心堵车。现在他的身体比以前好多了。",
+        "pinyin": "Xiǎo Lǐ měi tiān dōu qí zìxíngchē shàngbān. Tā shuō qí chē bùjǐn kěyǐ duànliàn shēntǐ, érqiě búyòng dānxīn dǔchē. Xiànzài tā de shēntǐ bǐ yǐqián hǎo duō le.",
+        "vi": "Tiểu Lý ngày nào cũng đạp xe đi làm. Anh ấy nói đạp xe không chỉ rèn luyện sức khoẻ mà còn không phải lo tắc đường. Bây giờ sức khoẻ anh ấy tốt hơn trước nhiều."
+      }
+    ],
+    "answer": {
+      "hanzi": "小李每天都骑自行车上班。他说骑车不仅可以锻炼身体，而且不用担心堵车。现在他的身体比以前好多了。",
+      "pinyin": "Xiǎo Lǐ měi tiān dōu qí zìxíngchē shàngbān. Tā shuō qí chē bùjǐn kěyǐ duànliàn shēntǐ, érqiě búyòng dānxīn dǔchē. Xiànzài tā de shēntǐ bǐ yǐqián hǎo duō le.",
+      "vi": "Tiểu Lý ngày nào cũng đạp xe đi làm. Anh ấy nói đạp xe không chỉ rèn luyện sức khoẻ mà còn không phải lo tắc đường. Bây giờ sức khoẻ anh ấy tốt hơn trước nhiều."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-02",
+    "type": "speak",
+    "task": "retell",
+    "audio": [
+      {
+        "hanzi": "昨天我去机场接朋友，可是他的航班推迟了两个小时。我在机场喝咖啡、看书，时间很快就过去了。",
+        "pinyin": "Zuótiān wǒ qù jīchǎng jiē péngyou, kěshì tā de hángbān tuīchí le liǎng ge xiǎoshí. Wǒ zài jīchǎng hē kāfēi, kàn shū, shíjiān hěn kuài jiù guòqù le.",
+        "vi": "Hôm qua tôi ra sân bay đón bạn, nhưng chuyến bay của bạn ấy bị hoãn hai tiếng. Tôi uống cà phê, đọc sách ở sân bay, thời gian trôi qua rất nhanh."
+      }
+    ],
+    "answer": {
+      "hanzi": "昨天我去机场接朋友，可是他的航班推迟了两个小时。我在机场喝咖啡、看书，时间很快就过去了。",
+      "pinyin": "Zuótiān wǒ qù jīchǎng jiē péngyou, kěshì tā de hángbān tuīchí le liǎng ge xiǎoshí. Wǒ zài jīchǎng hē kāfēi, kàn shū, shíjiān hěn kuài jiù guòqù le.",
+      "vi": "Hôm qua tôi ra sân bay đón bạn, nhưng chuyến bay của bạn ấy bị hoãn hai tiếng. Tôi uống cà phê, đọc sách ở sân bay, thời gian trôi qua rất nhanh."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-03",
+    "type": "speak",
+    "task": "retell",
+    "audio": [
+      {
+        "hanzi": "妹妹第一次做饭的时候，把糖当成了盐。菜虽然很甜，但是爸爸说这是他吃过的最好的菜。",
+        "pinyin": "Mèimei dìyī cì zuòfàn de shíhou, bǎ táng dàngchéng le yán. Cài suīrán hěn tián, dànshì bàba shuō zhè shì tā chīguo de zuì hǎo de cài.",
+        "vi": "Lần đầu nấu ăn, em gái nhầm đường thành muối. Món ăn tuy rất ngọt nhưng bố nói đây là món ngon nhất bố từng ăn."
+      }
+    ],
+    "answer": {
+      "hanzi": "妹妹第一次做饭的时候，把糖当成了盐。菜虽然很甜，但是爸爸说这是他吃过的最好的菜。",
+      "pinyin": "Mèimei dìyī cì zuòfàn de shíhou, bǎ táng dàngchéng le yán. Cài suīrán hěn tián, dànshì bàba shuō zhè shì tā chīguo de zuì hǎo de cài.",
+      "vi": "Lần đầu nấu ăn, em gái nhầm đường thành muối. Món ăn tuy rất ngọt nhưng bố nói đây là món ngon nhất bố từng ăn."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-04",
+    "type": "speak",
+    "task": "retell",
+    "audio": [
+      {
+        "hanzi": "王老师对学生很严格，但是大家都很喜欢她。因为她上课很有意思，学生有问题的时候，她总是耐心地解释。",
+        "pinyin": "Wáng lǎoshī duì xuésheng hěn yángé, dànshì dàjiā dōu hěn xǐhuan tā. Yīnwèi tā shàngkè hěn yǒuyìsi, xuésheng yǒu wèntí de shíhou, tā zǒngshì nàixīn de jiěshì.",
+        "vi": "Cô Vương rất nghiêm khắc với học sinh nhưng ai cũng quý cô. Vì cô dạy rất thú vị, khi học sinh có thắc mắc cô luôn kiên nhẫn giải thích."
+      }
+    ],
+    "answer": {
+      "hanzi": "王老师对学生很严格，但是大家都很喜欢她。因为她上课很有意思，学生有问题的时候，她总是耐心地解释。",
+      "pinyin": "Wáng lǎoshī duì xuésheng hěn yángé, dànshì dàjiā dōu hěn xǐhuan tā. Yīnwèi tā shàngkè hěn yǒuyìsi, xuésheng yǒu wèntí de shíhou, tā zǒngshì nàixīn de jiěshì.",
+      "vi": "Cô Vương rất nghiêm khắc với học sinh nhưng ai cũng quý cô. Vì cô dạy rất thú vị, khi học sinh có thắc mắc cô luôn kiên nhẫn giải thích."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-05",
+    "type": "speak",
+    "task": "retell",
+    "audio": [
+      {
+        "hanzi": "我的钱包上午丢了，里面有身份证和银行卡。我正着急的时候，一个服务员给我打电话，说钱包在他们饭店。",
+        "pinyin": "Wǒ de qiánbāo shàngwǔ diū le, lǐmiàn yǒu shēnfènzhèng hé yínhángkǎ. Wǒ zhèng zháojí de shíhou, yí ge fúwùyuán gěi wǒ dǎ diànhuà, shuō qiánbāo zài tāmen fàndiàn.",
+        "vi": "Sáng nay tôi mất ví, trong có căn cước và thẻ ngân hàng. Đang lo thì một nhân viên phục vụ gọi điện nói ví ở nhà hàng của họ."
+      }
+    ],
+    "answer": {
+      "hanzi": "我的钱包上午丢了，里面有身份证和银行卡。我正着急的时候，一个服务员给我打电话，说钱包在他们饭店。",
+      "pinyin": "Wǒ de qiánbāo shàngwǔ diū le, lǐmiàn yǒu shēnfènzhèng hé yínhángkǎ. Wǒ zhèng zháojí de shíhou, yí ge fúwùyuán gěi wǒ dǎ diànhuà, shuō qiánbāo zài tāmen fàndiàn.",
+      "vi": "Sáng nay tôi mất ví, trong có căn cước và thẻ ngân hàng. Đang lo thì một nhân viên phục vụ gọi điện nói ví ở nhà hàng của họ."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-06",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "🐶",
+      "image": "/images/dog.jpg",
+      "label": "con chó"
+    },
+    "answer": {
+      "hanzi": "这张照片上有一只狗。它看起来很可爱，也很聪明。我觉得它可能在等家里的人。很多人喜欢养狗，因为狗是人的好朋友，能给我们带来快乐。不过养狗也很辛苦，每天都得带它出去散步。",
+      "pinyin": "Zhè zhāng zhàopiàn shang yǒu yì zhī gǒu. Tā kàn qǐlái hěn kě'ài, yě hěn cōngming. Wǒ juéde tā kěnéng zài děng jiāli de rén. Hěn duō rén xǐhuan yǎng gǒu, yīnwèi gǒu shì rén de hǎo péngyou, néng gěi wǒmen dàilái kuàilè. Búguò yǎng gǒu yě hěn xīnkǔ, měi tiān dōu děi dài tā chūqù sànbù.",
+      "vi": "Trong ảnh có một chú chó. Nó trông rất đáng yêu và thông minh. Tôi nghĩ có lẽ nó đang chờ người nhà. Nhiều người thích nuôi chó vì chó là bạn tốt của con người, mang lại niềm vui cho ta. Nhưng nuôi chó cũng vất vả, ngày nào cũng phải dắt nó đi dạo."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-07",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "✈️",
+      "image": "/images/airplane.webp",
+      "label": "máy bay"
+    },
+    "answer": {
+      "hanzi": "照片上有一架飞机，它正在天上飞。我想飞机上的人可能是去旅行，也可能是去出差。现在坐飞机又快又方便，所以越来越多的人选择坐飞机。我希望有机会坐飞机去中国看看。",
+      "pinyin": "Zhàopiàn shang yǒu yí jià fēijī, tā zhèngzài tiānshang fēi. Wǒ xiǎng fēijī shang de rén kěnéng shì qù lǚxíng, yě kěnéng shì qù chūchāi. Xiànzài zuò fēijī yòu kuài yòu fāngbiàn, suǒyǐ yuè lái yuè duō de rén xuǎnzé zuò fēijī. Wǒ xīwàng yǒu jīhuì zuò fēijī qù Zhōngguó kànkan.",
+      "vi": "Trong ảnh có một chiếc máy bay đang bay trên trời. Tôi nghĩ người trên máy bay có thể đi du lịch, cũng có thể đi công tác. Bây giờ đi máy bay vừa nhanh vừa tiện nên ngày càng nhiều người chọn máy bay. Tôi mong có dịp đi máy bay sang Trung Quốc thăm thú."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-08",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "🏀",
+      "image": "/images/basketball.jpg",
+      "label": "bóng rổ"
+    },
+    "answer": {
+      "hanzi": "这张照片跟篮球有关。打篮球是一种很受欢迎的运动。它不仅能锻炼身体，而且能让我们认识很多新朋友。我上大学的时候经常和同学打篮球。虽然有时候会输，但是大家都很开心。",
+      "pinyin": "Zhè zhāng zhàopiàn gēn lánqiú yǒuguān. Dǎ lánqiú shì yì zhǒng hěn shòu huānyíng de yùndòng. Tā bùjǐn néng duànliàn shēntǐ, érqiě néng ràng wǒmen rènshi hěn duō xīn péngyou. Wǒ shàng dàxué de shíhou jīngcháng hé tóngxué dǎ lánqiú. Suīrán yǒu shíhou huì shū, dànshì dàjiā dōu hěn kāixīn.",
+      "vi": "Bức ảnh này liên quan đến bóng rổ. Bóng rổ là môn thể thao rất được ưa chuộng. Nó không chỉ rèn luyện sức khoẻ mà còn giúp ta quen nhiều bạn mới. Hồi đại học tôi hay chơi bóng rổ với bạn cùng lớp. Tuy đôi khi thua nhưng ai cũng vui."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-09",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "☕",
+      "image": "/images/coffee.jpg",
+      "label": "cốc cà phê"
+    },
+    "answer": {
+      "hanzi": "照片上有一杯咖啡。我觉得这可能是在一家咖啡店里。很多人早上喜欢喝咖啡，因为咖啡能让人不困。我自己周末也喜欢去咖啡店，一边喝咖啡一边看书，感觉特别放松。",
+      "pinyin": "Zhàopiàn shang yǒu yì bēi kāfēi. Wǒ juéde zhè kěnéng shì zài yì jiā kāfēidiàn li. Hěn duō rén zǎoshang xǐhuan hē kāfēi, yīnwèi kāfēi néng ràng rén bú kùn. Wǒ zìjǐ zhōumò yě xǐhuan qù kāfēidiàn, yìbiān hē kāfēi yìbiān kàn shū, gǎnjué tèbié fàngsōng.",
+      "vi": "Trong ảnh có một cốc cà phê. Tôi nghĩ có lẽ đây là trong một quán cà phê. Nhiều người thích uống cà phê buổi sáng vì cà phê giúp tỉnh táo. Bản thân tôi cuối tuần cũng thích đến quán cà phê, vừa uống cà phê vừa đọc sách, cảm thấy đặc biệt thư giãn."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-10",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你遇到压力的时候会怎么做？",
+      "pinyin": "Nǐ yùdào yālì de shíhou huì zěnme zuò?",
+      "vi": "Khi gặp áp lực bạn sẽ làm gì?"
+    },
+    "answer": {
+      "hanzi": "我觉得有压力很正常。遇到压力的时候，我一般先休息一下，听听音乐或者出去跑步。如果问题比较复杂，我会跟朋友聊聊，听听他们的意见。最后我会做一个计划，一件一件地解决。",
+      "pinyin": "Wǒ juéde yǒu yālì hěn zhèngcháng. Yùdào yālì de shíhou, wǒ yìbān xiān xiūxi yíxià, tīngting yīnyuè huòzhě chūqù pǎobù. Rúguǒ wèntí bǐjiào fùzá, wǒ huì gēn péngyou liáoliao, tīngting tāmen de yìjiàn. Zuìhòu wǒ huì zuò yí ge jìhuà, yí jiàn yí jiàn de jiějué.",
+      "vi": "Tôi thấy có áp lực là bình thường. Khi gặp áp lực, tôi thường nghỉ một chút trước, nghe nhạc hoặc ra ngoài chạy bộ. Nếu vấn đề khá phức tạp, tôi trò chuyện với bạn, nghe ý kiến của họ. Cuối cùng tôi lập kế hoạch, giải quyết từng việc một."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-11",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你认为在网上买东西好还是去商店买好？",
+      "pinyin": "Nǐ rènwéi zài wǎngshang mǎi dōngxi hǎo háishi qù shāngdiàn mǎi hǎo?",
+      "vi": "Theo bạn mua đồ trên mạng tốt hơn hay ra cửa hàng tốt hơn?"
+    },
+    "answer": {
+      "hanzi": "我认为两种方法都有好处。在网上买东西很方便，价格也比较便宜。但是去商店可以看到真的东西，还可以试衣服。所以买书的时候我会上网，买衣服的时候我更愿意去商店。",
+      "pinyin": "Wǒ rènwéi liǎng zhǒng fāngfǎ dōu yǒu hǎochu. Zài wǎngshang mǎi dōngxi hěn fāngbiàn, jiàgé yě bǐjiào piányi. Dànshì qù shāngdiàn kěyǐ kàndào zhēn de dōngxi, hái kěyǐ shì yīfu. Suǒyǐ mǎi shū de shíhou wǒ huì shàngwǎng, mǎi yīfu de shíhou wǒ gèng yuànyì qù shāngdiàn.",
+      "vi": "Tôi cho rằng cả hai cách đều có cái hay. Mua trên mạng rất tiện, giá cũng khá rẻ. Nhưng ra cửa hàng thì thấy được đồ thật, còn thử được quần áo. Nên khi mua sách tôi lên mạng, còn mua quần áo tôi thích ra cửa hàng hơn."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-12",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你理想的工作是什么？",
+      "pinyin": "Nǐ lǐxiǎng de gōngzuò shì shénme?",
+      "vi": "Công việc lý tưởng của bạn là gì?"
+    },
+    "answer": {
+      "hanzi": "我理想的工作是当老师。因为我喜欢跟孩子在一起，也喜欢帮助别人学习。当老师虽然辛苦，但是看到学生的成绩提高了，我会觉得很幸福。为了这个理想，我现在每天都在努力学习。",
+      "pinyin": "Wǒ lǐxiǎng de gōngzuò shì dāng lǎoshī. Yīnwèi wǒ xǐhuan gēn háizi zài yìqǐ, yě xǐhuan bāngzhù biéren xuéxí. Dāng lǎoshī suīrán xīnkǔ, dànshì kàndào xuésheng de chéngjì tígāo le, wǒ huì juéde hěn xìngfú. Wèile zhège lǐxiǎng, wǒ xiànzài měi tiān dōu zài nǔlì xuéxí.",
+      "vi": "Công việc lý tưởng của tôi là làm giáo viên. Vì tôi thích ở bên trẻ con và thích giúp người khác học. Làm giáo viên tuy vất vả nhưng thấy thành tích của học sinh tốt lên tôi sẽ rất hạnh phúc. Vì ước mơ này, hiện giờ ngày nào tôi cũng cố gắng học."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-13",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "怎样保护环境？请说说你的看法。",
+      "pinyin": "Zěnyàng bǎohù huánjìng? Qǐng shuōshuo nǐ de kànfǎ.",
+      "vi": "Bảo vệ môi trường thế nào? Hãy nói ý kiến của bạn."
+    },
+    "answer": {
+      "hanzi": "我认为保护环境应该从小事开始。比如出门的时候，最好坐公共汽车或者骑自行车。买东西的时候，自己带袋子，少用塑料袋。另外，不要乱扔垃圾。如果每个人都这样做，我们的环境就会越来越好。",
+      "pinyin": "Wǒ rènwéi bǎohù huánjìng yīnggāi cóng xiǎoshì kāishǐ. Bǐrú chūmén de shíhou, zuìhǎo zuò gōnggòng qìchē huòzhě qí zìxíngchē. Mǎi dōngxi de shíhou, zìjǐ dài dàizi, shǎo yòng sùliàodài. Lìngwài, búyào luàn rēng lājī. Rúguǒ měi ge rén dōu zhèyàng zuò, wǒmen de huánjìng jiù huì yuè lái yuè hǎo.",
+      "vi": "Tôi cho rằng bảo vệ môi trường nên bắt đầu từ việc nhỏ. Ví dụ khi ra ngoài, tốt nhất nên đi xe buýt hoặc đạp xe. Khi mua đồ thì tự mang túi, bớt dùng túi ni lông. Ngoài ra, đừng vứt rác bừa bãi. Nếu ai cũng làm vậy, môi trường của chúng ta sẽ ngày càng tốt."
+    }
+  },
+  {
+    "key": "hsk4-speaking-exam-14",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你最感谢的人是谁？",
+      "pinyin": "Nǐ zuì gǎnxiè de rén shì shéi?",
+      "vi": "Người bạn biết ơn nhất là ai?"
+    },
+    "answer": {
+      "hanzi": "我最感谢的人是我的妈妈。她工作很忙，可是每天都给我做饭，还陪我学习。我失败的时候，她从来不批评我，总是鼓励我。以后我要好好照顾她，让她过得更幸福。",
+      "pinyin": "Wǒ zuì gǎnxiè de rén shì wǒ de māma. Tā gōngzuò hěn máng, kěshì měi tiān dōu gěi wǒ zuòfàn, hái péi wǒ xuéxí. Wǒ shībài de shíhou, tā cónglái bù pīpíng wǒ, zǒngshì gǔlì wǒ. Yǐhòu wǒ yào hǎohǎo zhàogu tā, ràng tā guò de gèng xìngfú.",
+      "vi": "Người tôi biết ơn nhất là mẹ. Mẹ làm việc rất bận nhưng ngày nào cũng nấu cơm cho tôi, còn học cùng tôi. Khi tôi thất bại, mẹ không bao giờ trách mà luôn động viên. Sau này tôi sẽ chăm sóc mẹ thật tốt, để mẹ sống hạnh phúc hơn."
+    }
+  }
+]

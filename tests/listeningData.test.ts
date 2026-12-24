@@ -14,7 +14,7 @@ describe.each([1, 2, 3, 4])("dữ liệu nghe HSK%i", (level) => {
 
   it("không trùng key, không trùng bài nghe cùng dạng", () => {
     expect(new Set(items.map((i) => i.key)).size).toBe(items.length);
-    const heard = items.map((i) => i.type + ("audio" in i ? i.audio.map((a) => a.hanzi).join("") : ""));
+    const heard = items.map((i) => i.type + ("audio" in i && i.audio ? i.audio.map((a) => a.hanzi).join("") : ""));
     expect(heard.filter((h, i) => heard.indexOf(h) !== i)).toEqual([]);
   });
 

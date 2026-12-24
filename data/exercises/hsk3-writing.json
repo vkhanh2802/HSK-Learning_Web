@@ -226,5 +226,185 @@
       "pinyin": "Wǒ de yú bèi xiǎo māo chī le.",
       "vi": "Con cá của tôi bị mèo con ăn mất rồi."
     }
+  },
+  {
+    "key": "hsk3-writing-picture-01",
+    "type": "compose",
+    "words": [
+      "上班"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 上班.",
+    "picture": {
+      "emoji": "🚆",
+      "image": "/images/train.webp",
+      "label": "tàu hoả"
+    },
+    "answer": {
+      "hanzi": "他每天坐火车上班。",
+      "pinyin": "Tā měi tiān zuò huǒchē shàngbān.",
+      "vi": "Ngày nào anh ấy cũng đi tàu hoả đi làm."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-02",
+    "type": "compose",
+    "words": [
+      "饿"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 饿.",
+    "picture": {
+      "emoji": "🍚",
+      "image": "/images/rice.jpg",
+      "label": "bát cơm"
+    },
+    "answer": {
+      "hanzi": "我太饿了，吃了两碗米饭。",
+      "pinyin": "Wǒ tài è le, chī le liǎng wǎn mǐfàn.",
+      "vi": "Tôi đói quá, ăn hết hai bát cơm."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-03",
+    "type": "compose",
+    "words": [
+      "游泳"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 游泳.",
+    "picture": {
+      "emoji": "🏊",
+      "image": "/images/swimming.jpg",
+      "label": "bơi"
+    },
+    "answer": {
+      "hanzi": "夏天我经常去游泳。",
+      "pinyin": "Xiàtiān wǒ jīngcháng qù yóuyǒng.",
+      "vi": "Mùa hè tôi thường đi bơi."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-04",
+    "type": "compose",
+    "words": [
+      "冰箱"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 冰箱.",
+    "picture": {
+      "emoji": "🥚",
+      "image": "/images/egg.jpg",
+      "label": "trứng gà"
+    },
+    "answer": {
+      "hanzi": "冰箱里还有几个鸡蛋。",
+      "pinyin": "Bīngxiāng li hái yǒu jǐ ge jīdàn.",
+      "vi": "Trong tủ lạnh vẫn còn mấy quả trứng."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-05",
+    "type": "compose",
+    "words": [
+      "礼物"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 礼物.",
+    "picture": {
+      "emoji": "🎁",
+      "image": "/images/gift.jpg",
+      "label": "hộp quà"
+    },
+    "answer": {
+      "hanzi": "这是我送给妈妈的礼物。",
+      "pinyin": "Zhè shì wǒ sòng gěi māma de lǐwù.",
+      "vi": "Đây là món quà tôi tặng mẹ."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-06",
+    "type": "compose",
+    "words": [
+      "比赛"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 比赛.",
+    "picture": {
+      "emoji": "⚽",
+      "image": "/images/soccer.jpg",
+      "label": "đá bóng"
+    },
+    "answer": {
+      "hanzi": "昨天的足球比赛很有意思。",
+      "pinyin": "Zuótiān de zúqiú bǐsài hěn yǒuyìsi.",
+      "vi": "Trận bóng đá hôm qua rất hay."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-07",
+    "type": "compose",
+    "words": [
+      "机场"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 机场.",
+    "picture": {
+      "emoji": "🚕",
+      "image": "/images/taxi.webp",
+      "label": "xe taxi"
+    },
+    "answer": {
+      "hanzi": "我们坐出租车去机场吧。",
+      "pinyin": "Wǒmen zuò chūzūchē qù jīchǎng ba.",
+      "vi": "Chúng ta đi taxi ra sân bay nhé."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-08",
+    "type": "compose",
+    "words": [
+      "新鲜"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 新鲜.",
+    "picture": {
+      "emoji": "🍉",
+      "image": "/images/watermelon.jpg",
+      "label": "dưa hấu"
+    },
+    "answer": {
+      "hanzi": "这个西瓜又新鲜又甜。",
+      "pinyin": "Zhège xīguā yòu xīnxiān yòu tián.",
+      "vi": "Quả dưa hấu này vừa tươi vừa ngọt."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-09",
+    "type": "compose",
+    "words": [
+      "提高"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 提高.",
+    "picture": {
+      "emoji": "📖",
+      "image": "/images/reading.webp",
+      "label": "đọc sách"
+    },
+    "answer": {
+      "hanzi": "多看书可以提高汉语水平。",
+      "pinyin": "Duō kàn shū kěyǐ tígāo Hànyǔ shuǐpíng.",
+      "vi": "Đọc nhiều sách có thể nâng cao trình độ tiếng Trung."
+    }
+  },
+  {
+    "key": "hsk3-writing-picture-10",
+    "type": "compose",
+    "words": [
+      "可爱"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 可爱.",
+    "picture": {
+      "emoji": "🐶",
+      "image": "/images/dog.jpg",
+      "label": "con chó"
+    },
+    "answer": {
+      "hanzi": "这只小狗真可爱。",
+      "pinyin": "Zhè zhī xiǎo gǒu zhēn kě'ài.",
+      "vi": "Chú chó nhỏ này thật đáng yêu."
+    }
   }
 ]

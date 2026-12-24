@@ -1,0 +1,282 @@
+[
+  {
+    "key": "hsk4-reading-insert-01",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "很多人觉得学习语言很难。___，每天学一点儿，慢慢就会提高。",
+      "pinyin": "Hěn duō rén juéde xuéxí yǔyán hěn nán. ___, měi tiān xué yìdiǎnr, mànmàn jiù huì tígāo.",
+      "vi": "Nhiều người thấy học ngoại ngữ rất khó. ___, mỗi ngày học một chút, dần dần sẽ tiến bộ."
+    },
+    "options": [
+      {
+        "hanzi": "其实只要坚持",
+        "pinyin": "qíshí zhǐyào jiānchí"
+      },
+      {
+        "hanzi": "尽管特别努力",
+        "pinyin": "jǐnguǎn tèbié nǔlì"
+      },
+      {
+        "hanzi": "由于没有时间",
+        "pinyin": "yóuyú méiyǒu shíjiān"
+      },
+      {
+        "hanzi": "如果马上放弃",
+        "pinyin": "rúguǒ mǎshàng fàngqì"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk4-reading-insert-02",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "我原来打算坐飞机去北京。___，所以我只好坐火车去。",
+      "pinyin": "Wǒ yuánlái dǎsuàn zuò fēijī qù Běijīng. ___, suǒyǐ wǒ zhǐhǎo zuò huǒchē qù.",
+      "vi": "Tôi vốn định đi máy bay đến Bắc Kinh. ___, nên tôi đành đi tàu hoả."
+    },
+    "options": [
+      {
+        "hanzi": "而且机票非常便宜",
+        "pinyin": "érqiě jīpiào fēicháng piányi"
+      },
+      {
+        "hanzi": "但是我喜欢坐飞机",
+        "pinyin": "dànshì wǒ xǐhuan zuò fēijī"
+      },
+      {
+        "hanzi": "因为火车比较慢",
+        "pinyin": "yīnwèi huǒchē bǐjiào màn"
+      },
+      {
+        "hanzi": "但是航班取消了",
+        "pinyin": "dànshì hángbān qǔxiāo le"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk4-reading-insert-03",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "李明做事很认真。___，他都会先写好计划。",
+      "pinyin": "Lǐ Míng zuò shì hěn rènzhēn. ___, tā dōu huì xiān xiě hǎo jìhuà.",
+      "vi": "Lý Minh làm việc rất nghiêm túc. ___, anh ấy đều viết sẵn kế hoạch trước."
+    },
+    "options": [
+      {
+        "hanzi": "如果他不想做",
+        "pinyin": "rúguǒ tā bù xiǎng zuò"
+      },
+      {
+        "hanzi": "因为他很马虎",
+        "pinyin": "yīnwèi tā hěn mǎhu"
+      },
+      {
+        "hanzi": "无论做什么工作",
+        "pinyin": "wúlùn zuò shénme gōngzuò"
+      },
+      {
+        "hanzi": "只有别人帮助他",
+        "pinyin": "zhǐyǒu biéren bāngzhù tā"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk4-reading-insert-04",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "现在在网上买东西很方便。___，但是有时候质量不太好。",
+      "pinyin": "Xiànzài zài wǎngshang mǎi dōngxi hěn fāngbiàn. ___, dànshì yǒu shíhou zhìliàng bú tài hǎo.",
+      "vi": "Bây giờ mua đồ trên mạng rất tiện. ___, nhưng đôi khi chất lượng không tốt lắm."
+    },
+    "options": [
+      {
+        "hanzi": "我从来不上网",
+        "pinyin": "wǒ cónglái bú shàngwǎng"
+      },
+      {
+        "hanzi": "商店里没有人",
+        "pinyin": "shāngdiàn lǐ méiyǒu rén"
+      },
+      {
+        "hanzi": "质量都非常好",
+        "pinyin": "zhìliàng dōu fēicháng hǎo"
+      },
+      {
+        "hanzi": "价格也比较便宜",
+        "pinyin": "jiàgé yě bǐjiào piányi"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk4-reading-insert-05",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "多喝水对身体好。___，水喝得太多也可能让人不舒服。",
+      "pinyin": "Duō hē shuǐ duì shēntǐ hǎo. ___, shuǐ hē de tài duō yě kěnéng ràng rén bù shūfu.",
+      "vi": "Uống nhiều nước tốt cho sức khoẻ. ___, uống quá nhiều cũng có thể làm người ta khó chịu."
+    },
+    "options": [
+      {
+        "hanzi": "例如起床以后",
+        "pinyin": "lìrú qǐchuáng yǐhòu"
+      },
+      {
+        "hanzi": "所以应该多喝",
+        "pinyin": "suǒyǐ yīnggāi duō hē"
+      },
+      {
+        "hanzi": "因此不用担心",
+        "pinyin": "yīncǐ búyòng dānxīn"
+      },
+      {
+        "hanzi": "不过也要注意",
+        "pinyin": "búguò yě yào zhùyì"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk4-reading-insert-06",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "小王刚来公司的时候什么都不会。___，现在他已经是经理了。",
+      "pinyin": "Xiǎo Wáng gāng lái gōngsī de shíhou shénme dōu bú huì. ___, xiànzài tā yǐjing shì jīnglǐ le.",
+      "vi": "Tiểu Vương lúc mới đến công ty chẳng biết làm gì. ___, bây giờ anh ấy đã là giám đốc."
+    },
+    "options": [
+      {
+        "hanzi": "如果他不来上班",
+        "pinyin": "rúguǒ tā bù lái shàngbān"
+      },
+      {
+        "hanzi": "经过三年的努力",
+        "pinyin": "jīngguò sān nián de nǔlì"
+      },
+      {
+        "hanzi": "只要他想学习",
+        "pinyin": "zhǐyào tā xiǎng xuéxí"
+      },
+      {
+        "hanzi": "因为公司离家很远",
+        "pinyin": "yīnwèi gōngsī lí jiā hěn yuǎn"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk4-reading-insert-07",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "这家饭店的菜又好吃又便宜。___，周末去吃饭常常要等很长时间。",
+      "pinyin": "Zhè jiā fàndiàn de cài yòu hǎochī yòu piányi. ___, zhōumò qù chī fàn chángcháng yào děng hěn cháng shíjiān.",
+      "vi": "Món ăn của quán này vừa ngon vừa rẻ. ___, cuối tuần đến ăn thường phải chờ rất lâu."
+    },
+    "options": [
+      {
+        "hanzi": "可是没有人来",
+        "pinyin": "kěshì méiyǒu rén lái"
+      },
+      {
+        "hanzi": "尽管菜不新鲜",
+        "pinyin": "jǐnguǎn cài bù xīnxiān"
+      },
+      {
+        "hanzi": "但是那儿的菜太咸",
+        "pinyin": "dànshì nàr de cài tài xián"
+      },
+      {
+        "hanzi": "因此客人特别多",
+        "pinyin": "yīncǐ kèrén tèbié duō"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk4-reading-insert-08",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "有些人遇到困难就放弃。___，因为困难总会过去的。",
+      "pinyin": "Yǒuxiē rén yùdào kùnnan jiù fàngqì. ___, yīnwèi kùnnan zǒng huì guòqù de.",
+      "vi": "Có người gặp khó khăn là bỏ cuộc. ___, vì khó khăn rồi cũng sẽ qua."
+    },
+    "options": [
+      {
+        "hanzi": "困难永远不会过去",
+        "pinyin": "kùnnan yǒngyuǎn bú huì guòqù"
+      },
+      {
+        "hanzi": "这样做很可惜",
+        "pinyin": "zhèyàng zuò hěn kěxī"
+      },
+      {
+        "hanzi": "放弃是最好的办法",
+        "pinyin": "fàngqì shì zuì hǎo de bànfǎ"
+      },
+      {
+        "hanzi": "他们肯定会成功",
+        "pinyin": "tāmen kěndìng huì chénggōng"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk4-reading-insert-09",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "妹妹特别喜欢小动物。___，每天下班后都带它出去散步。",
+      "pinyin": "Mèimei tèbié xǐhuan xiǎo dòngwù. ___, měi tiān xiàbān hòu dōu dài tā chūqù sànbù.",
+      "vi": "Em gái đặc biệt thích động vật nhỏ. ___, ngày nào tan làm cũng dắt nó đi dạo."
+    },
+    "options": [
+      {
+        "hanzi": "她从来没有养过狗",
+        "pinyin": "tā cónglái méiyǒu yǎng guò gǒu"
+      },
+      {
+        "hanzi": "上个月她养了一只狗",
+        "pinyin": "shàng ge yuè tā yǎng le yì zhī gǒu"
+      },
+      {
+        "hanzi": "她家附近有动物园",
+        "pinyin": "tā jiā fùjìn yǒu dòngwùyuán"
+      },
+      {
+        "hanzi": "她最讨厌出去散步",
+        "pinyin": "tā zuì tǎoyàn chūqù sànbù"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk4-reading-insert-10",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "经常看书能让我们学到很多知识。___，看书还能让心情变得更好。",
+      "pinyin": "Jīngcháng kàn shū néng ràng wǒmen xuédào hěn duō zhīshi. ___, kàn shū hái néng ràng xīnqíng biàn de gèng hǎo.",
+      "vi": "Thường xuyên đọc sách giúp ta học được nhiều kiến thức. ___, đọc sách còn làm tâm trạng tốt hơn."
+    },
+    "options": [
+      {
+        "hanzi": "相反",
+        "pinyin": "xiāngfǎn"
+      },
+      {
+        "hanzi": "除了学习知识",
+        "pinyin": "chúle xuéxí zhīshi"
+      },
+      {
+        "hanzi": "否则考试不合格",
+        "pinyin": "fǒuzé kǎoshì bù hégé"
+      },
+      {
+        "hanzi": "可惜没有时间",
+        "pinyin": "kěxī méiyǒu shíjiān"
+      }
+    ],
+    "answer": 1
+  }
+]

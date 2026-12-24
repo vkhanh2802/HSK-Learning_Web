@@ -451,7 +451,7 @@
   "呀": { "pinyin": "ya", "pos": "trợ từ", "vi": "à, nhé, ơi (ngữ khí)", "example": { "hanzi": "你快来呀！", "pinyin": "Nǐ kuài lái ya!", "vi": "Bạn mau đến đi!" }, "extra": true },
   "牙膏": { "pinyin": "yá gāo", "pos": "danh từ", "vi": "kem đánh răng", "example": { "hanzi": "牙膏用完了。", "pinyin": "Yágāo yòng wán le.", "vi": "Kem đánh răng hết rồi." } },
   "亚洲": { "pinyin": "yà zhōu", "pos": "danh từ", "vi": "châu Á", "example": { "hanzi": "中国在亚洲。", "pinyin": "Zhōngguó zài Yàzhōu.", "vi": "Trung Quốc ở châu Á." } },
-  "严格": { "pinyin": "yáng é", "pos": "tính từ", "vi": "nghiêm khắc", "example": { "hanzi": "我们老师很严格。", "pinyin": "Wǒmen lǎoshī hěn yángé.", "vi": "Thầy chúng tôi rất nghiêm khắc." } },
+  "严格": { "pinyin": "yán gé", "pos": "tính từ", "vi": "nghiêm khắc", "example": { "hanzi": "我们老师很严格。", "pinyin": "Wǒmen lǎoshī hěn yángé.", "vi": "Thầy chúng tôi rất nghiêm khắc." } },
   "严重": { "pinyin": "yán zhòng", "pos": "tính từ", "vi": "nghiêm trọng", "example": { "hanzi": "他的病很严重。", "pinyin": "Tā de bìng hěn yánzhòng.", "vi": "Bệnh của anh ấy rất nghiêm trọng." } },
   "研究": { "pinyin": "yán jiū", "pos": "động từ", "vi": "nghiên cứu", "example": { "hanzi": "他在研究中国历史。", "pinyin": "Tā zài yánjiū Zhōngguó lìshǐ.", "vi": "Anh ấy đang nghiên cứu lịch sử Trung Quốc." } },
   "盐": { "pinyin": "yán", "pos": "danh từ", "vi": "muối", "example": { "hanzi": "汤里少放点儿盐。", "pinyin": "Tāng lǐ shǎo fàng diǎnr yán.", "vi": "Cho ít muối vào canh thôi." } },

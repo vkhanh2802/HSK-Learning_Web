@@ -14,7 +14,7 @@ type Result = ReturnType<typeof alignSpeech> & { heard: string };
 const noSubscribe = () => () => {};
 
 /** Ghi âm micro bằng MediaRecorder để tự nghe lại; bản ghi chỉ giữ trong phiên (không lưu). */
-function useRecorder() {
+export function useRecorder() {
   const rec = useRef<MediaRecorder | null>(null);
   const [url, setUrl] = useState<string | null>(null);
 

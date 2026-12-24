@@ -226,5 +226,243 @@
       "pinyin": "Wǒ shēngrì de shíhou, péngyou sòng wǒ yí ge shǒubiǎo.",
       "vi": "Vào sinh nhật tôi, bạn tặng tôi một chiếc đồng hồ."
     }
+  },
+  {
+    "key": "hsk2-writing-component-01",
+    "type": "component",
+    "sentence": "你___在家吗？",
+    "pinyin": "Nǐ mā zài jiā ma?",
+    "vi": "Mẹ bạn có ở nhà không?",
+    "shape": "▢ + 马",
+    "options": [
+      "讠",
+      "女",
+      "钅",
+      "扌",
+      "纟",
+      "忄"
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-writing-component-02",
+    "type": "component",
+    "sentence": "___坐！",
+    "pinyin": "Qǐng zuò!",
+    "vi": "Mời ngồi!",
+    "shape": "▢ + 青",
+    "options": [
+      "氵",
+      "讠",
+      "女",
+      "忄",
+      "扌",
+      "纟"
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk2-writing-component-03",
+    "type": "component",
+    "sentence": "姐姐在___衣服。",
+    "pinyin": "Jiějie zài xǐ yīfu.",
+    "vi": "Chị đang giặt quần áo.",
+    "shape": "▢ + 先",
+    "options": [
+      "讠",
+      "纟",
+      "氵",
+      "钅",
+      "扌",
+      "忄"
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-writing-component-04",
+    "type": "component",
+    "sentence": "他___得很快。",
+    "pinyin": "Tā pǎo de hěn kuài.",
+    "vi": "Anh ấy chạy rất nhanh.",
+    "shape": "足 + ▢",
+    "options": [
+      "门",
+      "反",
+      "包",
+      "工",
+      "亡",
+      "口"
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-writing-component-05",
+    "type": "component",
+    "sentence": "你走得太___了。",
+    "pinyin": "Nǐ zǒu de tài kuài le.",
+    "vi": "Bạn đi nhanh quá.",
+    "shape": "▢ + 夬",
+    "options": [
+      "纟",
+      "钅",
+      "氵",
+      "女",
+      "忄",
+      "日"
+    ],
+    "answer": 4
+  },
+  {
+    "key": "hsk2-writing-component-06",
+    "type": "component",
+    "sentence": "我们去吃___吧。",
+    "pinyin": "Wǒmen qù chī fàn ba.",
+    "vi": "Chúng ta đi ăn cơm đi.",
+    "shape": "饣 + ▢",
+    "options": [
+      "门",
+      "口",
+      "马",
+      "亡",
+      "元",
+      "反"
+    ],
+    "answer": 5
+  },
+  {
+    "key": "hsk2-writing-component-07",
+    "type": "component",
+    "sentence": "爸爸今天很___。",
+    "pinyin": "Bàba jīntiān hěn máng.",
+    "vi": "Hôm nay bố rất bận.",
+    "shape": "忄 + ▢",
+    "options": [
+      "门",
+      "工",
+      "口",
+      "子",
+      "亡",
+      "元"
+    ],
+    "answer": 4
+  },
+  {
+    "key": "hsk2-writing-component-08",
+    "type": "component",
+    "sentence": "我喜欢___篮球。",
+    "pinyin": "Wǒ xǐhuan dǎ lánqiú.",
+    "vi": "Tôi thích chơi bóng rổ.",
+    "shape": "▢ + 丁",
+    "options": [
+      "钅",
+      "讠",
+      "扌",
+      "纟",
+      "氵",
+      "日"
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-writing-component-09",
+    "type": "component",
+    "sentence": "这件___的很漂亮。",
+    "pinyin": "Zhè jiàn hóng de hěn piàoliang.",
+    "vi": "Cái màu đỏ này rất đẹp.",
+    "shape": "纟 + ▢",
+    "options": [
+      "口",
+      "心",
+      "反",
+      "子",
+      "门",
+      "工"
+    ],
+    "answer": 5
+  },
+  {
+    "key": "hsk2-writing-component-10",
+    "type": "component",
+    "sentence": "他___都是学生。",
+    "pinyin": "Tāmen dōu shì xuésheng.",
+    "vi": "Họ đều là học sinh.",
+    "shape": "亻 + ▢",
+    "options": [
+      "工",
+      "亡",
+      "门",
+      "口",
+      "心",
+      "元"
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-writing-component-11",
+    "type": "component",
+    "sentence": "我家离公司很___。",
+    "pinyin": "Wǒ jiā lí gōngsī hěn yuǎn.",
+    "vi": "Nhà tôi cách công ty rất xa.",
+    "shape": "辶 + ▢",
+    "options": [
+      "马",
+      "子",
+      "心",
+      "口",
+      "元",
+      "工"
+    ],
+    "answer": 4
+  },
+  {
+    "key": "hsk2-writing-component-12",
+    "type": "component",
+    "sentence": "这个杯子多少___？",
+    "pinyin": "Zhège bēizi duōshao qián?",
+    "vi": "Cái cốc này bao nhiêu tiền?",
+    "shape": "▢ + 戋",
+    "options": [
+      "讠",
+      "女",
+      "钅",
+      "氵",
+      "扌",
+      "纟"
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-writing-component-13",
+    "type": "component",
+    "sentence": "我___问一个问题。",
+    "pinyin": "Wǒ xiǎng wèn yí ge wèntí.",
+    "vi": "Tôi muốn hỏi một câu.",
+    "shape": "相 + ▢",
+    "options": [
+      "门",
+      "元",
+      "心",
+      "工",
+      "亡",
+      "马"
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk2-writing-component-14",
+    "type": "component",
+    "sentence": "昨天是___天。",
+    "pinyin": "Zuótiān shì qíng tiān.",
+    "vi": "Hôm qua trời nắng.",
+    "shape": "▢ + 青",
+    "options": [
+      "女",
+      "钅",
+      "扌",
+      "日",
+      "氵",
+      "忄"
+    ],
+    "answer": 3
   }
 ]

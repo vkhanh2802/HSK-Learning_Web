@@ -5,11 +5,11 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { matchesDictation } from "@/lib/compare";
 import { prisma } from "@/lib/db";
-import { gradeExercise, type ExerciseData, type Line } from "@/lib/exercises";
-import { AI_GRADING_ENABLED, GraderNotConfigured, gradeComposition } from "@/lib/grader";
+import { SELF_GRADED, gradeExercise, meetsTask, type ExerciseData, type Line } from "@/lib/exercises";
+import { GraderNotConfigured, gradeComposition } from "@/lib/grader";
 import { gradeGrammar, revealGrammar, type GrammarExercise } from "@/lib/grammar";
 import { BLUEPRINT, findWords, pickSection, scoreSections } from "@/lib/mock";
-import { buildPool, gradeItem, itemText, loadItems, recentRefs, type Response, type Section } from "@/lib/mockData";
+import { buildPool, gradeItem, itemText, loadItems, needsSelfGrade, recentRefs, type Response, type Section } from "@/lib/mockData";
 import type { Question } from "@/lib/passages";
 import { PLAN_KEYS, PLAN_LIMITS } from "@/lib/plan";
 import { requireUserId } from "@/lib/session";
@@ -121,7 +121,7 @@ export async function submitExercise(input: z.input<typeof submitInput>) {
   const userId = await requireUserId();
   const { exerciseId, response, durationMs } = submitInput.parse(input);
   const ex = await prisma.exercise.findUnique({ where: { id: exerciseId } });
-  if (!ex || ex.type === "compose") throw new Error("Không tìm thấy bài tập");
+  if (!ex || SELF_GRADED.includes(ex.type)) throw new Error("Không tìm thấy bài tập");
 
   const answer = JSON.parse(ex.answer) as boolean | number | string | string[] | null;
   const payload = JSON.parse(ex.payload) as { audio?: Line[] };
@@ -133,23 +133,22 @@ export async function submitExercise(input: z.input<typeof submitInput>) {
   return { correct, answer };
 }
 
-const writingInput = z.object({ exerciseId: z.number().int().positive(), text: z.string().trim().min(1).max(200) });
+const writingInput = z.object({ exerciseId: z.number().int().positive(), text: z.string().trim().min(1).max(500) });
 
 /**
- * Chấm câu tự viết (dạng compose) bằng AI. Chưa cấu hình AI thì trả `configured: false` kèm câu mẫu để tự so.
+ * Chấm bài tự viết (compose, essay) bằng AI. Chưa cấu hình AI thì trả `configured: false` kèm bài mẫu để tự so và tự chấm (selfGrade).
  * Đạt khi điểm ≥ 7/10.
  */
 export async function gradeWriting(input: z.input<typeof writingInput>) {
   const userId = await requireUserId();
-  if (!AI_GRADING_ENABLED) throw new Error("Chấm bằng AI đang bị khoá");
   const { exerciseId, text } = writingInput.parse(input);
   const ex = await prisma.exercise.findUnique({ where: { id: exerciseId } });
-  if (!ex || ex.type !== "compose") throw new Error("Không tìm thấy bài tập");
+  if (!ex || (ex.type !== "compose" && ex.type !== "essay")) throw new Error("Không tìm thấy bài tập");
   const sample = JSON.parse(ex.answer) as Line;
-  const { words, hint } = JSON.parse(ex.payload) as { words: string[]; hint: string };
+  const { words = [], hint, prompt } = JSON.parse(ex.payload) as { words?: string[]; hint?: string; prompt?: Line };
 
   try {
-    const result = await gradeComposition({ words, hint, sample: sample.hanzi }, text);
+    const result = await gradeComposition({ words, hint: hint ?? prompt!.vi, sample: sample.hanzi }, text);
     await prisma.attempt.create({
       data: { userId, exerciseId, skill: ex.skill, correct: result.score >= 7, response: JSON.stringify({ text, result }) },
     });
@@ -158,6 +157,18 @@ export async function gradeWriting(input: z.input<typeof writingInput>) {
     if (e instanceof GraderNotConfigured) return { configured: false as const, sample };
     throw e;
   }
+}
+
+const selfGradeInput = z.object({ exerciseId: z.number().int().positive(), text: z.string().trim().max(500).default(""), correct: z.boolean() });
+
+/** Ghi kết quả người học tự chấm một bài đặt câu, viết đoạn hoặc nói. */
+export async function selfGrade(input: z.input<typeof selfGradeInput>) {
+  const userId = await requireUserId();
+  const { exerciseId, text, correct } = selfGradeInput.parse(input);
+  const ex = await prisma.exercise.findUnique({ where: { id: exerciseId } });
+  if (!ex || !SELF_GRADED.includes(ex.type)) throw new Error("Không tìm thấy bài tập");
+  if (correct && ex.type !== "speak" && !meetsTask(JSON.parse(ex.payload), text)) throw new Error("Bài viết chưa đủ yêu cầu đề");
+  await prisma.attempt.create({ data: { userId, exerciseId, skill: ex.skill, correct, response: JSON.stringify({ text, self: true }) } });
 }
 
 const grammarInput = z.object({
@@ -209,7 +220,7 @@ export async function startMockTest(level: number) {
   const sections: Section[] = spec.sections.map((s) => ({
     skill: s.skill,
     minutes: s.minutes,
-    items: pickSection(pool[s.skill], s.count, lv, recent, Math.random),
+    items: pickSection(pool[s.skill], s, lv, recent, Math.random),
   }));
   const test = await prisma.mockTest.create({ data: { userId, levelId: lv, sections: JSON.stringify(sections) } });
   redirect(`/mock-test/run/${test.id}`);
@@ -219,7 +230,7 @@ const mockInput = z.object({
   testId: z.number().int().positive(),
   answers: z.record(
     z.string().max(20),
-    z.union([z.boolean(), z.number().int().min(0).max(20), z.string().max(200), z.array(z.string().max(20)).max(30)]),
+    z.union([z.boolean(), z.number().int().min(0).max(20), z.string().max(500), z.array(z.string().max(20)).max(30)]),
   ),
 });
 
@@ -237,7 +248,7 @@ export async function submitMockTest(input: z.input<typeof mockInput>) {
     skill: s.skill,
     items: s.items.flatMap((ref) => {
       const item = items.get(ref);
-      return item ? [{ item, response: answers[ref] ?? null, correct: gradeItem(item, answers[ref]) }] : [];
+      return item ? [{ item, response: answers[ref] ?? null, correct: gradeItem(item, answers[ref]), pending: needsSelfGrade(item, answers[ref]) }] : [];
     }),
   }));
   const scores = scoreSections(
@@ -250,12 +261,15 @@ export async function submitMockTest(input: z.input<typeof mockInput>) {
       data: {
         mockTestId: testId,
         scores: JSON.stringify(scores),
-        answers: JSON.stringify(graded.flatMap((g) => g.items.map(({ item, response, correct }) => ({ ref: item.ref, response, correct })))),
+        answers: JSON.stringify(
+          graded.flatMap((g) => g.items.map(({ item, response, correct, pending }) => ({ ref: item.ref, response, correct, ...(pending && { pending }) }))),
+        ),
       },
     }),
     prisma.attempt.createMany({
       data: graded.flatMap((g) =>
-        g.items.map(({ item, response, correct }) => ({
+        // Câu chờ tự chấm: selfGradeMock ghi Attempt sau.
+        g.items.filter((i) => !i.pending).map(({ item, response, correct }) => ({
           userId,
           exerciseId: item.kind === "ex" ? item.exerciseId : null,
           skill: g.skill,
@@ -268,12 +282,49 @@ export async function submitMockTest(input: z.input<typeof mockInput>) {
   return result.id;
 }
 
+const selfGradeMockInput = z.object({ resultId: z.number().int().positive(), ref: z.string().max(20), correct: z.boolean() });
+
+/** Tự chấm một câu viết đang chờ trong kết quả thi thử: tính lại điểm và ghi Attempt. Mỗi câu chấm một lần. */
+export async function selfGradeMock(input: z.input<typeof selfGradeMockInput>) {
+  const userId = await requireUserId();
+  const { resultId, ref, correct } = selfGradeMockInput.parse(input);
+  const result = await prisma.mockResult.findFirst({ where: { id: resultId, mockTest: { userId } }, include: { mockTest: true } });
+  const answers = result ? (JSON.parse(result.answers) as { ref: string; response: Response | null; correct: boolean; pending?: true }[]) : [];
+  const answer = answers.find((a) => a.ref === ref && a.pending);
+  if (!result || !answer) throw new Error("Không tìm thấy câu chờ chấm");
+  answer.correct = correct;
+  delete answer.pending;
+
+  const byRef = new Map(answers.map((a) => [a.ref, a]));
+  const sections = (JSON.parse(result.mockTest.sections) as Section[]).map((s) => ({
+    skill: s.skill,
+    results: s.items.flatMap((r) => byRef.get(r)?.correct ?? []),
+  }));
+  const scores = scoreSections(sections, BLUEPRINT[result.mockTest.levelId].pass);
+  // Điều kiện answers cũ: hai lượt chấm chạy cùng lúc thì lượt sau báo lỗi thay vì ghi đè lượt trước.
+  const saved = await prisma.mockResult.updateMany({
+    where: { id: resultId, answers: result.answers },
+    data: { answers: JSON.stringify(answers), scores: JSON.stringify(scores) },
+  });
+  if (!saved.count) throw new Error("Kết quả vừa thay đổi, thử lại");
+  await prisma.attempt.create({
+    data: {
+      userId,
+      exerciseId: Number(ref.split(":")[1]),
+      skill: "writing", // chỉ phần Viết có câu tự chấm
+      correct,
+      response: JSON.stringify({ mock: result.mockTestId, ref, response: answer.response }),
+    },
+  });
+  revalidatePath(`/mock-test/result/${resultId}`);
+}
+
 /** Từ vựng (cấp ≤ cấp đề) xuất hiện trong các câu làm sai của một lần thi. */
 export async function mistakeWords(resultId: number) {
   const userId = await requireUserId();
   const result = await prisma.mockResult.findFirst({ where: { id: resultId, mockTest: { userId } }, include: { mockTest: true } });
   if (!result) return [];
-  const wrong = (JSON.parse(result.answers) as { ref: string; correct: boolean }[]).filter((a) => !a.correct).map((a) => a.ref);
+  const wrong = (JSON.parse(result.answers) as { ref: string; correct: boolean; pending?: true }[]).filter((a) => !a.correct && !a.pending).map((a) => a.ref);
   const text = (await loadItems(wrong)).map(itemText).join(" ");
   const words = await prisma.word.findMany({ where: { levelId: { lte: result.mockTest.levelId } }, select: { id: true, hanzi: true } });
   const byHanzi = new Map(words.map((w) => [w.hanzi, w.id]));

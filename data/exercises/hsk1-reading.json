@@ -1,0 +1,338 @@
+[
+  {
+    "key": "hsk1-reading-reply-01",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你叫什么名字？",
+      "pinyin": "Nǐ jiào shénme míngzi?",
+      "vi": "Bạn tên là gì?"
+    },
+    "options": [
+      {
+        "hanzi": "八点二十分。",
+        "pinyin": "Bā diǎn èrshí fēn."
+      },
+      {
+        "hanzi": "我叫李明。",
+        "pinyin": "Wǒ jiào Lǐ Míng."
+      },
+      {
+        "hanzi": "我是中国人。",
+        "pinyin": "Wǒ shì Zhōngguó rén."
+      },
+      {
+        "hanzi": "我去学校。",
+        "pinyin": "Wǒ qù xuéxiào."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-reading-reply-02",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你是哪国人？",
+      "pinyin": "Nǐ shì nǎ guó rén?",
+      "vi": "Bạn là người nước nào?"
+    },
+    "options": [
+      {
+        "hanzi": "我去学校。",
+        "pinyin": "Wǒ qù xuéxiào."
+      },
+      {
+        "hanzi": "我叫李明。",
+        "pinyin": "Wǒ jiào Lǐ Míng."
+      },
+      {
+        "hanzi": "八点二十分。",
+        "pinyin": "Bā diǎn èrshí fēn."
+      },
+      {
+        "hanzi": "我是中国人。",
+        "pinyin": "Wǒ shì Zhōngguó rén."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk1-reading-reply-03",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "现在几点？",
+      "pinyin": "Xiànzài jǐ diǎn?",
+      "vi": "Bây giờ mấy giờ?"
+    },
+    "options": [
+      {
+        "hanzi": "我叫李明。",
+        "pinyin": "Wǒ jiào Lǐ Míng."
+      },
+      {
+        "hanzi": "我去学校。",
+        "pinyin": "Wǒ qù xuéxiào."
+      },
+      {
+        "hanzi": "我是中国人。",
+        "pinyin": "Wǒ shì Zhōngguó rén."
+      },
+      {
+        "hanzi": "八点二十分。",
+        "pinyin": "Bā diǎn èrshí fēn."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk1-reading-reply-04",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你去哪儿？",
+      "pinyin": "Nǐ qù nǎr?",
+      "vi": "Bạn đi đâu?"
+    },
+    "options": [
+      {
+        "hanzi": "八点二十分。",
+        "pinyin": "Bā diǎn èrshí fēn."
+      },
+      {
+        "hanzi": "我是中国人。",
+        "pinyin": "Wǒ shì Zhōngguó rén."
+      },
+      {
+        "hanzi": "我去学校。",
+        "pinyin": "Wǒ qù xuéxiào."
+      },
+      {
+        "hanzi": "我叫李明。",
+        "pinyin": "Wǒ jiào Lǐ Míng."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-reading-reply-05",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "这个多少钱？",
+      "pinyin": "Zhège duōshao qián?",
+      "vi": "Cái này bao nhiêu tiền?"
+    },
+    "options": [
+      {
+        "hanzi": "他在医院工作。",
+        "pinyin": "Tā zài yīyuàn gōngzuò."
+      },
+      {
+        "hanzi": "今天很冷。",
+        "pinyin": "Jīntiān hěn lěng."
+      },
+      {
+        "hanzi": "我想喝茶。",
+        "pinyin": "Wǒ xiǎng hē chá."
+      },
+      {
+        "hanzi": "十五块。",
+        "pinyin": "Shíwǔ kuài."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk1-reading-reply-06",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你爸爸在哪儿工作？",
+      "pinyin": "Nǐ bàba zài nǎr gōngzuò?",
+      "vi": "Bố bạn làm việc ở đâu?"
+    },
+    "options": [
+      {
+        "hanzi": "我想喝茶。",
+        "pinyin": "Wǒ xiǎng hē chá."
+      },
+      {
+        "hanzi": "今天很冷。",
+        "pinyin": "Jīntiān hěn lěng."
+      },
+      {
+        "hanzi": "他在医院工作。",
+        "pinyin": "Tā zài yīyuàn gōngzuò."
+      },
+      {
+        "hanzi": "十五块。",
+        "pinyin": "Shíwǔ kuài."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-reading-reply-07",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你想喝什么？",
+      "pinyin": "Nǐ xiǎng hē shénme?",
+      "vi": "Bạn muốn uống gì?"
+    },
+    "options": [
+      {
+        "hanzi": "今天很冷。",
+        "pinyin": "Jīntiān hěn lěng."
+      },
+      {
+        "hanzi": "十五块。",
+        "pinyin": "Shíwǔ kuài."
+      },
+      {
+        "hanzi": "我想喝茶。",
+        "pinyin": "Wǒ xiǎng hē chá."
+      },
+      {
+        "hanzi": "他在医院工作。",
+        "pinyin": "Tā zài yīyuàn gōngzuò."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-reading-reply-08",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "今天天气怎么样？",
+      "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+      "vi": "Hôm nay thời tiết thế nào?"
+    },
+    "options": [
+      {
+        "hanzi": "十五块。",
+        "pinyin": "Shíwǔ kuài."
+      },
+      {
+        "hanzi": "他在医院工作。",
+        "pinyin": "Tā zài yīyuàn gōngzuò."
+      },
+      {
+        "hanzi": "今天很冷。",
+        "pinyin": "Jīntiān hěn lěng."
+      },
+      {
+        "hanzi": "我想喝茶。",
+        "pinyin": "Wǒ xiǎng hē chá."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk1-reading-reply-09",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "谢谢你！",
+      "pinyin": "Xièxie nǐ!",
+      "vi": "Cảm ơn bạn!"
+    },
+    "options": [
+      {
+        "hanzi": "不客气。",
+        "pinyin": "Búkèqi."
+      },
+      {
+        "hanzi": "我家有四个人。",
+        "pinyin": "Wǒ jiā yǒu sì ge rén."
+      },
+      {
+        "hanzi": "没关系。",
+        "pinyin": "Méiguānxi."
+      },
+      {
+        "hanzi": "会，我会说一点儿。",
+        "pinyin": "Huì, wǒ huì shuō yìdiǎnr."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-reading-reply-10",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "对不起！",
+      "pinyin": "Duìbuqǐ!",
+      "vi": "Xin lỗi!"
+    },
+    "options": [
+      {
+        "hanzi": "没关系。",
+        "pinyin": "Méiguānxi."
+      },
+      {
+        "hanzi": "会，我会说一点儿。",
+        "pinyin": "Huì, wǒ huì shuō yìdiǎnr."
+      },
+      {
+        "hanzi": "不客气。",
+        "pinyin": "Búkèqi."
+      },
+      {
+        "hanzi": "我家有四个人。",
+        "pinyin": "Wǒ jiā yǒu sì ge rén."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk1-reading-reply-11",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你家有几个人？",
+      "pinyin": "Nǐ jiā yǒu jǐ ge rén?",
+      "vi": "Nhà bạn có mấy người?"
+    },
+    "options": [
+      {
+        "hanzi": "不客气。",
+        "pinyin": "Búkèqi."
+      },
+      {
+        "hanzi": "我家有四个人。",
+        "pinyin": "Wǒ jiā yǒu sì ge rén."
+      },
+      {
+        "hanzi": "会，我会说一点儿。",
+        "pinyin": "Huì, wǒ huì shuō yìdiǎnr."
+      },
+      {
+        "hanzi": "没关系。",
+        "pinyin": "Méiguānxi."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk1-reading-reply-12",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你会说汉语吗？",
+      "pinyin": "Nǐ huì shuō Hànyǔ ma?",
+      "vi": "Bạn biết nói tiếng Trung không?"
+    },
+    "options": [
+      {
+        "hanzi": "没关系。",
+        "pinyin": "Méiguānxi."
+      },
+      {
+        "hanzi": "我家有四个人。",
+        "pinyin": "Wǒ jiā yǒu sì ge rén."
+      },
+      {
+        "hanzi": "会，我会说一点儿。",
+        "pinyin": "Huì, wǒ huì shuō yìdiǎnr."
+      },
+      {
+        "hanzi": "不客气。",
+        "pinyin": "Búkèqi."
+      }
+    ],
+    "answer": 2
+  }
+]

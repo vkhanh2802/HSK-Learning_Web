@@ -228,5 +228,260 @@
       "pinyin": "Zhè jiàn yīfu bùjǐn piàoliang, érqiě hěn piányi.",
       "vi": "Bộ đồ này không chỉ đẹp mà còn rẻ."
     }
+  },
+  {
+    "key": "hsk4-writing-picture-01",
+    "type": "compose",
+    "words": [
+      "航班"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 航班.",
+    "picture": {
+      "emoji": "✈️",
+      "image": "/images/airplane.webp",
+      "label": "máy bay"
+    },
+    "answer": {
+      "hanzi": "去上海的航班马上就要起飞了。",
+      "pinyin": "Qù Shànghǎi de hángbān mǎshàng jiù yào qǐfēi le.",
+      "vi": "Chuyến bay đi Thượng Hải sắp cất cánh rồi."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-02",
+    "type": "compose",
+    "words": [
+      "凉快"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 凉快.",
+    "picture": {
+      "emoji": "🌧️",
+      "image": "/images/rain.webp",
+      "label": "trời mưa"
+    },
+    "answer": {
+      "hanzi": "下雨以后，天气凉快多了。",
+      "pinyin": "Xiàyǔ yǐhòu, tiānqì liángkuai duō le.",
+      "vi": "Sau khi mưa, thời tiết mát hơn nhiều."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-03",
+    "type": "compose",
+    "words": [
+      "习惯"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 习惯.",
+    "picture": {
+      "emoji": "☕",
+      "image": "/images/coffee.jpg",
+      "label": "cốc cà phê"
+    },
+    "answer": {
+      "hanzi": "他习惯早上喝一杯咖啡。",
+      "pinyin": "Tā xíguàn zǎoshang hē yì bēi kāfēi.",
+      "vi": "Anh ấy quen uống một cốc cà phê vào buổi sáng."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-04",
+    "type": "compose",
+    "words": [
+      "放松"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 放松.",
+    "picture": {
+      "emoji": "🍵",
+      "image": "/images/tea.jpg",
+      "label": "tách trà"
+    },
+    "answer": {
+      "hanzi": "周末喝杯茶能让人放松。",
+      "pinyin": "Zhōumò hē bēi chá néng ràng rén fàngsōng.",
+      "vi": "Cuối tuần uống tách trà giúp người ta thư giãn."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-05",
+    "type": "compose",
+    "words": [
+      "堵车"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 堵车.",
+    "picture": {
+      "emoji": "🚌",
+      "image": "/images/bus.webp",
+      "label": "xe buýt"
+    },
+    "answer": {
+      "hanzi": "因为堵车，公共汽车来晚了。",
+      "pinyin": "Yīnwèi dǔchē, gōnggòng qìchē lái wǎn le.",
+      "vi": "Vì tắc đường, xe buýt đến muộn."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-06",
+    "type": "compose",
+    "words": [
+      "逛"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 逛.",
+    "picture": {
+      "emoji": "👕",
+      "image": "/images/clothes.jpg",
+      "label": "quần áo"
+    },
+    "answer": {
+      "hanzi": "她周末喜欢和朋友逛商店。",
+      "pinyin": "Tā zhōumò xǐhuan hé péngyou guàng shāngdiàn.",
+      "vi": "Cuối tuần cô ấy thích đi dạo cửa hàng với bạn."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-07",
+    "type": "compose",
+    "words": [
+      "养"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 养.",
+    "picture": {
+      "emoji": "🐱",
+      "image": "/images/cat.webp",
+      "label": "con mèo"
+    },
+    "answer": {
+      "hanzi": "我养了一只可爱的猫。",
+      "pinyin": "Wǒ yǎng le yì zhī kě'ài de māo.",
+      "vi": "Tôi nuôi một con mèo đáng yêu."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-08",
+    "type": "compose",
+    "words": [
+      "困"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 困.",
+    "picture": {
+      "emoji": "😴",
+      "image": "/images/sleeping.jpg",
+      "label": "đang ngủ"
+    },
+    "answer": {
+      "hanzi": "他太困了，很快就睡着了。",
+      "pinyin": "Tā tài kùn le, hěn kuài jiù shuìzháo le.",
+      "vi": "Anh ấy buồn ngủ quá, ngủ thiếp đi rất nhanh."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-09",
+    "type": "compose",
+    "words": [
+      "坚持"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 坚持.",
+    "picture": {
+      "emoji": "🏊",
+      "image": "/images/swimming.jpg",
+      "label": "bơi"
+    },
+    "answer": {
+      "hanzi": "她每天都坚持游泳。",
+      "pinyin": "Tā měi tiān dōu jiānchí yóuyǒng.",
+      "vi": "Ngày nào cô ấy cũng kiên trì bơi."
+    }
+  },
+  {
+    "key": "hsk4-writing-picture-10",
+    "type": "compose",
+    "words": [
+      "精彩"
+    ],
+    "hint": "Nhìn tranh, viết một câu có dùng 精彩.",
+    "picture": {
+      "emoji": "🏀",
+      "image": "/images/basketball.jpg",
+      "label": "bóng rổ"
+    },
+    "answer": {
+      "hanzi": "昨天那场篮球比赛特别精彩。",
+      "pinyin": "Zuótiān nà chǎng lánqiú bǐsài tèbié jīngcǎi.",
+      "vi": "Trận bóng rổ hôm qua đặc biệt hấp dẫn."
+    }
+  },
+  {
+    "key": "hsk4-writing-essay-01",
+    "type": "essay",
+    "prompt": {
+      "hanzi": "写一次你最难忘的旅行。",
+      "pinyin": "Xiě yí cì nǐ zuì nánwàng de lǚxíng.",
+      "vi": "Viết về chuyến du lịch khó quên nhất của bạn."
+    },
+    "minChars": 80,
+    "answer": {
+      "hanzi": "去年夏天，我和家人一起去云南旅行。那儿的天气很凉快，风景也特别美。我们每天都去不同的地方，照了很多照片，还吃了那儿的小吃。虽然走路走得很累，但是大家都非常愉快。以后有机会，我还想再去一次。",
+      "pinyin": "Qùnián xiàtiān, wǒ hé jiārén yìqǐ qù Yúnnán lǚxíng. Nàr de tiānqì hěn liángkuai, fēngjǐng yě tèbié měi. Wǒmen měi tiān dōu qù bùtóng de dìfang, zhào le hěn duō zhàopiàn, hái chī le nàr de xiǎochī. Suīrán zǒulù zǒu de hěn lèi, dànshì dàjiā dōu fēicháng yúkuài. Yǐhòu yǒu jīhuì, wǒ hái xiǎng zài qù yí cì.",
+      "vi": "Hè năm ngoái tôi cùng gia đình đi du lịch Vân Nam. Thời tiết ở đó rất mát, phong cảnh cũng đặc biệt đẹp. Mỗi ngày chúng tôi đến một nơi khác nhau, chụp rất nhiều ảnh và ăn món ăn vặt ở đó. Tuy đi bộ rất mệt nhưng mọi người đều rất vui. Sau này có cơ hội tôi còn muốn đi lần nữa."
+    }
+  },
+  {
+    "key": "hsk4-writing-essay-02",
+    "type": "essay",
+    "prompt": {
+      "hanzi": "介绍一下你最好的朋友。",
+      "pinyin": "Jièshào yíxià nǐ zuì hǎo de péngyou.",
+      "vi": "Giới thiệu người bạn thân nhất của bạn."
+    },
+    "minChars": 80,
+    "answer": {
+      "hanzi": "我最好的朋友叫李明。我们是在大学认识的，已经认识八年了。他性格很好，又聪明又幽默，大家都喜欢跟他聊天。我遇到困难的时候，他总是第一个来帮助我。虽然现在我们不在一个城市工作，但是每个周末都会打电话。",
+      "pinyin": "Wǒ zuì hǎo de péngyou jiào Lǐ Míng. Wǒmen shì zài dàxué rènshi de, yǐjing rènshi bā nián le. Tā xìnggé hěn hǎo, yòu cōngming yòu yōumò, dàjiā dōu xǐhuan gēn tā liáotiān. Wǒ yùdào kùnnan de shíhou, tā zǒngshì dìyī ge lái bāngzhù wǒ. Suīrán xiànzài wǒmen bú zài yí ge chéngshì gōngzuò, dànshì měi ge zhōumò dōu huì dǎ diànhuà.",
+      "vi": "Bạn thân nhất của tôi tên là Lý Minh. Chúng tôi quen nhau ở đại học, đã quen được tám năm. Anh ấy tính tình rất tốt, vừa thông minh vừa hài hước, ai cũng thích trò chuyện với anh ấy. Khi tôi gặp khó khăn, anh ấy luôn là người đầu tiên đến giúp. Tuy bây giờ chúng tôi không làm việc cùng một thành phố nhưng cuối tuần nào cũng gọi điện."
+    }
+  },
+  {
+    "key": "hsk4-writing-essay-03",
+    "type": "essay",
+    "prompt": {
+      "hanzi": "你觉得怎样才能学好汉语？",
+      "pinyin": "Nǐ juéde zěnyàng cái néng xué hǎo Hànyǔ?",
+      "vi": "Theo bạn, làm thế nào để học tốt tiếng Trung?"
+    },
+    "minChars": 80,
+    "answer": {
+      "hanzi": "我觉得学好汉语最重要的是坚持。首先，每天都要花一点儿时间复习学过的词语。其次，要多听多说，不要害怕说错。我经常看中国电影，还跟中国朋友聊天，这样不仅能提高听力，而且能了解中国文化。只要努力，就一定能学好。",
+      "pinyin": "Wǒ juéde xué hǎo Hànyǔ zuì zhòngyào de shì jiānchí. Shǒuxiān, měi tiān dōu yào huā yìdiǎnr shíjiān fùxí xuéguo de cíyǔ. Qícì, yào duō tīng duō shuō, búyào hàipà shuō cuò. Wǒ jīngcháng kàn Zhōngguó diànyǐng, hái gēn Zhōngguó péngyou liáotiān, zhèyàng bùjǐn néng tígāo tīnglì, érqiě néng liǎojiě Zhōngguó wénhuà. Zhǐyào nǔlì, jiù yídìng néng xué hǎo.",
+      "vi": "Tôi thấy điều quan trọng nhất để học tốt tiếng Trung là kiên trì. Trước hết, mỗi ngày phải dành chút thời gian ôn lại từ đã học. Tiếp theo, phải nghe nhiều nói nhiều, đừng sợ nói sai. Tôi thường xem phim Trung Quốc và trò chuyện với bạn Trung Quốc, như vậy không chỉ nâng cao khả năng nghe mà còn hiểu văn hoá Trung Quốc. Chỉ cần cố gắng thì nhất định sẽ học tốt."
+    }
+  },
+  {
+    "key": "hsk4-writing-essay-04",
+    "type": "essay",
+    "prompt": {
+      "hanzi": "周末你一般做什么？",
+      "pinyin": "Zhōumò nǐ yìbān zuò shénme?",
+      "vi": "Cuối tuần bạn thường làm gì?"
+    },
+    "minChars": 80,
+    "answer": {
+      "hanzi": "我平时工作很忙，所以周末喜欢好好休息。星期六上午，我一般先打扫房间，然后去超市买菜。下午我常常和朋友一起打篮球或者看电影。星期天我会回父母家，陪他们吃饭、聊天。这样的周末虽然简单，但是让我觉得很轻松，也很幸福。",
+      "pinyin": "Wǒ píngshí gōngzuò hěn máng, suǒyǐ zhōumò xǐhuan hǎohǎo xiūxi. Xīngqīliù shàngwǔ, wǒ yìbān xiān dǎsǎo fángjiān, ránhòu qù chāoshì mǎi cài. Xiàwǔ wǒ chángcháng hé péngyou yìqǐ dǎ lánqiú huòzhě kàn diànyǐng. Xīngqītiān wǒ huì huí fùmǔ jiā, péi tāmen chī fàn, liáotiān. Zhèyàng de zhōumò suīrán jiǎndān, dànshì ràng wǒ juéde hěn qīngsōng, yě hěn xìngfú.",
+      "vi": "Ngày thường tôi làm việc rất bận nên cuối tuần thích nghỉ ngơi cho tốt. Sáng thứ Bảy tôi thường dọn phòng trước, rồi đi siêu thị mua thức ăn. Buổi chiều tôi hay chơi bóng rổ hoặc xem phim với bạn. Chủ nhật tôi về nhà bố mẹ, cùng họ ăn cơm, trò chuyện. Cuối tuần như vậy tuy đơn giản nhưng khiến tôi thấy rất thoải mái và hạnh phúc."
+    }
+  },
+  {
+    "key": "hsk4-writing-essay-05",
+    "type": "essay",
+    "prompt": {
+      "hanzi": "怎样才能有健康的身体？",
+      "pinyin": "Zěnyàng cái néng yǒu jiànkāng de shēntǐ?",
+      "vi": "Làm thế nào để có sức khoẻ tốt?"
+    },
+    "minChars": 80,
+    "answer": {
+      "hanzi": "健康比什么都重要。要想有健康的身体，首先应该养成好的生活习惯，早睡早起，少抽烟、少喝酒。其次，要多吃水果，别吃太咸或者太甜的东西。另外，每天最好运动半个小时，比如跑步、游泳或者散步。心情愉快对身体也很有好处。",
+      "pinyin": "Jiànkāng bǐ shénme dōu zhòngyào. Yào xiǎng yǒu jiànkāng de shēntǐ, shǒuxiān yīnggāi yǎngchéng hǎo de shēnghuó xíguàn, zǎo shuì zǎo qǐ, shǎo chōuyān, shǎo hē jiǔ. Qícì, yào duō chī shuǐguǒ, bié chī tài xián huòzhě tài tián de dōngxi. Lìngwài, měi tiān zuìhǎo yùndòng bàn ge xiǎoshí, bǐrú pǎobù, yóuyǒng huòzhě sànbù. Xīnqíng yúkuài duì shēntǐ yě hěn yǒu hǎochu.",
+      "vi": "Sức khoẻ quan trọng hơn bất cứ điều gì. Muốn khoẻ mạnh, trước hết nên tạo thói quen sinh hoạt tốt, ngủ sớm dậy sớm, bớt hút thuốc, bớt uống rượu. Tiếp theo, nên ăn nhiều hoa quả, đừng ăn đồ quá mặn hoặc quá ngọt. Ngoài ra, mỗi ngày tốt nhất nên vận động nửa tiếng, ví dụ chạy bộ, bơi hoặc đi dạo. Tâm trạng vui vẻ cũng rất có lợi cho sức khoẻ."
+    }
   }
 ]

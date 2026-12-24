@@ -8,6 +8,7 @@ import { useT } from "@/components/LangProvider";
 import Loader from "@/components/Loader";
 import Picture from "@/components/Picture";
 import { SKILL_EN, SKILL_VI, type Skill } from "@/lib/mock";
+import { countHanzi } from "@/lib/exercises";
 import type { ClientMockItem, Response } from "@/lib/mockData";
 import type { Token } from "@/lib/passages";
 import { speakLines } from "@/lib/tts";
@@ -149,7 +150,79 @@ export function ItemBody({
         <ReorderSentence words={ex.payload.words} disabled={false} onChange={set} initial={Array.isArray(value) ? value : undefined} />
       </div>
     );
-  if (ex.type === "compose") return null; // không có trong đề (cần AI chấm)
+  if (ex.type === "choice")
+    return (
+      <div>
+        <Zh hanzi={ex.payload.prompt.hanzi} pinyin={ex.payload.prompt.pinyin} showPinyin={showPinyin} />
+        <div className="mt-2 flex flex-wrap gap-2">
+          {ex.payload.options.map((o, i) => (
+            <button key={i} type="button" onClick={() => set(i)} className={`${btn} ${pick(value === i)}`}>
+              <Zh hanzi={o.hanzi} pinyin={o.pinyin} showPinyin={showPinyin} />
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  if (ex.type === "component")
+    return (
+      <div>
+        <Zh hanzi={ex.payload.sentence} showPinyin={false} />
+        <p className="text-sm opacity-75">{ex.payload.pinyin}</p>
+        <p className="mt-2">
+          {tx("Chọn bộ phận còn thiếu của chữ:", "Pick the missing part of the character:")}{" "}
+          <span lang="zh-CN" className="text-2xl">
+            {ex.payload.shape}
+          </span>
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {ex.payload.options.map((o, i) => (
+            <button key={i} type="button" lang="zh-CN" onClick={() => set(i)} className={`${btn} text-2xl ${pick(value === i)}`}>
+              {o}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  if (ex.type === "compose" || ex.type === "essay") {
+    const text = typeof value === "string" ? value : "";
+    return (
+      <div className="flex flex-col gap-4 sm:flex-row">
+        {ex.type === "compose" && ex.payload.picture && <Picture picture={ex.payload.picture} size={160} />}
+        <div className="flex-1">
+          {ex.type === "compose" ? (
+            <p>
+              {tx("Nhìn tranh, viết một câu có dùng:", "Look at the picture and write a sentence using:")}{" "}
+              {ex.payload.words.map((w) => (
+                <span key={w} lang="zh-CN" className={`mr-2 rounded px-2 py-0.5 text-lg ${text.includes(w) ? "bg-green-600/15" : "bg-muted"}`}>
+                  {w}
+                </span>
+              ))}
+            </p>
+          ) : (
+            <p>
+              <Zh hanzi={ex.payload.prompt.hanzi} showPinyin={false} />{" "}
+              <span className="text-sm opacity-75">{tx(`(ít nhất ${ex.payload.minChars} chữ)`, `(at least ${ex.payload.minChars} characters)`)}</span>
+            </p>
+          )}
+          <textarea
+            lang="zh-CN"
+            aria-label={tx("Bài viết của bạn", "Your writing")}
+            rows={ex.type === "essay" ? 6 : 2}
+            maxLength={500}
+            value={text}
+            onChange={(e) => set(e.target.value)}
+            className="mt-2 w-full rounded border border-border bg-background px-3 py-2 text-xl"
+          />
+          {ex.type === "essay" && (
+            <p className="text-sm opacity-75">
+              {countHanzi(text)}/{ex.payload.minChars} {tx("chữ", "characters")}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+  if (ex.type === "speak") return null; // phần Nói luyện riêng ở /speaking
 
   // Bài nghe: nút nghe giới hạn số lần.
   return (

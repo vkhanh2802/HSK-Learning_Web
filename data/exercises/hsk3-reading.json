@@ -1,0 +1,450 @@
+[
+  {
+    "key": "hsk3-reading-reply-01",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你把我的书放在哪儿了？",
+      "pinyin": "Nǐ bǎ wǒ de shū fàng zài nǎr le?",
+      "vi": "Bạn để sách của tôi ở đâu rồi?"
+    },
+    "options": [
+      {
+        "hanzi": "放在你的桌子上了。",
+        "pinyin": "Fàng zài nǐ de zhuōzi shang le."
+      },
+      {
+        "hanzi": "医生让我少吃甜的。",
+        "pinyin": "Yīshēng ràng wǒ shǎo chī tián de."
+      },
+      {
+        "hanzi": "我打算和朋友去爬山。",
+        "pinyin": "Wǒ dǎsuàn hé péngyou qù páshān."
+      },
+      {
+        "hanzi": "还有十分钟就开始了。",
+        "pinyin": "Hái yǒu shí fēnzhōng jiù kāishǐ le."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk3-reading-reply-02",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你为什么不吃蛋糕？",
+      "pinyin": "Nǐ wèishénme bù chī dàngāo?",
+      "vi": "Sao bạn không ăn bánh kem?"
+    },
+    "options": [
+      {
+        "hanzi": "医生让我少吃甜的。",
+        "pinyin": "Yīshēng ràng wǒ shǎo chī tián de."
+      },
+      {
+        "hanzi": "放在你的桌子上了。",
+        "pinyin": "Fàng zài nǐ de zhuōzi shang le."
+      },
+      {
+        "hanzi": "还有十分钟就开始了。",
+        "pinyin": "Hái yǒu shí fēnzhōng jiù kāishǐ le."
+      },
+      {
+        "hanzi": "我打算和朋友去爬山。",
+        "pinyin": "Wǒ dǎsuàn hé péngyou qù páshān."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk3-reading-reply-03",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "会议几点开始？",
+      "pinyin": "Huìyì jǐ diǎn kāishǐ?",
+      "vi": "Mấy giờ họp?"
+    },
+    "options": [
+      {
+        "hanzi": "我打算和朋友去爬山。",
+        "pinyin": "Wǒ dǎsuàn hé péngyou qù páshān."
+      },
+      {
+        "hanzi": "医生让我少吃甜的。",
+        "pinyin": "Yīshēng ràng wǒ shǎo chī tián de."
+      },
+      {
+        "hanzi": "放在你的桌子上了。",
+        "pinyin": "Fàng zài nǐ de zhuōzi shang le."
+      },
+      {
+        "hanzi": "还有十分钟就开始了。",
+        "pinyin": "Hái yǒu shí fēnzhōng jiù kāishǐ le."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-04",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "这个周末你打算做什么？",
+      "pinyin": "Zhège zhōumò nǐ dǎsuàn zuò shénme?",
+      "vi": "Cuối tuần này bạn định làm gì?"
+    },
+    "options": [
+      {
+        "hanzi": "医生让我少吃甜的。",
+        "pinyin": "Yīshēng ràng wǒ shǎo chī tián de."
+      },
+      {
+        "hanzi": "还有十分钟就开始了。",
+        "pinyin": "Hái yǒu shí fēnzhōng jiù kāishǐ le."
+      },
+      {
+        "hanzi": "放在你的桌子上了。",
+        "pinyin": "Fàng zài nǐ de zhuōzi shang le."
+      },
+      {
+        "hanzi": "我打算和朋友去爬山。",
+        "pinyin": "Wǒ dǎsuàn hé péngyou qù páshān."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-05",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你看起来很累。",
+      "pinyin": "Nǐ kàn qǐlái hěn lèi.",
+      "vi": "Trông bạn mệt quá."
+    },
+    "options": [
+      {
+        "hanzi": "那你骑我的吧。",
+        "pinyin": "Nà nǐ qí wǒ de ba."
+      },
+      {
+        "hanzi": "我昨天晚上没睡好。",
+        "pinyin": "Wǒ zuótiān wǎnshang méi shuì hǎo."
+      },
+      {
+        "hanzi": "我在这儿住了五年，当然了解。",
+        "pinyin": "Wǒ zài zhèr zhù le wǔ nián, dāngrán liǎojiě."
+      },
+      {
+        "hanzi": "蓝色的那条。",
+        "pinyin": "Lánsè de nà tiáo."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk3-reading-reply-06",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "这两条裤子你喜欢哪条？",
+      "pinyin": "Zhè liǎng tiáo kùzi nǐ xǐhuan nǎ tiáo?",
+      "vi": "Hai chiếc quần này bạn thích chiếc nào?"
+    },
+    "options": [
+      {
+        "hanzi": "我昨天晚上没睡好。",
+        "pinyin": "Wǒ zuótiān wǎnshang méi shuì hǎo."
+      },
+      {
+        "hanzi": "那你骑我的吧。",
+        "pinyin": "Nà nǐ qí wǒ de ba."
+      },
+      {
+        "hanzi": "蓝色的那条。",
+        "pinyin": "Lánsè de nà tiáo."
+      },
+      {
+        "hanzi": "我在这儿住了五年，当然了解。",
+        "pinyin": "Wǒ zài zhèr zhù le wǔ nián, dāngrán liǎojiě."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk3-reading-reply-07",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "我的自行车坏了。",
+      "pinyin": "Wǒ de zìxíngchē huài le.",
+      "vi": "Xe đạp của tôi hỏng rồi."
+    },
+    "options": [
+      {
+        "hanzi": "那你骑我的吧。",
+        "pinyin": "Nà nǐ qí wǒ de ba."
+      },
+      {
+        "hanzi": "蓝色的那条。",
+        "pinyin": "Lánsè de nà tiáo."
+      },
+      {
+        "hanzi": "我在这儿住了五年，当然了解。",
+        "pinyin": "Wǒ zài zhèr zhù le wǔ nián, dāngrán liǎojiě."
+      },
+      {
+        "hanzi": "我昨天晚上没睡好。",
+        "pinyin": "Wǒ zuótiān wǎnshang méi shuì hǎo."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "key": "hsk3-reading-reply-08",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你了解这个城市吗？",
+      "pinyin": "Nǐ liǎojiě zhège chéngshì ma?",
+      "vi": "Bạn có hiểu rõ thành phố này không?"
+    },
+    "options": [
+      {
+        "hanzi": "那你骑我的吧。",
+        "pinyin": "Nà nǐ qí wǒ de ba."
+      },
+      {
+        "hanzi": "蓝色的那条。",
+        "pinyin": "Lánsè de nà tiáo."
+      },
+      {
+        "hanzi": "我昨天晚上没睡好。",
+        "pinyin": "Wǒ zuótiān wǎnshang méi shuì hǎo."
+      },
+      {
+        "hanzi": "我在这儿住了五年，当然了解。",
+        "pinyin": "Wǒ zài zhèr zhù le wǔ nián, dāngrán liǎojiě."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-09",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "请问，银行怎么走？",
+      "pinyin": "Qǐngwèn, yínháng zěnme zǒu?",
+      "vi": "Xin hỏi, đến ngân hàng đi thế nào?"
+    },
+    "options": [
+      {
+        "hanzi": "以前害怕，现在不怕了。",
+        "pinyin": "Yǐqián hàipà, xiànzài bú pà le."
+      },
+      {
+        "hanzi": "他已经比我高了。",
+        "pinyin": "Tā yǐjing bǐ wǒ gāo le."
+      },
+      {
+        "hanzi": "坐地铁吧，地铁更快。",
+        "pinyin": "Zuò dìtiě ba, dìtiě gèng kuài."
+      },
+      {
+        "hanzi": "一直往前走，就在超市旁边。",
+        "pinyin": "Yìzhí wǎng qián zǒu, jiù zài chāoshì pángbiān."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-10",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你儿子多高了？",
+      "pinyin": "Nǐ érzi duō gāo le?",
+      "vi": "Con trai bạn cao bao nhiêu rồi?"
+    },
+    "options": [
+      {
+        "hanzi": "坐地铁吧，地铁更快。",
+        "pinyin": "Zuò dìtiě ba, dìtiě gèng kuài."
+      },
+      {
+        "hanzi": "以前害怕，现在不怕了。",
+        "pinyin": "Yǐqián hàipà, xiànzài bú pà le."
+      },
+      {
+        "hanzi": "一直往前走，就在超市旁边。",
+        "pinyin": "Yìzhí wǎng qián zǒu, jiù zài chāoshì pángbiān."
+      },
+      {
+        "hanzi": "他已经比我高了。",
+        "pinyin": "Tā yǐjing bǐ wǒ gāo le."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-11",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "我们坐地铁还是坐出租车？",
+      "pinyin": "Wǒmen zuò dìtiě háishi zuò chūzūchē?",
+      "vi": "Chúng ta đi tàu điện ngầm hay taxi?"
+    },
+    "options": [
+      {
+        "hanzi": "一直往前走，就在超市旁边。",
+        "pinyin": "Yìzhí wǎng qián zǒu, jiù zài chāoshì pángbiān."
+      },
+      {
+        "hanzi": "他已经比我高了。",
+        "pinyin": "Tā yǐjing bǐ wǒ gāo le."
+      },
+      {
+        "hanzi": "坐地铁吧，地铁更快。",
+        "pinyin": "Zuò dìtiě ba, dìtiě gèng kuài."
+      },
+      {
+        "hanzi": "以前害怕，现在不怕了。",
+        "pinyin": "Yǐqián hàipà, xiànzài bú pà le."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "key": "hsk3-reading-reply-12",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你害怕坐飞机吗？",
+      "pinyin": "Nǐ hàipà zuò fēijī ma?",
+      "vi": "Bạn có sợ đi máy bay không?"
+    },
+    "options": [
+      {
+        "hanzi": "他已经比我高了。",
+        "pinyin": "Tā yǐjing bǐ wǒ gāo le."
+      },
+      {
+        "hanzi": "以前害怕，现在不怕了。",
+        "pinyin": "Yǐqián hàipà, xiànzài bú pà le."
+      },
+      {
+        "hanzi": "坐地铁吧，地铁更快。",
+        "pinyin": "Zuò dìtiě ba, dìtiě gèng kuài."
+      },
+      {
+        "hanzi": "一直往前走，就在超市旁边。",
+        "pinyin": "Yìzhí wǎng qián zǒu, jiù zài chāoshì pángbiān."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk3-reading-reply-13",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "听说你要结婚了？",
+      "pinyin": "Tīngshuō nǐ yào jiéhūn le?",
+      "vi": "Nghe nói bạn sắp cưới à?"
+    },
+    "options": [
+      {
+        "hanzi": "今天不热，不用开。",
+        "pinyin": "Jīntiān bú rè, búyòng kāi."
+      },
+      {
+        "hanzi": "还有最后一个题。",
+        "pinyin": "Hái yǒu zuìhòu yí ge tí."
+      },
+      {
+        "hanzi": "对不起，路上车太多了。",
+        "pinyin": "Duìbuqǐ, lùshang chē tài duō le."
+      },
+      {
+        "hanzi": "对，下个月，你一定要来。",
+        "pinyin": "Duì, xià ge yuè, nǐ yídìng yào lái."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-14",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "怎么不开空调？",
+      "pinyin": "Zěnme bù kāi kōngtiáo?",
+      "vi": "Sao không bật điều hoà?"
+    },
+    "options": [
+      {
+        "hanzi": "对不起，路上车太多了。",
+        "pinyin": "Duìbuqǐ, lùshang chē tài duō le."
+      },
+      {
+        "hanzi": "今天不热，不用开。",
+        "pinyin": "Jīntiān bú rè, búyòng kāi."
+      },
+      {
+        "hanzi": "还有最后一个题。",
+        "pinyin": "Hái yǒu zuìhòu yí ge tí."
+      },
+      {
+        "hanzi": "对，下个月，你一定要来。",
+        "pinyin": "Duì, xià ge yuè, nǐ yídìng yào lái."
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "key": "hsk3-reading-reply-15",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "作业做完了没有？",
+      "pinyin": "Zuòyè zuò wán le méiyǒu?",
+      "vi": "Làm xong bài tập chưa?"
+    },
+    "options": [
+      {
+        "hanzi": "对不起，路上车太多了。",
+        "pinyin": "Duìbuqǐ, lùshang chē tài duō le."
+      },
+      {
+        "hanzi": "今天不热，不用开。",
+        "pinyin": "Jīntiān bú rè, búyòng kāi."
+      },
+      {
+        "hanzi": "对，下个月，你一定要来。",
+        "pinyin": "Duì, xià ge yuè, nǐ yídìng yào lái."
+      },
+      {
+        "hanzi": "还有最后一个题。",
+        "pinyin": "Hái yǒu zuìhòu yí ge tí."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "key": "hsk3-reading-reply-16",
+    "type": "choice",
+    "prompt": {
+      "hanzi": "你怎么又迟到了？",
+      "pinyin": "Nǐ zěnme yòu chídào le?",
+      "vi": "Sao bạn lại đến muộn nữa?"
+    },
+    "options": [
+      {
+        "hanzi": "对，下个月，你一定要来。",
+        "pinyin": "Duì, xià ge yuè, nǐ yídìng yào lái."
+      },
+      {
+        "hanzi": "对不起，路上车太多了。",
+        "pinyin": "Duìbuqǐ, lùshang chē tài duō le."
+      },
+      {
+        "hanzi": "还有最后一个题。",
+        "pinyin": "Hái yǒu zuìhòu yí ge tí."
+      },
+      {
+        "hanzi": "今天不热，不用开。",
+        "pinyin": "Jīntiān bú rè, búyòng kāi."
+      }
+    ],
+    "answer": 1
+  }
+]

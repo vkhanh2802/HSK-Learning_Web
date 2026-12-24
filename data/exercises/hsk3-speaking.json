@@ -1,0 +1,386 @@
+[
+  {
+    "key": "hsk3-speaking-exam-01",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "今天的天气真不错。",
+        "pinyin": "Jīntiān de tiānqì zhēn búcuò.",
+        "vi": "Thời tiết hôm nay thật đẹp."
+      }
+    ],
+    "answer": {
+      "hanzi": "今天的天气真不错。",
+      "pinyin": "Jīntiān de tiānqì zhēn búcuò.",
+      "vi": "Thời tiết hôm nay thật đẹp."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-02",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "我每天坐地铁上班。",
+        "pinyin": "Wǒ měi tiān zuò dìtiě shàngbān.",
+        "vi": "Ngày nào tôi cũng đi tàu điện ngầm đi làm."
+      }
+    ],
+    "answer": {
+      "hanzi": "我每天坐地铁上班。",
+      "pinyin": "Wǒ měi tiān zuò dìtiě shàngbān.",
+      "vi": "Ngày nào tôi cũng đi tàu điện ngầm đi làm."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-03",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "请把门关上。",
+        "pinyin": "Qǐng bǎ mén guānshang.",
+        "vi": "Làm ơn đóng cửa lại."
+      }
+    ],
+    "answer": {
+      "hanzi": "请把门关上。",
+      "pinyin": "Qǐng bǎ mén guānshang.",
+      "vi": "Làm ơn đóng cửa lại."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-04",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "他对中国历史很感兴趣。",
+        "pinyin": "Tā duì Zhōngguó lìshǐ hěn gǎn xìngqù.",
+        "vi": "Anh ấy rất hứng thú với lịch sử Trung Quốc."
+      }
+    ],
+    "answer": {
+      "hanzi": "他对中国历史很感兴趣。",
+      "pinyin": "Tā duì Zhōngguó lìshǐ hěn gǎn xìngqù.",
+      "vi": "Anh ấy rất hứng thú với lịch sử Trung Quốc."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-05",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "我家附近有一个公园。",
+        "pinyin": "Wǒ jiā fùjìn yǒu yí ge gōngyuán.",
+        "vi": "Gần nhà tôi có một công viên."
+      }
+    ],
+    "answer": {
+      "hanzi": "我家附近有一个公园。",
+      "pinyin": "Wǒ jiā fùjìn yǒu yí ge gōngyuán.",
+      "vi": "Gần nhà tôi có một công viên."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-06",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "周末我们一起去爬山吧。",
+        "pinyin": "Zhōumò wǒmen yìqǐ qù páshān ba.",
+        "vi": "Cuối tuần chúng ta cùng đi leo núi nhé."
+      }
+    ],
+    "answer": {
+      "hanzi": "周末我们一起去爬山吧。",
+      "pinyin": "Zhōumò wǒmen yìqǐ qù páshān ba.",
+      "vi": "Cuối tuần chúng ta cùng đi leo núi nhé."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-07",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "这条裤子比那条便宜。",
+        "pinyin": "Zhè tiáo kùzi bǐ nà tiáo piányi.",
+        "vi": "Chiếc quần này rẻ hơn chiếc kia."
+      }
+    ],
+    "answer": {
+      "hanzi": "这条裤子比那条便宜。",
+      "pinyin": "Zhè tiáo kùzi bǐ nà tiáo piányi.",
+      "vi": "Chiếc quần này rẻ hơn chiếc kia."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-08",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "我已经把作业做完了。",
+        "pinyin": "Wǒ yǐjing bǎ zuòyè zuò wán le.",
+        "vi": "Tôi đã làm xong bài tập rồi."
+      }
+    ],
+    "answer": {
+      "hanzi": "我已经把作业做完了。",
+      "pinyin": "Wǒ yǐjing bǎ zuòyè zuò wán le.",
+      "vi": "Tôi đã làm xong bài tập rồi."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-09",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "你知道图书馆在哪儿吗？",
+        "pinyin": "Nǐ zhīdao túshūguǎn zài nǎr ma?",
+        "vi": "Bạn có biết thư viện ở đâu không?"
+      }
+    ],
+    "answer": {
+      "hanzi": "你知道图书馆在哪儿吗？",
+      "pinyin": "Nǐ zhīdao túshūguǎn zài nǎr ma?",
+      "vi": "Bạn có biết thư viện ở đâu không?"
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-10",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "妹妹越来越喜欢画画儿了。",
+        "pinyin": "Mèimei yuè lái yuè xǐhuan huà huàr le.",
+        "vi": "Em gái ngày càng thích vẽ."
+      }
+    ],
+    "answer": {
+      "hanzi": "妹妹越来越喜欢画画儿了。",
+      "pinyin": "Mèimei yuè lái yuè xǐhuan huà huàr le.",
+      "vi": "Em gái ngày càng thích vẽ."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-11",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "虽然很累，但是我很高兴。",
+        "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.",
+        "vi": "Tuy rất mệt nhưng tôi rất vui."
+      }
+    ],
+    "answer": {
+      "hanzi": "虽然很累，但是我很高兴。",
+      "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.",
+      "vi": "Tuy rất mệt nhưng tôi rất vui."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-12",
+    "type": "speak",
+    "task": "repeat",
+    "audio": [
+      {
+        "hanzi": "他一边听音乐一边跑步。",
+        "pinyin": "Tā yìbiān tīng yīnyuè yìbiān pǎobù.",
+        "vi": "Anh ấy vừa nghe nhạc vừa chạy bộ."
+      }
+    ],
+    "answer": {
+      "hanzi": "他一边听音乐一边跑步。",
+      "pinyin": "Tā yìbiān tīng yīnyuè yìbiān pǎobù.",
+      "vi": "Anh ấy vừa nghe nhạc vừa chạy bộ."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-13",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "🌧️",
+      "image": "/images/rain.webp",
+      "label": "trời mưa"
+    },
+    "answer": {
+      "hanzi": "外面下雨了，出去的时候别忘了带伞。",
+      "pinyin": "Wàimiàn xiàyǔ le, chūqù de shíhou bié wàng le dài sǎn.",
+      "vi": "Bên ngoài mưa rồi, khi ra ngoài đừng quên mang ô."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-14",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "📖",
+      "image": "/images/reading.webp",
+      "label": "đọc sách"
+    },
+    "answer": {
+      "hanzi": "她喜欢看书，每天晚上都看一个小时。",
+      "pinyin": "Tā xǐhuan kàn shū, měi tiān wǎnshang dōu kàn yí ge xiǎoshí.",
+      "vi": "Cô ấy thích đọc sách, tối nào cũng đọc một tiếng."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-15",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "⚽",
+      "image": "/images/soccer.jpg",
+      "label": "đá bóng"
+    },
+    "answer": {
+      "hanzi": "他们在踢足球，看起来很高兴。",
+      "pinyin": "Tāmen zài tī zúqiú, kàn qǐlái hěn gāoxìng.",
+      "vi": "Họ đang đá bóng, trông rất vui."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-16",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "🍜",
+      "image": "/images/noodles.jpg",
+      "label": "bát mì"
+    },
+    "answer": {
+      "hanzi": "这碗面条很好吃，我都吃完了。",
+      "pinyin": "Zhè wǎn miàntiáo hěn hǎochī, wǒ dōu chī wán le.",
+      "vi": "Bát mì này rất ngon, tôi ăn hết rồi."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-17",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "🚆",
+      "image": "/images/train.webp",
+      "label": "tàu hoả"
+    },
+    "answer": {
+      "hanzi": "火车来了，我们快上车吧。",
+      "pinyin": "Huǒchē lái le, wǒmen kuài shàng chē ba.",
+      "vi": "Tàu đến rồi, chúng ta mau lên tàu đi."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-18",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "🎁",
+      "image": "/images/gift.jpg",
+      "label": "hộp quà"
+    },
+    "answer": {
+      "hanzi": "今天是我的生日，朋友送了我一个礼物。",
+      "pinyin": "Jīntiān shì wǒ de shēngrì, péngyou sòng le wǒ yí ge lǐwù.",
+      "vi": "Hôm nay là sinh nhật tôi, bạn tặng tôi một món quà."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-19",
+    "type": "speak",
+    "task": "picture",
+    "picture": {
+      "emoji": "❄️",
+      "image": "/images/snow.jpg",
+      "label": "trời tuyết"
+    },
+    "answer": {
+      "hanzi": "冬天到了，外面下了很大的雪。",
+      "pinyin": "Dōngtiān dào le, wàimiàn xià le hěn dà de xuě.",
+      "vi": "Mùa đông đến rồi, bên ngoài tuyết rơi rất dày."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-20",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "周末你喜欢做什么？",
+      "pinyin": "Zhōumò nǐ xǐhuan zuò shénme?",
+      "vi": "Cuối tuần bạn thích làm gì?"
+    },
+    "answer": {
+      "hanzi": "周末我喜欢在家休息。上午我打扫房间，下午和朋友去公园走走。有时候我们一起去看电影。我觉得这样的周末很舒服。",
+      "pinyin": "Zhōumò wǒ xǐhuan zài jiā xiūxi. Shàngwǔ wǒ dǎsǎo fángjiān, xiàwǔ hé péngyou qù gōngyuán zǒuzou. Yǒu shíhou wǒmen yìqǐ qù kàn diànyǐng. Wǒ juéde zhèyàng de zhōumò hěn shūfu.",
+      "vi": "Cuối tuần tôi thích nghỉ ở nhà. Buổi sáng tôi dọn phòng, buổi chiều đi dạo công viên với bạn. Đôi khi chúng tôi cùng đi xem phim. Tôi thấy cuối tuần như vậy rất dễ chịu."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-21",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你最喜欢吃什么？为什么？",
+      "pinyin": "Nǐ zuì xǐhuan chī shénme? Wèishénme?",
+      "vi": "Bạn thích ăn gì nhất? Vì sao?"
+    },
+    "answer": {
+      "hanzi": "我最喜欢吃面条。因为面条又好吃又便宜，做起来也很简单。小时候妈妈经常给我做面条，所以我一吃面条就会想起她。",
+      "pinyin": "Wǒ zuì xǐhuan chī miàntiáo. Yīnwèi miàntiáo yòu hǎochī yòu piányi, zuò qǐlai yě hěn jiǎndān. Xiǎo shíhou māma jīngcháng gěi wǒ zuò miàntiáo, suǒyǐ wǒ yì chī miàntiáo jiù huì xiǎngqǐ tā.",
+      "vi": "Tôi thích ăn mì nhất, vì mì vừa ngon vừa rẻ, nấu cũng rất đơn giản. Hồi nhỏ mẹ thường nấu mì cho tôi, nên cứ ăn mì là tôi lại nhớ mẹ."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-22",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你为什么学习汉语？",
+      "pinyin": "Nǐ wèishénme xuéxí Hànyǔ?",
+      "vi": "Vì sao bạn học tiếng Trung?"
+    },
+    "answer": {
+      "hanzi": "我学习汉语是因为我对中国文化很感兴趣。我还想去中国旅游。刚开始的时候我觉得汉字很难，现在越来越容易了。",
+      "pinyin": "Wǒ xuéxí Hànyǔ shì yīnwèi wǒ duì Zhōngguó wénhuà hěn gǎn xìngqù. Wǒ hái xiǎng qù Zhōngguó lǚyóu. Gāng kāishǐ de shíhou wǒ juéde Hànzì hěn nán, xiànzài yuè lái yuè róngyì le.",
+      "vi": "Tôi học tiếng Trung vì rất hứng thú với văn hoá Trung Quốc. Tôi còn muốn đi du lịch Trung Quốc. Lúc mới học tôi thấy chữ Hán rất khó, bây giờ ngày càng dễ hơn."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-23",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "请介绍一下你的家。",
+      "pinyin": "Qǐng jièshào yíxià nǐ de jiā.",
+      "vi": "Hãy giới thiệu gia đình bạn."
+    },
+    "answer": {
+      "hanzi": "我家有四口人：爸爸、妈妈、妹妹和我。爸爸是医生，妈妈是老师。妹妹还在上学。我们都很忙，但是每天晚上都一起吃饭。",
+      "pinyin": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, mèimei hé wǒ. Bàba shì yīshēng, māma shì lǎoshī. Mèimei hái zài shàngxué. Wǒmen dōu hěn máng, dànshì měi tiān wǎnshang dōu yìqǐ chī fàn.",
+      "vi": "Nhà tôi có bốn người: bố, mẹ, em gái và tôi. Bố là bác sĩ, mẹ là giáo viên. Em gái vẫn đang đi học. Chúng tôi đều bận, nhưng tối nào cũng ăn cơm cùng nhau."
+    }
+  },
+  {
+    "key": "hsk3-speaking-exam-24",
+    "type": "speak",
+    "task": "answer",
+    "question": {
+      "hanzi": "你喜欢哪个季节？为什么？",
+      "pinyin": "Nǐ xǐhuan nǎ ge jìjié? Wèishénme?",
+      "vi": "Bạn thích mùa nào? Vì sao?"
+    },
+    "answer": {
+      "hanzi": "我最喜欢秋天。秋天不冷也不热，天气很舒服。我可以和朋友去爬山，还可以吃到很多新鲜的水果。",
+      "pinyin": "Wǒ zuì xǐhuan qiūtiān. Qiūtiān bù lěng yě bú rè, tiānqì hěn shūfu. Wǒ kěyǐ hé péngyou qù páshān, hái kěyǐ chī dào hěn duō xīnxiān de shuǐguǒ.",
+      "vi": "Tôi thích mùa thu nhất. Mùa thu không lạnh cũng không nóng, thời tiết rất dễ chịu. Tôi có thể đi leo núi với bạn, còn được ăn nhiều hoa quả tươi."
+    }
+  }
+]
