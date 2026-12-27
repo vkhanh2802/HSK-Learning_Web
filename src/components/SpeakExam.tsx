@@ -60,9 +60,9 @@ function SpeakItemCard({ item: { exercise, sample, spec }, onNext }: { item: Spe
     if (!(await recorder.start())) setError(t("Không dùng được micro: vẫn nói được, nhưng không có bản ghi để nghe lại.", "Cannot use the microphone: you can still speak, but there will be no recording."));
     setStep("speak");
   };
-  const begin = () => {
+  const begin = async () => {
     if (audio) {
-      if (!speakLines([{ text: audio[0].hanzi }])) return setError(t("Máy chưa có giọng đọc tiếng Trung.", "This device has no Chinese voice."));
+      if (!(await speakLines([{ text: audio[0].hanzi }]))) return setError(t("Máy chưa có giọng đọc tiếng Trung.", "This device has no Chinese voice."));
       setStep("listen");
     } else if (spec.prep) setStep("prep");
     else speak();

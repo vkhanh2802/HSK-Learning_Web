@@ -34,7 +34,7 @@ export default function Reader({
   const [unsupported, setUnsupported] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const readAll = () => setUnsupported(!speakLines(lines.map((l) => ({ text: l.map((t) => t.t).join("") }))));
+  const readAll = async () => setUnsupported(!(await speakLines(lines.map((l) => ({ text: l.map((t) => t.t).join("") })))));
 
   const add = (w: number) =>
     startTransition(async () => {

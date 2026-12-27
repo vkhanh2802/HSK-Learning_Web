@@ -27,8 +27,8 @@ export default function AudioButton({
     [],
   );
 
-  const handlePlay = () => {
-    const ok = speak(text);
+  const handlePlay = async () => {
+    const ok = await speak(text);
     setUnsupported(!ok);
     if (ok) {
       setPlaying(true);

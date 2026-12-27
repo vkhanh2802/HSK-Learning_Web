@@ -84,8 +84,8 @@ export default function MistakeSession({ items }: { items: ClientMockItem[] }) {
             set={setValue}
             showPinyin={showPinyin}
             playsLeft={Infinity}
-            play={() => {
-              const ok = audio && speakLines(audio.map((l) => ({ text: l.hanzi, speaker: l.speaker })));
+            play={async () => {
+              const ok = audio && await speakLines(audio.map((l) => ({ text: l.hanzi, speaker: l.speaker })));
               setError(ok ? null : t("Máy chưa có giọng đọc tiếng Trung.", "This device has no Chinese voice."));
             }}
           />

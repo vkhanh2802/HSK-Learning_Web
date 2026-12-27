@@ -60,9 +60,9 @@ export default function ExercisePlayer({
   const shownAt = useRef(0);
   const { audio } = exercise.payload;
 
-  const play = () => {
-    setUnsupported(!speakLines(audio.map((l) => ({ text: l.hanzi, speaker: l.speaker })), rate));
+  const play = async () => {
     setPlays((n) => n + 1);
+    setUnsupported(!(await speakLines(audio.map((l) => ({ text: l.hanzi, speaker: l.speaker })), rate)));
   };
 
   // Component được tạo mới cho mỗi câu (key = id), nên effect này chạy đúng 1 lần/câu.

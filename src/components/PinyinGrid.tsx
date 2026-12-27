@@ -41,10 +41,10 @@ export default function PinyinGrid({ groups }: { groups: { initial: string; syll
                         type="button"
                         className={`rounded-md px-1.5 py-0.5 transition hover:bg-muted ${isPlaying ? "animate-pop bg-brush/15 font-semibold text-brush" : ""}`}
                         aria-label={tx(`${sample.marked}, thanh ${t}, ví dụ chữ ${sample.char}`, `${sample.marked}, tone ${t}, example character ${sample.char}`)}
-                        onClick={() => {
-                          setUnsupported(!speak(sample.char, 0.8));
+                        onClick={async () => {
                           setLast(`${sample.marked} (${sample.char})`);
                           setActiveKey(key);
+                          setUnsupported(!(await speak(sample.char, 0.8)));
                         }}
                       >
                         {sample.marked}

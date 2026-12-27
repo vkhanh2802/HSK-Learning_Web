@@ -1,9 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { voiceFile } from "@/lib/voice";
 
-const recorded = vi.hoisted(() => [] as string[]);
-vi.mock("@/lib/voiceFiles.json", () => ({ default: recorded }));
-
 const lines = [
   { text: "你去哪儿？", speaker: "nam" as const },
   { text: "我去学校。", speaker: "nữ" as const },
@@ -17,7 +14,6 @@ let playError: string | null;
 
 beforeEach(() => {
   vi.resetModules();
-  recorded.length = 0;
   played = [];
   device = [];
   playError = null;
@@ -44,10 +40,9 @@ beforeEach(() => {
   vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
 });
 
-test("đủ file thì phát lần lượt từng câu, dừng rồi thì không phát tiếp", async () => {
-  recorded.push(...files);
+test("phát lần lượt từng câu, dừng rồi thì không phát tiếp", async () => {
   const { speakLines, stopSpeaking } = await import("@/lib/tts");
-  expect(speakLines(lines)).toBe(true);
+  expect(await speakLines(lines)).toBe(true);
   expect(played).toEqual([`/audio/${files[0]}.mp3`]);
   audio.onended();
   expect(played).toEqual(files.map((f) => `/audio/${f}.mp3`));
@@ -59,24 +54,19 @@ test("đủ file thì phát lần lượt từng câu, dừng rồi thì không 
   expect(device).toEqual([]);
 });
 
-test("thiếu một file thì cả đoạn dùng giọng máy", async () => {
-  recorded.push(files[0]);
-  const { speakLines } = await import("@/lib/tts");
-  expect(speakLines(lines)).toBe(true);
-  expect(played).toEqual([]);
-  expect(device).toEqual(lines.map((l) => l.text));
-});
-
-test("tải file lỗi thì đọc nốt bằng giọng máy; trình duyệt chặn tự phát thì im lặng", async () => {
-  recorded.push(...files);
+test("tải file lỗi thì đọc nốt bằng giọng máy, máy không có giọng thì báo false", async () => {
   const { speakLines } = await import("@/lib/tts");
   playError = "NotSupportedError";
-  speakLines(lines);
-  await vi.waitFor(() => expect(device).toEqual(lines.map((l) => l.text)));
+  expect(await speakLines(lines)).toBe(true);
+  expect(device).toEqual(lines.map((l) => l.text));
 
-  device.length = 0;
+  vi.stubGlobal("window", {});
+  expect(await speakLines(lines)).toBe(false);
+});
+
+test("trình duyệt chặn tự phát thì im lặng", async () => {
+  const { speakLines } = await import("@/lib/tts");
   playError = "NotAllowedError";
-  speakLines(lines);
-  await new Promise((r) => setTimeout(r, 0));
+  expect(await speakLines(lines)).toBe(true);
   expect(device).toEqual([]);
 });
