@@ -309,9 +309,12 @@ export default function ReviewSession({ items, left, again = false, sounds = {} 
         </div>
         <div className="uv-book-cover" inert={flipped}>
         {current.mode === "recognize" ? (
-          <p lang="zh-CN" className="text-6xl">
-            {w.hanzi}
-          </p>
+          <div>
+            <p className="text-sm opacity-75">{t("Đọc chữ, nhớ cách đọc và nghĩa", "Read it, recall the sound and meaning")}</p>
+            <p lang="zh-CN" className="mt-3 text-6xl">
+              {w.hanzi}
+            </p>
+          </div>
         ) : current.mode === "speak" ? (
           !flipped && (
             <SpeakFront

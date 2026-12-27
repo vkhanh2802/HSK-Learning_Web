@@ -19,13 +19,11 @@ export const TOPICS: { id: string; vi: string; en: string; lessons: string }[] =
   { id: "linking", vi: "Từ nối, phó từ, miêu tả", en: "Linking and describing words", lessons: "demonstratives description connectors connectives connectives2 linking adverbs adverbs2 adverbs3 change change2 changes qualities" },
 ];
 
-/** Kỹ năng -> chế độ thẻ. Nói dùng thẻ nhớ lại (nhìn nghĩa, tự nhớ ra từ) nhưng trả lời bằng miệng. */
-export const SKILL_MODES = {
-  listening: ["listen"],
-  speaking: ["recall"],
-  reading: ["recognize"],
-  writing: ["write", "recall"],
-} as const;
+/**
+ * Kỹ năng -> chế độ thẻ; mỗi kỹ năng một bộ thẻ riêng, không trùng nhau.
+ * Nói dùng thẻ nhớ lại (nhìn nghĩa, tự nhớ ra từ) nhưng trả lời bằng miệng; gõ từ chỉ có khi ôn "Tất cả".
+ */
+export const SKILL_MODES = { listening: "listen", speaking: "recall", reading: "recognize", writing: "write" } as const;
 export type ReviewSkill = keyof typeof SKILL_MODES;
 export const REVIEW_SKILLS = Object.keys(SKILL_MODES) as ReviewSkill[];
 

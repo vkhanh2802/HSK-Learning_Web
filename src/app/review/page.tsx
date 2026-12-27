@@ -1,5 +1,5 @@
-import Form from "next/form";
 import Link from "next/link";
+import ReviewFilter from "@/components/ReviewFilter";
 import ReviewSession, { type ReviewItem } from "@/components/ReviewSession";
 import { prisma } from "@/lib/db";
 import { getT } from "@/lib/lang-server";
@@ -41,7 +41,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       suspended: false,
       itemType: "word",
       ...(scope ? { itemId: { in: scope.wordIds } } : { due: { lte: now } }),
-      ...(skill && { mode: { in: [...SKILL_MODES[skill]] } }),
+      ...(skill && { mode: SKILL_MODES[skill] }),
     },
     orderBy: [{ due: "asc" }, { id: "asc" }],
     select: { id: true, itemId: true, mode: true, due: true },
@@ -76,49 +76,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
     <main className="p-8">
       <h1 className="text-2xl font-bold">{t("Ôn tập", "Review")}</h1>
       {learned.length > 0 && (
-        // key: đổi URL (nút Quay lại, link "Ôn thêm") thì ô chọn khớp lại với phần đang ôn.
-        <Form key={`${skill}-${scope?.value}`} action="/review" className="mt-4 max-w-xl space-y-3">
-          <fieldset className="flex flex-wrap gap-1.5 text-sm sm:gap-2">
-            <legend className="sr-only">{t("Kỹ năng", "Skill")}</legend>
-            {([undefined, ...REVIEW_SKILLS] as const).map((s) => (
-              <label key={s ?? "all"} className="cursor-pointer">
-                <input type="radio" name="skill" value={s ?? ""} defaultChecked={s === skill} className="peer sr-only" />
-                <span className="block rounded border border-border px-2 py-1.5 sm:px-3 hover:bg-muted peer-checked:bg-accent peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brush">
-                  {s ? t(SKILL_NAMES[s], SKILL_NAMES_EN[s]) : t("Tất cả", "All")}
-                </span>
-              </label>
-            ))}
-          </fieldset>
-          <div className="flex gap-2">
-            <select
-              name="scope"
-              defaultValue={scope?.value ?? ""}
-              aria-label={t("Bài hoặc chủ đề", "Lesson or topic")}
-              className="min-w-0 flex-1 rounded border border-border bg-background px-3 py-2"
-            >
-              <option value="">{t("Mọi bài (thẻ đến hạn)", "All lessons (due cards)")}</option>
-              <optgroup label={t("Chủ đề", "Topics")}>
-                {scopes.topics.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {t(s.topic.vi, s.topic.en)} ({s.wordIds.length} {t("từ", "words")})
-                  </option>
-                ))}
-              </optgroup>
-              {[...Map.groupBy(scopes.lessons, (s) => s.lesson.levelId)].map(([level, list]) => (
-                <optgroup key={level} label={`HSK${level}`}>
-                  {list.map((s) => (
-                    <option key={s.value} value={s.value}>
-                      {t("Bài", "Lesson")} {s.lesson.order}: {s.lesson.title} ({s.wordIds.length} {t("từ", "words")})
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <button type="submit" className="shrink-0 rounded bg-accent px-4 py-2 font-semibold text-background hover:opacity-90">
-              {t("Ôn", "Review")}
-            </button>
-          </div>
-        </Form>
+        <ReviewFilter
+          skill={skill ?? ""}
+          scope={scope?.value ?? ""}
+          skills={[{ value: "", label: t("Tất cả", "All") }, ...REVIEW_SKILLS.map((s) => ({ value: s, label: t(SKILL_NAMES[s], SKILL_NAMES_EN[s]) }))]}
+          groups={[
+            { label: t("Chủ đề", "Topics"), options: scopes.topics.map((s) => ({ value: s.value, label: `${t(s.topic.vi, s.topic.en)} (${s.wordIds.length} ${t("từ", "words")})` })) },
+            ...[...Map.groupBy(scopes.lessons, (s) => s.lesson.levelId)].map(([level, list]) => ({
+              label: `HSK${level}`,
+              options: list.map((s) => ({ value: s.value, label: `${t("Bài", "Lesson")} ${s.lesson.order}: ${s.lesson.title} (${s.wordIds.length} ${t("từ", "words")})` })),
+            })),
+          ]}
+        />
       )}
       {items.length === 0 && found.length > 0 ? (
         <p className="mt-4">
