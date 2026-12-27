@@ -255,7 +255,7 @@ export default function ReviewSession({ items, left, again = false, sounds = {} 
         ) : left > 0 && (
           <p className="mt-2 text-base font-normal">
             {t(`Còn ${left} thẻ đến hạn.`, `${left} more cards are due.`)}{" "}
-            <Link href="/review?more=1" className="underline decoration-brush decoration-2 underline-offset-4">
+            <Link href="/review?scope=due&more=1" className="underline decoration-brush decoration-2 underline-offset-4">
               {t("Ôn thêm", "Review more")}
             </Link>
           </p>

@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic";
 
 const LIMIT = 100; // số thẻ tối đa một lượt
 
+/** Trang mở ra là danh sách phần để chọn; có ?scope=due | topic-… | lesson-… mới ra thẻ. */
 export default async function Page({ searchParams }: { searchParams: Promise<{ more?: string; skill?: string; scope?: string }> }) {
   const t = await getT();
   const userId = await requireUserId();
@@ -33,6 +34,75 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   ]);
   const scopes = reviewScopes(lessons, new Set(learned.map((c) => c.itemId)));
   const scope = [...scopes.topics, ...scopes.lessons].find((s) => s.value === query.scope);
+
+  const header = (
+    <>
+      <h1 className="text-2xl font-bold">{t("Ôn tập", "Review")}</h1>
+      {learned.length > 0 && (
+        <ReviewFilter
+          skill={skill ?? ""}
+          scope={scope?.value ?? (query.scope === "due" ? "due" : "")}
+          skills={[{ value: "", label: t("Tất cả", "All") }, ...REVIEW_SKILLS.map((s) => ({ value: s, label: t(SKILL_NAMES[s], SKILL_NAMES_EN[s]) }))]}
+        />
+      )}
+    </>
+  );
+  const href = (value: string) => `/review?${new URLSearchParams({ ...(skill && { skill }), scope: value })}`;
+
+  if (!scope && query.scope !== "due") {
+    const due = await prisma.reviewCard.findMany({
+      where: { userId, suspended: false, itemType: "word", due: { lte: now }, ...(skill && { mode: SKILL_MODES[skill] }) },
+      select: { itemId: true },
+    });
+    const tile = (value: string, title: string, wordIds: number[], sub?: string) => {
+      const ids = new Set(wordIds);
+      const n = due.filter((c) => ids.has(c.itemId)).length;
+      return (
+        <li key={value}>
+          <Link href={href(value)} className="flex h-full items-center justify-between gap-3 rounded border border-border bg-muted/35 p-4 hover:bg-muted">
+            <span>
+              {sub && <span className="text-sm opacity-75">{sub}</span>}
+              <span className="block font-semibold">{title}</span>
+              <span className="text-sm opacity-75">
+                {wordIds.length} {t("từ", "words")}
+              </span>
+            </span>
+            {n > 0 && <span className="shrink-0 whitespace-nowrap rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-medium text-accent">{t(`${n} thẻ đến hạn`, `${n} due`)}</span>}
+          </Link>
+        </li>
+      );
+    };
+    return (
+      <main className="p-8">
+        {header}
+        {learned.length === 0 ? (
+          <p className="mt-4">
+            {t("Bạn chưa có từ nào để ôn.", "You have no words to review yet.")}{" "}
+            <Link href="/learn/1" className="underline decoration-brush decoration-2 underline-offset-4">
+              {t("Học bài mới", "Learn a new lesson")}
+            </Link>
+          </p>
+        ) : (
+          <>
+            <Link href={href("due")} className="mt-4 block rounded border border-border bg-muted/60 p-4 hover:bg-muted">
+              <span className="block font-semibold">{t("Thẻ đến hạn", "Due cards")}</span>
+              <span className="text-sm opacity-75">{due.length > 0 ? t(`${due.length} thẻ, từ mọi bài đã học`, `${due.length} cards from every lesson you studied`) : t("Không có thẻ nào đến hạn", "No cards are due")}</span>
+            </Link>
+            <h2 className="mt-6 text-lg font-semibold">{t("Theo chủ đề", "By topic")}</h2>
+            <ul className="mt-2 grid gap-3 sm:grid-cols-2">{scopes.topics.map((s) => tile(s.value, t(s.topic.vi, s.topic.en), s.wordIds))}</ul>
+            {[...Map.groupBy(scopes.lessons, (s) => s.lesson.levelId)].map(([level, list]) => (
+              <section key={level}>
+                <h2 className="mt-6 text-lg font-semibold">
+                  {t("Theo bài", "By lesson")} · HSK{level}
+                </h2>
+                <ul className="mt-2 grid gap-3 sm:grid-cols-2">{list.map((s) => tile(s.value, s.lesson.title, s.wordIds, `${t("Bài", "Lesson")} ${s.lesson.order}`))}</ul>
+              </section>
+            ))}
+          </>
+        )}
+      </main>
+    );
+  }
 
   // Chọn bài/chủ đề thì ôn cả thẻ chưa đến hạn (thẻ đến hạn ra trước); còn lại chỉ ôn thẻ đến hạn.
   const found = await prisma.reviewCard.findMany({
@@ -74,31 +144,25 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
 
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold">{t("Ôn tập", "Review")}</h1>
-      {learned.length > 0 && (
-        <ReviewFilter
-          skill={skill ?? ""}
-          scope={scope?.value ?? ""}
-          skills={[{ value: "", label: t("Tất cả", "All") }, ...REVIEW_SKILLS.map((s) => ({ value: s, label: t(SKILL_NAMES[s], SKILL_NAMES_EN[s]) }))]}
-          groups={[
-            { label: t("Chủ đề", "Topics"), options: scopes.topics.map((s) => ({ value: s.value, label: `${t(s.topic.vi, s.topic.en)} (${s.wordIds.length} ${t("từ", "words")})` })) },
-            ...[...Map.groupBy(scopes.lessons, (s) => s.lesson.levelId)].map(([level, list]) => ({
-              label: `HSK${level}`,
-              options: list.map((s) => ({ value: s.value, label: `${t("Bài", "Lesson")} ${s.lesson.order}: ${s.lesson.title} (${s.wordIds.length} ${t("từ", "words")})` })),
-            })),
-          ]}
-        />
-      )}
+      {header}
+      <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
+        <Link href={skill ? `/review?skill=${skill}` : "/review"} className="text-sm opacity-75">
+          ← {t("Chọn phần khác", "Choose another set")}
+        </Link>
+        <span className="font-semibold">
+          {!scope ? t("Thẻ đến hạn", "Due cards") : "topic" in scope ? t(scope.topic.vi, scope.topic.en) : `HSK${scope.lesson.levelId} · ${t("Bài", "Lesson")} ${scope.lesson.order}: ${scope.lesson.title}`}
+        </span>
+      </p>
       {items.length === 0 && found.length > 0 ? (
         <p className="mt-4">
           {t(`✓ Đã đủ chỉ tiêu ${today.plan.reviews} thẻ hôm nay. Còn ${found.length} thẻ đến hạn, để ngày mai cũng được.`, `✓ You reached today’s goal of ${today.plan.reviews} cards. ${found.length} cards are still due; they can wait until tomorrow.`)}{" "}
-          <Link href="/review?more=1" className="underline decoration-brush decoration-2 underline-offset-4">
+          <Link href="/review?scope=due&more=1" className="underline decoration-brush decoration-2 underline-offset-4">
             {t("Ôn thêm", "Review more")}
           </Link>
         </p>
       ) : items.length === 0 && skill ? (
         <p className="mt-4">
-          {t("Kỹ năng này không có thẻ nào đến hạn. Chọn một bài hoặc chủ đề để ôn trước hạn.", "No cards are due for this skill. Pick a lesson or topic to review ahead of time.")}
+          {t("Kỹ năng này không có thẻ nào đến hạn. Chọn phần khác để ôn trước hạn.", "No cards are due for this skill. Choose another set to review ahead of time.")}
         </p>
       ) : items.length === 0 ? (
         <p className="mt-4">

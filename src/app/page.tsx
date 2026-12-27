@@ -72,7 +72,7 @@ export default async function Home() {
               </Link>
             )}
             {reviewLeft > 0 && (
-              <Link href="/review" className="motion-cta rounded-full border border-white/50 px-6 py-3 font-semibold text-white backdrop-blur-sm">
+              <Link href="/review?scope=due" className="motion-cta rounded-full border border-white/50 px-6 py-3 font-semibold text-white backdrop-blur-sm">
                 {t(`Ôn ${reviewLeft} thẻ hôm nay`, `Review ${reviewLeft} cards today`)}
                 <svg aria-hidden="true" className="motion-cta-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 10h12m-5-5 5 5-5 5" />
@@ -89,7 +89,7 @@ export default async function Home() {
           <p className="text-sm opacity-75">{t("Thẻ đến hạn", "Cards due")}</p>
           <p className="mt-1 font-serif text-4xl tabular-nums">{due}</p>
           {due > 0 && (
-            <Link href="/review" className="mt-2 inline-block text-sm font-medium underline decoration-brush decoration-2 underline-offset-4">
+            <Link href="/review?scope=due" className="mt-2 inline-block text-sm font-medium underline decoration-brush decoration-2 underline-offset-4">
               {t("Ôn tập ngay", "Review now")}
             </Link>
           )}
