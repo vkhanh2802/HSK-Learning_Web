@@ -79,12 +79,13 @@ const reviewInput = z.object({
   cardId: z.number().int().positive(),
   grade: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   durationMs: z.number().int().min(0).max(3_600_000),
+  spoken: z.boolean().optional(), // thẻ recall trả lời bằng miệng: tính vào kỹ năng nói
 });
 
 /** Chấm một thẻ: cập nhật lịch FSRS, ghi Attempt, trả về hạn ôn tiếp theo (ISO). */
 export async function reviewCard(input: z.input<typeof reviewInput>) {
   const userId = await requireUserId();
-  const { cardId, grade, durationMs } = reviewInput.parse(input);
+  const { cardId, grade, durationMs, spoken } = reviewInput.parse(input);
   const card = await prisma.reviewCard.findFirst({ where: { id: cardId, userId } });
   if (!card) throw new Error("Không tìm thấy thẻ");
 
@@ -95,7 +96,7 @@ export async function reviewCard(input: z.input<typeof reviewInput>) {
       data: {
         userId,
         cardId,
-        skill: card.mode === "listen" ? "listening" : card.mode === "write" || card.mode === "recall" ? "writing" : "reading",
+        skill: spoken && card.mode === "recall" ? "speaking" : card.mode === "listen" ? "listening" : card.mode === "write" || card.mode === "recall" ? "writing" : "reading",
         correct: grade > 1,
         rating: grade,
         durationMs,

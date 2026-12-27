@@ -1,19 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { reviewCard } from "@/app/actions";
 import AudioButton from "@/components/AudioButton";
 import { useT } from "@/components/LangProvider";
 import StrokeQuiz from "@/components/StrokeQuiz";
-import { matchesDictation } from "@/lib/compare";
+import { alignSpeech, matchesDictation } from "@/lib/compare";
+import { recognizeOnce, speechErrorMessage, speechRecognitionSupported } from "@/lib/speech";
 import { writeGrade, type Grade } from "@/lib/srs";
 import { speak } from "@/lib/tts";
 import type { WordView } from "@/lib/words";
 
 export type ReviewItem = {
   cardId: number;
-  mode: "recognize" | "listen" | "write" | "recall";
+  mode: "recognize" | "listen" | "write" | "recall" | "speak"; // speak: thẻ recall trả lời bằng miệng
   word: WordView;
   options?: string[]; // thẻ nghe: các chữ để chọn (đã gồm đáp án)
 };
@@ -48,6 +50,73 @@ function RecallFront({ word, onDone }: { word: WordView; onDone: (input: string,
         {t("Kiểm tra", "Check")} <kbd className="text-sm opacity-75">Enter</kbd>
       </button>
     </form>
+  );
+}
+
+const noSubscribe = () => () => {};
+
+/**
+ * Thẻ nói: xem nghĩa, nói từ đó. Máy nghe ra thì tính đúng; nghe không ra thì cho nói lại hoặc lật thẻ tự chấm,
+ * vì nhận diện từ ngắn hay sai.
+ */
+function SpeakFront({ word, sounds, onHeard }: { word: WordView; sounds: Record<string, string[]>; onHeard: () => void }) {
+  const t = useT();
+  const [listening, setListening] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const alive = useRef(true);
+  const stop = useRef<() => void>(() => {});
+  // Server không biết trình duyệt có hỗ trợ không: giả định có, client đọc giá trị thật sau hydrate.
+  const canRecognize = useSyncExternalStore(noSubscribe, speechRecognitionSupported, () => true);
+
+  // Lật thẻ giữa lúc đang nghe: tắt micro và bỏ kết quả.
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      stop.current();
+    };
+  }, []);
+
+  const listen = async () => {
+    setNote(null);
+    setListening(true);
+    try {
+      const r = recognizeOnce();
+      stop.current = r.stop;
+      const heard = await r.result;
+      if (!alive.current) return;
+      if (alignSpeech(word.hanzi, heard, sounds).score === 1) return onHeard();
+      setNote(heard ? t(`Máy nghe được “${heard}”. Nói lại, hoặc hiện đáp án để tự chấm.`, `Heard “${heard}”. Try again, or show the answer and grade yourself.`) : speechErrorMessage("no-speech", t));
+    } catch (e) {
+      if (alive.current) setNote(speechErrorMessage((e as Error).message, t));
+    }
+    setListening(false);
+  };
+
+  return (
+    <div>
+      <p className="text-sm opacity-75">{t("Nói từ có nghĩa", "Say the word meaning")}</p>
+      <p className="mt-1 text-2xl">{word.meaning}</p>
+      {word.pos && <p className="text-sm opacity-75">({word.pos})</p>}
+      {canRecognize ? (
+        <button
+          type="button"
+          onClick={() => (listening ? stop.current() : listen())}
+          className={`${listening ? "animate-mic-pulse " : ""}mt-4 rounded bg-accent px-4 py-2 font-semibold text-background`}
+        >
+          {listening ? t("⏹ Đang nghe… bấm để dừng", "⏹ Listening… tap to stop") : t("🎙 Nói", "🎙 Speak")}
+        </button>
+      ) : (
+        <p className="mt-4 text-sm opacity-75">
+          {t("Trình duyệt này không nhận diện được giọng nói. Nói to từ đó, rồi hiện đáp án để tự chấm.", "This browser has no speech recognition. Say the word aloud, then show the answer and grade yourself.")}
+        </p>
+      )}
+      {note && (
+        <p role="status" className="mt-3 text-sm">
+          {note}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -92,9 +161,14 @@ const GOT_IT: Grade = 3;
 // Thẻ chấm xong mà FSRS hẹn lại trong khoảng này thì ôn lại ngay trong lượt hiện tại.
 const REQUEUE_MS = 10 * 60_000;
 
-/** `left`: số thẻ đến hạn còn lại ngoài lượt này. */
-export default function ReviewSession({ items, left }: { items: ReviewItem[]; left: number }) {
+/**
+ * `left`: số thẻ còn lại ngoài lượt này. `again`: đang ôn một phần tự chọn, làm xong thì mời ôn tiếp phần đó.
+ * `sounds`: chữ -> âm, chỉ cần cho thẻ nói.
+ */
+export default function ReviewSession({ items, left, again = false, sounds = {} }: { items: ReviewItem[]; left: number; again?: boolean; sounds?: Record<string, string[]> }) {
   const t = useT();
+  const router = useRouter();
+  const [refreshing, startRefresh] = useTransition();
   const [queue, setQueue] = useState(items);
   const [flipped, setFlipped] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -130,9 +204,9 @@ export default function ReviewSession({ items, left }: { items: ReviewItem[]; le
       if (!current || busy) return;
       setBusy(true);
       try {
-        const due = await reviewCard({ cardId: current.cardId, grade, durationMs: Date.now() - shownAt.current });
-        const again = new Date(due).getTime() - Date.now() < REQUEUE_MS;
-        setQueue((q) => (again ? [...q.slice(1), q[0]] : q.slice(1)));
+        const due = await reviewCard({ cardId: current.cardId, grade, durationMs: Date.now() - shownAt.current, spoken: current.mode === "speak" });
+        const soon = new Date(due).getTime() - Date.now() < REQUEUE_MS;
+        setQueue((q) => (soon ? [...q.slice(1), q[0]] : q.slice(1)));
         setReviewed((n) => n + 1);
         setFlipped(false);
         setSuggested(null);
@@ -171,7 +245,14 @@ export default function ReviewSession({ items, left }: { items: ReviewItem[]; le
     return (
       <div role="status" className="animate-pop mt-6 rounded border border-border bg-muted/60 p-5 text-lg font-medium">
         <p>{t(`✓ Xong! Bạn đã ôn ${reviewed} lượt thẻ.`, `✓ Done! You reviewed ${reviewed} cards.`)}</p>
-        {left > 0 && (
+        {again ? (
+          <p className="mt-2 text-base font-normal">
+            {left > 0 && t(`Còn ${left} thẻ khác trong phần này. `, `${left} other cards in this set. `)}
+            <button type="button" disabled={refreshing} onClick={() => startRefresh(() => router.refresh())} className="underline decoration-brush decoration-2 underline-offset-4 disabled:opacity-40">
+              {left > 0 ? t("Ôn tiếp", "Keep going") : t("Ôn lại phần này", "Review this set again")}
+            </button>
+          </p>
+        ) : left > 0 && (
           <p className="mt-2 text-base font-normal">
             {t(`Còn ${left} thẻ đến hạn.`, `${left} more cards are due.`)}{" "}
             <Link href="/review?more=1" className="underline decoration-brush decoration-2 underline-offset-4">
@@ -213,7 +294,7 @@ export default function ReviewSession({ items, left }: { items: ReviewItem[]; le
               {w.hanzi}
             </p>
             <p className="mt-2 flex items-center justify-center gap-2 text-xl">
-              {w.pinyin} {current.mode === "recognize" && <AudioButton key={current.cardId} text={w.hanzi} />}
+              {w.pinyin} {(current.mode === "recognize" || current.mode === "speak") && <AudioButton key={current.cardId} text={w.hanzi} />}
             </p>
             <p className="mt-1 text-lg">{w.meaning}</p>
             {w.example && (
@@ -231,6 +312,18 @@ export default function ReviewSession({ items, left }: { items: ReviewItem[]; le
           <p lang="zh-CN" className="text-6xl">
             {w.hanzi}
           </p>
+        ) : current.mode === "speak" ? (
+          !flipped && (
+            <SpeakFront
+              key={`${current.cardId}-${reviewed}`}
+              word={w}
+              sounds={sounds}
+              onHeard={() => {
+                setSuggested({ grade: 3, note: t("✓ Đúng", "✓ Correct") });
+                setFlipped(true);
+              }}
+            />
+          )
         ) : current.mode === "write" ? (
           (
             <WriteFront
