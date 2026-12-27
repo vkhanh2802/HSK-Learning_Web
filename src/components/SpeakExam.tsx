@@ -10,7 +10,7 @@ import { SelfGradeButtons } from "@/components/SelfGrade";
 import { useRecorder } from "@/components/SpeakingPractice";
 import type { Line, SpeakingExercise } from "@/lib/exercises";
 import type { SpeakSpec } from "@/lib/mock";
-import { speakLines } from "@/lib/tts";
+import { speakLines, stopSpeaking } from "@/lib/tts";
 
 export type SpeakExamItem = { exercise: SpeakingExercise; sample: Line; spec: SpeakSpec };
 
@@ -151,7 +151,7 @@ export default function SpeakExam({ level, items }: { level: number; items: Spea
   const t = useT();
   const [i, setI] = useState(0);
   // Rời trang giữa chừng thì ngừng đọc.
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   if (i >= items.length)
     return (

@@ -11,7 +11,7 @@ import { SKILL_EN, SKILL_VI, type Skill } from "@/lib/mock";
 import { countHanzi } from "@/lib/exercises";
 import type { ClientMockItem, Response } from "@/lib/mockData";
 import type { Token } from "@/lib/passages";
-import { speakLines } from "@/lib/tts";
+import { speakLines, stopSpeaking } from "@/lib/tts";
 
 export type RunnerSection = { skill: Skill; minutes: number; items: ClientMockItem[] };
 
@@ -357,7 +357,7 @@ function Runner({ testId, level, maxPlays, sections }: RunnerProps) {
   };
 
   const finishSection = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) speechSynthesis.cancel();
+    stopSpeaking();
     if (last) submit();
     else {
       setDeadline(null);
