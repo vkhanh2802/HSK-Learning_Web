@@ -1,9 +1,9 @@
 // Service worker (PWA, Phase 13). Viết tay, không dùng thư viện.
-// - File tĩnh của Next (/_next/static, có hash trong tên), ảnh, icon: lấy cache trước.
+// - File tĩnh của Next (/_next/static, có hash trong tên), ảnh, icon, nét chữ: lấy cache trước.
 // - Trang (điều hướng) và /api/offline-deck: lấy mạng trước, lưu bản sao; mất mạng thì dùng bản đã lưu,
 //   trang chưa từng mở thì chuyển sang /offline (ôn thẻ từ bộ từ đã lưu).
 // Đổi VERSION khi sửa file này để xoá cache cũ.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `web-chinese-${VERSION}`;
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -21,7 +21,7 @@ self.addEventListener("activate", (event) => {
 const isAuth = (url) => ["/login", "/signup", "/set-password"].includes(url.pathname) || url.pathname.startsWith("/api/auth/");
 
 const isStatic = (url) =>
-  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/images/") || url.pathname.startsWith("/icons/");
+  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/images/") || url.pathname.startsWith("/strokes/") || url.pathname.startsWith("/icons/");
 
 async function cacheFirst(request) {
   const cached = await caches.match(request);

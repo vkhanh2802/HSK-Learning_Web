@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadStrokes } from "@/lib/strokes";
 import { useT } from "./LangProvider";
 
 export type StrokeMode = "animate" | "trace" | "blind";
@@ -18,7 +19,7 @@ const cssVar = (name: string) => getComputedStyle(document.documentElement).getP
 /**
  * Một ô viết chữ bằng hanzi-writer.
  * animate: xem thứ tự nét (lặp lại) · trace: viết đè lên chữ mờ · blind: viết không có mẫu (gợi ý sau 3 lần sai).
- * Dữ liệu nét tải từ CDN jsDelivr (hanzi-writer-data) nên cần mạng.
+ * Dữ liệu nét nằm trong public/strokes (xem src/lib/strokes.ts).
  */
 export default function StrokeQuiz({ char, mode, size = 260, onLoad, onComplete }: Props) {
   const t = useT();
@@ -51,6 +52,7 @@ export default function StrokeQuiz({ char, mode, size = 260, onLoad, onComplete 
         highlightColor: cssVar("--accent") || "#b91c1c",
         strokeAnimationSpeed: 1,
         delayBetweenStrokes: 250,
+        charDataLoader: loadStrokes,
         onLoadCharDataSuccess: (data) => !cancelled && handlers.current.onLoad?.(data.strokes.length),
         onLoadCharDataError: () => !cancelled && setError(true),
       });

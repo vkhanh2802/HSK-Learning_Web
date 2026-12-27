@@ -21,6 +21,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Bỏ qua file tĩnh: code/ảnh của Next, ảnh minh hoạ, giọng đọc, icon, manifest và service worker (trình duyệt tải manifest không kèm cookie).
-  matcher: ["/((?!_next/static|_next/image|images/|icons/|audio/|favicon.ico|apple-icon.png|manifest.webmanifest|sw.js).*)"],
+  // Bỏ qua file tĩnh: code/ảnh của Next, ảnh minh hoạ, giọng đọc, nét chữ, icon, manifest và service worker (trình duyệt tải manifest không kèm cookie).
+  matcher: ["/((?!_next/static|_next/image|images/|icons/|audio/|strokes/|favicon.ico|apple-icon.png|manifest.webmanifest|sw.js).*)"],
 };
